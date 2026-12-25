@@ -11,3 +11,6 @@ __pycache__/
 04-双通道评测与G5沙箱工具/workdirs/
 04-双通道评测与G5沙箱工具/t1_runner/runs/
 04-双通道评测与G5沙箱工具/g2_bench/runs/
+04-双通道评测与G5沙箱工具/boundary_bench/d2_work/
+04-双通道评测与G5沙箱工具/boundary_bench/generated_vision/
+04-双通道评测与G5沙箱工具/boundary_bench/results/d2_trace_*.jsonl

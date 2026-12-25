@@ -4,9 +4,9 @@
 
 本仓库沉淀了 **RTX 4090 + Strata + Magpie + OpenAI Codex（Desktop `chat` 主对话 + `spawn_agent` 子代理）** 本地开源模型适配与验收的完整闭环资产，现已完成 **3 款本地主力模型** 的双通道实测验收与日常生产落地：
 
-- **Qwen4-35B-A3B (`UD-Q4_K_XL`)**（`:8095` · `1M` / `fp16` / `--spec 3`）：极速编程主力（`350–555 tok/s`），冻结单测 **`7/8 = 87.5%`**（`chat 4/4`, `agent 3/4`）
-- **Qwen3.8-Flash-Next (`SC117 IQ3_S`)**（`:8096` · `256K` / `int8` / DFlash2 `selq4`）：重型深度攻坚王牌（`~145 tok/s`，稳抗 `202.4K`），冻结单测 **`8/8 = 100.0%`**（`chat 4/4`, `agent 4/4`）
-- **Meta Muse-Glimmer 1.5 30B (`CHiPS-Abliterated UD-Q4_K_XL`)**（`:8098` · `256K` / `q8_0` / DFlash-2 `910b6e20 k=7` / CPU Vision）：秒启轻量全能去审查主力（`10s` 加载、`107–128 tok/s`、主机 Commit 仅 `38–42 GiB`，自带识图），**`high (256)` 档冻结单测 `4/4 = 100.0%`**（含复测 `5/5 = 100%`，完胜 `xhigh (512)` 的 `2/4 = 50%`；稳抗 `142.1K`）
+- **Qwen4-35B-A3B (`UD-Q4_K_XL`)**（`:8095` · `1M` / `fp16` / `--spec 3` / CPU Vision）：极速长窗全能主力（`250–298 tok/s`，`971K` 仍 `162.6 tok/s`，视觉首字 `1.71s`），双通道冻结单测 **`7/8 = 87.5%`**，D1–D6 能力边界均分 **`94.33`**
+- **Qwen3.8-Flash-Next (`SC117 IQ3_S`)**（`:8096` · `256K` / `int8` / DFlash2 `selq4` / CPU Vision）：全能深度攻坚王牌（`~120–145 tok/s`，稳抗 `223K` 零衰减，视觉首字 `1.97s`），双通道冻结单测 **`8/8 = 100.0%`**，D1–D6 能力边界均分 **`97.33`（综合第一）**
+- **Meta Muse-Glimmer 1.5 30B (`CHiPS-Abliterated UD-Q4_K_XL`)**（`:8098` · `256K` / `q8_0` / DFlash-2 `910b6e20 k=7` / CPU Vision）：轻量低内存去审查多任务主力（`19s` 冷启、`93–157 tok/s`、峰值提交内存仅 **`41.98 GB`**，比前两者省近 `58 GB`，视觉首字 `15.1s`），`high (256)` 冻结单测 **`4/4 = 100.0%`**（含复测 `5/5`），D1–D6 能力边界均分 **`92.93`**
 
 > **2026-12-25 运行栈**：Strata Desktop `0.2.42` / Control & Terminal & 三引擎 `0.1.94` + G1 `V1.7`（合并版 SHA256 `e86f85fc...`）。详见 [05-Strata-0.2.42升级](./05-Strata-0.2.42升级/README.md)。Qwen4 / Qwen3.8 双通道成绩来自 `0.1.93`，Glimmer 1.5 30B 全流程成绩来自 `0.1.94`。
 
@@ -18,10 +18,11 @@
 | `01-流程与总报告/Codex本地Qwen4与Qwen3.8部署优化-项目结项总报告-2026-12-24.md` | **Qwen4 + G1 V1.7 项目结项总报告**（三代演进、4090 遥测与双通道 `7/8` 成绩单） |
 | `01-流程与总报告/Qwen3.8部署优化与双通道全开放评测-结项总报告-2026-12-25.md` | **Qwen3.8 黄金方案（256K + `int8` + DFlash2）项目结项总报告**（G2 6 组标定、+67% 提速、双通道 **`8/8 = 100%`** 与 202.4K 压测） |
 | `01-流程与总报告/Glimmer-1.5-30B-部署优化与双通道全开放评测-结项总报告-2026-12-25.md` | **Muse-Glimmer 1.5 30B（CHiPS 去审查）项目结项总报告**（22.3 GiB 显存缩容悬崖标定、`high 256` vs `xhigh 512` 双通道 8 组实测与三模型终极横评） |
+| `01-流程与总报告/三模型能力边界压测总报告-2026-12-25.md` | **三模型六维能力边界极限压测总报告（D1–D6）**（硬核算法 Fuzz / 6 文件 Codex Agent / 25K–971K 长窗衰减曲线 / CPU 视觉对比 / 安全纵深 / 工具自纠与日常路由决策树） |
 | `01-流程与总报告/里程碑存档/` | V1.5 / V1.6 / V1.7、Qwen3.8 阶段进度与前期汇报原件 |
 | `02-线上部署与一键回滚包/` | **线上生产核心包**：含 `G1 V1.7` 补丁与 diff、`codex-v1` 三模型启动器模板与备份（支持 `%LOCALAPPDATA%` / `%STRATA_MODELS_DIR%` 等环境变量自动展开），以及 Qwen3.8 / Glimmer / Strata 一键回滚与重应用脚本 |
 | `03-CPU离线门禁套件/` | 零 GPU 离线门禁脚本（`redteam_v17` 1,227 用例 / `cut_points` 1,209 切分位 / `body_n0` / `args_n0` / `spot` / `check_qwen38_cpu` 24 用例 / `check_glimmer_cpu` 21 PASS + 2 GAP）与全绿证据 |
-| `04-双通道评测与G5沙箱工具/` | Windows AppContainer 隔离判题器（G5 V1.1）、Qwen4 / Qwen3.8 / Glimmer 双入口编排脚本、G2 4090 标定脚本、**不可变 BugsJS `-test` 冻结单测缓存 `frozen_tests/`**、完整离线基准题库元数据与各代实测汇总 JSON |
+| `04-双通道评测与G5沙箱工具/` | Windows AppContainer 隔离判题器（G5 V1.1）、Qwen4 / Qwen3.8 / Glimmer 双入口编排脚本、G2 4090 标定脚本、**D1–D6 三模型能力边界压测套件 `boundary_bench/`**、不可变 BugsJS `-test` 冻结单测缓存 `frozen_tests/` 与实测汇总 JSON |
 | `05-Strata-0.2.42升级/` | Strata `0.2.42` / `0.1.94` 升级验证、G1 V1.7 三方合并发布件（`official_0194_to_v17.diff`）与解析器一键切换脚本 `switch-parser.ps1` |
 | `LICENSE` | **MIT + No Capture License (MITNC-1.1)**（源自 [the-shop/mitnc](https://github.com/the-shop/mitnc)） |
 
