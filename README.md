@@ -77,3 +77,4 @@ Expand-Archive .\benchmark_bank_v1.7.zip -DestinationPath .\local-models\04-双�
 
 - 本仓库原创的文档、SOP、评测编排与标定脚本、G5 沙箱判题器、启动器配置及实测报告均采用 **[MIT + No Capture License (MITNC-1.1)](./LICENSE)**（`SPDX-License-Identifier: LicenseRef-MITNC-1.1`，协议上游：[the-shop/mitnc](https://github.com/the-shop/mitnc)）。
 - 仓库中包含的第三方上游基准文件与冻结测试用例（如 Strata 官方参考/补丁基线文件、BugsJS / ESLint / hessian.js 冻结单测文件等）各自保留其原始上游许可协议与版权声明。
+- **Strata 原版及衍生文件**：适用的上游 MIT 许可与版权声明原文见 [THIRD_PARTY_NOTICES/Strata-MIT.txt](./THIRD_PARTY_NOTICES/Strata-MIT.txt)（上游 [v0.2.41](https://github.com/Niko1221/Strata/blob/v0.2.41/LICENSE) 与 [v0.2.42](https://github.com/Niko1221/Strata/blob/v0.2.42/LICENSE) 的 `LICENSE` 内容相同）。该声明适用于 `02-线上部署与一键回滚包/` 和 `05-Strata-0.2.42升级/` 中的 Strata 原版备份、修改版 `frontend` 文件及相关补丁中包含的 Strata 代码。
