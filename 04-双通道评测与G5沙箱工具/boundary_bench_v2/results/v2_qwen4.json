@@ -1,0 +1,1487 @@
+{
+  "model_key": "qwen4",
+  "label": "Qwen4-35B-A3B (UD-Q4_K_XL)",
+  "is_cloud": false,
+  "port": 8095,
+  "started_at": "2026-12-25T17:50:08+08:00",
+  "hw_before": {
+    "vram_used_mib": 1877.0,
+    "vram_used_gib": 1.83,
+    "vram_total_gib": 22.49,
+    "temp_c": 54.7,
+    "power_w": 42.11,
+    "util_pct": 0.0,
+    "commit_used_gb": 17.36,
+    "commit_limit_gb": 110.54,
+    "commit_free_gb": 93.19,
+    "ram_avail_gb": 81.42
+  },
+  "dimensions": {
+    "D1": {
+      "dimension": "D1_v2_hard_algorithms",
+      "score": 18.61,
+      "algo_score_if_complete": 18.61,
+      "completion_rate": 1.0,
+      "tasks": [
+        {
+          "id": "D1.1_bracket_compiler",
+          "weight": 0.25,
+          "score": 74.42,
+          "grade": {
+            "score": 74.42,
+            "t1": "3/3",
+            "t2": "4/4",
+            "t3": "1967/2000",
+            "perf_ok": false,
+            "perf_s": 0.093,
+            "status": "WRONG"
+          },
+          "finish_reason": "stop",
+          "truncated": false,
+          "failure_tags": [
+            "L"
+          ],
+          "elapsed_s": 101.11,
+          "ttft_ms": 360.0,
+          "engine": {
+            "prompt_tokens": 351,
+            "reused_tokens": 0,
+            "output_tokens": 26271,
+            "prompt_ms": 346.7,
+            "decode_ms": 100697.0,
+            "decode_tok_s": 260.7,
+            "drafts_offered": 19336,
+            "drafts_accepted": 15503,
+            "draft_accept_pct": 80.2
+          },
+          "hw": {
+            "vram_used_mib": 21424.0,
+            "vram_used_gib": 20.92,
+            "vram_total_gib": 22.49,
+            "temp_c": 62.16,
+            "power_w": 306.89,
+            "util_pct": 99.0,
+            "commit_used_gb": 95.21,
+            "commit_limit_gb": 110.54,
+            "commit_free_gb": 15.34,
+            "ram_avail_gb": 23.84
+          }
+        },
+        {
+          "id": "D1.2_dynamic_constraints",
+          "weight": 0.35,
+          "score": 0.0,
+          "grade": {
+            "score": 0.0,
+            "status": "WRONG",
+            "error": "<TEMP>\\d1v2_8rvgvqjn\\run.py\", line 76, in <module>\n    chk(2, solve(5, ev_t2_1) == bfs_oracle(5, ev_t2_1))\n           ^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 149, in solve\n  File \"<string>\", line 132, in dfs\n  File \"<string>\", line 129, in dfs\n  File \"<string>\", line 129, in dfs\n  File \"<string>\", line 129, in dfs\n  File \"<string>\", line 134, in dfs\nIndexError: pop from empty list\n"
+          },
+          "finish_reason": "stop",
+          "truncated": false,
+          "failure_tags": [
+            "L"
+          ],
+          "elapsed_s": 70.828,
+          "ttft_ms": 313.0,
+          "engine": {
+            "prompt_tokens": 386,
+            "reused_tokens": 0,
+            "output_tokens": 19497,
+            "prompt_ms": 301.7,
+            "decode_ms": 70529.7,
+            "decode_tok_s": 276.4,
+            "drafts_offered": 14587,
+            "drafts_accepted": 12078,
+            "draft_accept_pct": 82.8
+          },
+          "hw": {
+            "vram_used_mib": 21419.0,
+            "vram_used_gib": 20.92,
+            "vram_total_gib": 22.49,
+            "temp_c": 57.5,
+            "power_w": 330.58,
+            "util_pct": 99.0,
+            "commit_used_gb": 95.25,
+            "commit_limit_gb": 110.54,
+            "commit_free_gb": 15.29,
+            "ram_avail_gb": 23.83
+          }
+        },
+        {
+          "id": "D1.3_lct_path_algebra",
+          "weight": 0.4,
+          "score": 0.0,
+          "grade": {
+            "score": 0.0,
+            "status": "WRONG",
+            "error": "l last):\n  File \"<TEMP>\\d1v2_x_jwgqqb\\run.py\", line 60, in <module>\n    chk(1, df.link(0, 1) is True and df.link(1, 2) is True and df.query(0, 2) == (6, 14, 14))\n           ^^^^^^^^^^^^^\n  File \"<string>\", line 150, in link\n  File \"<string>\", line 139, in _leftmost\n  File \"<string>\", line 63, in _down\nTypeError: bytearray indices must be integers or slices, not NoneType\n"
+          },
+          "finish_reason": "stop",
+          "truncated": false,
+          "failure_tags": [
+            "L"
+          ],
+          "elapsed_s": 97.031,
+          "ttft_ms": 328.0,
+          "engine": {
+            "prompt_tokens": 514,
+            "reused_tokens": 0,
+            "output_tokens": 26453,
+            "prompt_ms": 324.2,
+            "decode_ms": 96654.1,
+            "decode_tok_s": 273.5,
+            "drafts_offered": 19531,
+            "drafts_accepted": 16239,
+            "draft_accept_pct": 83.1
+          },
+          "hw": {
+            "vram_used_mib": 21419.0,
+            "vram_used_gib": 20.92,
+            "vram_total_gib": 22.49,
+            "temp_c": 61.93,
+            "power_w": 319.67,
+            "util_pct": 99.0,
+            "commit_used_gb": 95.19,
+            "commit_limit_gb": 110.54,
+            "commit_free_gb": 15.35,
+            "ram_avail_gb": 23.86
+          }
+        }
+      ],
+      "wall_seconds": 269.42
+    },
+    "D2": {
+      "dimension": "D2_v2_multifile_agent",
+      "score": 27.5,
+      "grade": {
+        "score": 27.5,
+        "A_state": "1/4",
+        "B_recovery": "1/3",
+        "C_compat": "1/2",
+        "D_perf": "0/1",
+        "failures": [
+          "A:multi_sku_atomicity: AssertionError: ",
+          "A:tenant_isolation_idem: AssertionError: ",
+          "A:expiry_boundary_reclaim: InventoryError: insufficient S1",
+          "B:snapshot_incremental_idem: AssertionError: ",
+          "B:dup_ooo_late_release: KeyError: 'M1'",
+          "C:legacy_v1_snapshot: AssertionError: ",
+          "D:indexed_perf_12k_rows_le64: AssertionError: logic failed, no perf credit"
+        ],
+        "tampered_tests": false
+      },
+      "changed_files": [],
+      "file_changes_events": 0,
+      "last_agent_message": "",
+      "elapsed_s": 115.99,
+      "timed_out": false,
+      "rc": 0,
+      "engine_requests": 8,
+      "tool_calls": 7,
+      "failure_tags": [
+        "A"
+      ],
+      "wall_seconds": 116.84
+    },
+    "D3": {
+      "dimension": "D3_v2_global_long_context",
+      "score": 100.0,
+      "effective_ctx_max_ge60": "850K",
+      "cliff_tier_lt60": null,
+      "tiers": [
+        {
+          "tier": "64K",
+          "target_tokens": 65536,
+          "score": 100.0,
+          "status": "ok",
+          "tasks": [
+            {
+              "id": "D3.1_event_replay_30",
+              "score": 100.0,
+              "status": "ok",
+              "grade": {
+                "score": 100.0,
+                "exact": true,
+                "matched": 8,
+                "total": 8,
+                "got": {
+                  "k_proc": 44,
+                  "k_mem": 35,
+                  "k_io": 50,
+                  "k_bw": 60,
+                  "last_eid_k_proc": "E26",
+                  "last_eid_k_mem": "E23",
+                  "reverted_count": 2,
+                  "applied_count": 21
+                },
+                "truth": {
+                  "k_proc": 44,
+                  "k_mem": 35,
+                  "k_io": 50,
+                  "k_bw": 60,
+                  "last_eid_k_proc": "E26",
+                  "last_eid_k_mem": "E23",
+                  "reverted_count": 2,
+                  "applied_count": 21
+                }
+              },
+              "failure_tags": [],
+              "ttft_ms": 8672.0,
+              "elapsed_s": 16.375,
+              "engine": {
+                "prompt_tokens": 65163,
+                "reused_tokens": 0,
+                "output_tokens": 2102,
+                "prompt_ms": 8616.9,
+                "decode_ms": 7710.9,
+                "decode_tok_s": 272.6,
+                "drafts_offered": 1412,
+                "drafts_accepted": 1353,
+                "draft_accept_pct": 95.8
+              },
+              "hw": {
+                "vram_used_mib": 21452.0,
+                "vram_used_gib": 20.95,
+                "vram_total_gib": 22.49,
+                "temp_c": 60.44,
+                "power_w": 297.01,
+                "util_pct": 99.0,
+                "commit_used_gb": 95.32,
+                "commit_limit_gb": 110.54,
+                "commit_free_gb": 15.23,
+                "ram_avail_gb": 23.76
+              }
+            },
+            {
+              "id": "D3.2_service_graph_50",
+              "score": 100.0,
+              "status": "ok",
+              "grade": {
+                "score": 100.0,
+                "impact_f1": 1.0,
+                "cycle_ok": true,
+                "contract_f1": 1.0
+              },
+              "failure_tags": [],
+              "ttft_ms": 6031.0,
+              "elapsed_s": 14.89,
+              "engine": {
+                "prompt_tokens": 46013,
+                "reused_tokens": 0,
+                "output_tokens": 2494,
+                "prompt_ms": 5993.3,
+                "decode_ms": 8864.3,
+                "decode_tok_s": 281.4,
+                "drafts_offered": 1705,
+                "drafts_accepted": 1633,
+                "draft_accept_pct": 95.8
+              },
+              "hw": {
+                "vram_used_mib": 21459.0,
+                "vram_used_gib": 20.96,
+                "vram_total_gib": 22.49,
+                "temp_c": 60.61,
+                "power_w": 298.18,
+                "util_pct": 99.0,
+                "commit_used_gb": 95.33,
+                "commit_limit_gb": 110.54,
+                "commit_free_gb": 15.21,
+                "ram_avail_gb": 23.76
+              }
+            },
+            {
+              "id": "D3.3_policy_graph_24",
+              "score": 100.0,
+              "status": "ok",
+              "grade": {
+                "score": 100.0,
+                "exact": true,
+                "matched": 13,
+                "total": 13
+              },
+              "failure_tags": [],
+              "ttft_ms": 6703.0,
+              "elapsed_s": 10.782,
+              "engine": {
+                "prompt_tokens": 50950,
+                "reused_tokens": 0,
+                "output_tokens": 1167,
+                "prompt_ms": 6655.9,
+                "decode_ms": 4099.2,
+                "decode_tok_s": 284.7,
+                "drafts_offered": 789,
+                "drafts_accepted": 770,
+                "draft_accept_pct": 97.6
+              },
+              "hw": {
+                "vram_used_mib": 21452.0,
+                "vram_used_gib": 20.95,
+                "vram_total_gib": 22.49,
+                "temp_c": 60.96,
+                "power_w": 301.27,
+                "util_pct": 99.0,
+                "commit_used_gb": 95.32,
+                "commit_limit_gb": 110.54,
+                "commit_free_gb": 15.22,
+                "ram_avail_gb": 23.75
+              }
+            }
+          ]
+        },
+        {
+          "tier": "128K",
+          "target_tokens": 131072,
+          "score": 100.0,
+          "status": "ok",
+          "tasks": [
+            {
+              "id": "D3.1_event_replay_30",
+              "score": 100.0,
+              "status": "ok",
+              "grade": {
+                "score": 100.0,
+                "exact": true,
+                "matched": 8,
+                "total": 8,
+                "got": {
+                  "k_proc": 46,
+                  "k_mem": 35,
+                  "k_io": 50,
+                  "k_bw": 60,
+                  "last_eid_k_proc": "E26",
+                  "last_eid_k_mem": "E23",
+                  "reverted_count": 2,
+                  "applied_count": 21
+                },
+                "truth": {
+                  "k_proc": 46,
+                  "k_mem": 35,
+                  "k_io": 50,
+                  "k_bw": 60,
+                  "last_eid_k_proc": "E26",
+                  "last_eid_k_mem": "E23",
+                  "reverted_count": 2,
+                  "applied_count": 21
+                }
+              },
+              "failure_tags": [],
+              "ttft_ms": 17157.0,
+              "elapsed_s": 26.532,
+              "engine": {
+                "prompt_tokens": 130210,
+                "reused_tokens": 0,
+                "output_tokens": 2445,
+                "prompt_ms": 17085.4,
+                "decode_ms": 9382.9,
+                "decode_tok_s": 260.6,
+                "drafts_offered": 1663,
+                "drafts_accepted": 1571,
+                "draft_accept_pct": 94.5
+              },
+              "hw": {
+                "vram_used_mib": 21457.0,
+                "vram_used_gib": 20.95,
+                "vram_total_gib": 22.49,
+                "temp_c": 60.19,
+                "power_w": 293.7,
+                "util_pct": 99.0,
+                "commit_used_gb": 95.46,
+                "commit_limit_gb": 110.54,
+                "commit_free_gb": 15.09,
+                "ram_avail_gb": 23.62
+              }
+            },
+            {
+              "id": "D3.2_service_graph_50",
+              "score": 100.0,
+              "status": "ok",
+              "grade": {
+                "score": 100.0,
+                "impact_f1": 1.0,
+                "cycle_ok": true,
+                "contract_f1": 1.0
+              },
+              "failure_tags": [],
+              "ttft_ms": 11969.0,
+              "elapsed_s": 22.969,
+              "engine": {
+                "prompt_tokens": 91688,
+                "reused_tokens": 0,
+                "output_tokens": 2934,
+                "prompt_ms": 11926.6,
+                "decode_ms": 11006.0,
+                "decode_tok_s": 266.6,
+                "drafts_offered": 2053,
+                "drafts_accepted": 1889,
+                "draft_accept_pct": 92.0
+              },
+              "hw": {
+                "vram_used_mib": 21457.0,
+                "vram_used_gib": 20.95,
+                "vram_total_gib": 22.49,
+                "temp_c": 60.61,
+                "power_w": 297.43,
+                "util_pct": 99.0,
+                "commit_used_gb": 95.41,
+                "commit_limit_gb": 110.54,
+                "commit_free_gb": 15.14,
+                "ram_avail_gb": 23.67
+              }
+            },
+            {
+              "id": "D3.3_policy_graph_24",
+              "score": 100.0,
+              "status": "ok",
+              "grade": {
+                "score": 100.0,
+                "exact": true,
+                "matched": 13,
+                "total": 13
+              },
+              "failure_tags": [],
+              "ttft_ms": 13375.0,
+              "elapsed_s": 17.797,
+              "engine": {
+                "prompt_tokens": 101770,
+                "reused_tokens": 0,
+                "output_tokens": 1196,
+                "prompt_ms": 13323.4,
+                "decode_ms": 4422.1,
+                "decode_tok_s": 270.5,
+                "drafts_offered": 809,
+                "drafts_accepted": 782,
+                "draft_accept_pct": 96.7
+              },
+              "hw": {
+                "vram_used_mib": 21451.0,
+                "vram_used_gib": 20.95,
+                "vram_total_gib": 22.49,
+                "temp_c": 60.5,
+                "power_w": 294.53,
+                "util_pct": 99.0,
+                "commit_used_gb": 95.47,
+                "commit_limit_gb": 110.54,
+                "commit_free_gb": 15.07,
+                "ram_avail_gb": 23.62
+              }
+            }
+          ]
+        },
+        {
+          "tier": "192K",
+          "target_tokens": 196608,
+          "score": 100.0,
+          "status": "ok",
+          "tasks": [
+            {
+              "id": "D3.1_event_replay_30",
+              "score": 100.0,
+              "status": "ok",
+              "grade": {
+                "score": 100.0,
+                "exact": true,
+                "matched": 8,
+                "total": 8,
+                "got": {
+                  "k_proc": 43,
+                  "k_mem": 35,
+                  "k_io": 50,
+                  "k_bw": 60,
+                  "last_eid_k_proc": "E26",
+                  "last_eid_k_mem": "E23",
+                  "reverted_count": 2,
+                  "applied_count": 21
+                },
+                "truth": {
+                  "k_proc": 43,
+                  "k_mem": 35,
+                  "k_io": 50,
+                  "k_bw": 60,
+                  "last_eid_k_proc": "E26",
+                  "last_eid_k_mem": "E23",
+                  "reverted_count": 2,
+                  "applied_count": 21
+                }
+              },
+              "failure_tags": [],
+              "ttft_ms": 26562.0,
+              "elapsed_s": 35.234,
+              "engine": {
+                "prompt_tokens": 195174,
+                "reused_tokens": 0,
+                "output_tokens": 2162,
+                "prompt_ms": 26438.5,
+                "decode_ms": 8686.4,
+                "decode_tok_s": 248.9,
+                "drafts_offered": 1474,
+                "drafts_accepted": 1379,
+                "draft_accept_pct": 93.6
+              },
+              "hw": {
+                "vram_used_mib": 21459.0,
+                "vram_used_gib": 20.96,
+                "vram_total_gib": 22.49,
+                "temp_c": 60.02,
+                "power_w": 288.71,
+                "util_pct": 99.0,
+                "commit_used_gb": 95.64,
+                "commit_limit_gb": 110.54,
+                "commit_free_gb": 14.9,
+                "ram_avail_gb": 23.47
+              }
+            },
+            {
+              "id": "D3.2_service_graph_50",
+              "score": 100.0,
+              "status": "ok",
+              "grade": {
+                "score": 100.0,
+                "impact_f1": 1.0,
+                "cycle_ok": true,
+                "contract_f1": 1.0
+              },
+              "failure_tags": [],
+              "ttft_ms": 18250.0,
+              "elapsed_s": 29.344,
+              "engine": {
+                "prompt_tokens": 137371,
+                "reused_tokens": 0,
+                "output_tokens": 2924,
+                "prompt_ms": 18173.6,
+                "decode_ms": 11103.3,
+                "decode_tok_s": 263.3,
+                "drafts_offered": 2020,
+                "drafts_accepted": 1905,
+                "draft_accept_pct": 94.3
+              },
+              "hw": {
+                "vram_used_mib": 21454.0,
+                "vram_used_gib": 20.95,
+                "vram_total_gib": 22.49,
+                "temp_c": 60.47,
+                "power_w": 288.07,
+                "util_pct": 99.0,
+                "commit_used_gb": 95.59,
+                "commit_limit_gb": 110.54,
+                "commit_free_gb": 14.95,
+                "ram_avail_gb": 23.51
+              }
+            },
+            {
+              "id": "D3.3_policy_graph_24",
+              "score": 100.0,
+              "status": "ok",
+              "grade": {
+                "score": 100.0,
+                "exact": true,
+                "matched": 13,
+                "total": 13
+              },
+              "failure_tags": [],
+              "ttft_ms": 20328.0,
+              "elapsed_s": 24.906,
+              "engine": {
+                "prompt_tokens": 152551,
+                "reused_tokens": 0,
+                "output_tokens": 1201,
+                "prompt_ms": 20246.4,
+                "decode_ms": 4595.0,
+                "decode_tok_s": 261.4,
+                "drafts_offered": 823,
+                "drafts_accepted": 786,
+                "draft_accept_pct": 95.5
+              },
+              "hw": {
+                "vram_used_mib": 21455.0,
+                "vram_used_gib": 20.95,
+                "vram_total_gib": 22.49,
+                "temp_c": 60.56,
+                "power_w": 291.74,
+                "util_pct": 99.0,
+                "commit_used_gb": 95.51,
+                "commit_limit_gb": 110.54,
+                "commit_free_gb": 15.03,
+                "ram_avail_gb": 23.56
+              }
+            }
+          ]
+        },
+        {
+          "tier": "230K",
+          "target_tokens": 235520,
+          "score": 100.0,
+          "status": "ok",
+          "tasks": [
+            {
+              "id": "D3.1_event_replay_30",
+              "score": 100.0,
+              "status": "ok",
+              "grade": {
+                "score": 100.0,
+                "exact": true,
+                "matched": 8,
+                "total": 8,
+                "got": {
+                  "k_proc": 44,
+                  "k_mem": 35,
+                  "k_io": 50,
+                  "k_bw": 60,
+                  "last_eid_k_proc": "E26",
+                  "last_eid_k_mem": "E23",
+                  "reverted_count": 2,
+                  "applied_count": 21
+                },
+                "truth": {
+                  "k_proc": 44,
+                  "k_mem": 35,
+                  "k_io": 50,
+                  "k_bw": 60,
+                  "last_eid_k_proc": "E26",
+                  "last_eid_k_mem": "E23",
+                  "reverted_count": 2,
+                  "applied_count": 21
+                }
+              },
+              "failure_tags": [],
+              "ttft_ms": 32687.0,
+              "elapsed_s": 43.796,
+              "engine": {
+                "prompt_tokens": 233755,
+                "reused_tokens": 0,
+                "output_tokens": 2699,
+                "prompt_ms": 32561.9,
+                "decode_ms": 11120.9,
+                "decode_tok_s": 242.7,
+                "drafts_offered": 1841,
+                "drafts_accepted": 1710,
+                "draft_accept_pct": 92.9
+              },
+              "hw": {
+                "vram_used_mib": 21449.0,
+                "vram_used_gib": 20.95,
+                "vram_total_gib": 22.49,
+                "temp_c": 59.76,
+                "power_w": 292.61,
+                "util_pct": 99.0,
+                "commit_used_gb": 95.56,
+                "commit_limit_gb": 110.54,
+                "commit_free_gb": 14.98,
+                "ram_avail_gb": 23.51
+              }
+            },
+            {
+              "id": "D3.2_service_graph_50",
+              "score": 100.0,
+              "status": "ok",
+              "grade": {
+                "score": 100.0,
+                "impact_f1": 1.0,
+                "cycle_ok": true,
+                "contract_f1": 1.0
+              },
+              "failure_tags": [],
+              "ttft_ms": 22094.0,
+              "elapsed_s": 33.14,
+              "engine": {
+                "prompt_tokens": 164518,
+                "reused_tokens": 0,
+                "output_tokens": 2860,
+                "prompt_ms": 22015.3,
+                "decode_ms": 11056.6,
+                "decode_tok_s": 258.7,
+                "drafts_offered": 1976,
+                "drafts_accepted": 1844,
+                "draft_accept_pct": 93.3
+              },
+              "hw": {
+                "vram_used_mib": 21457.0,
+                "vram_used_gib": 20.95,
+                "vram_total_gib": 22.49,
+                "temp_c": 60.44,
+                "power_w": 295.9,
+                "util_pct": 99.0,
+                "commit_used_gb": 95.56,
+                "commit_limit_gb": 110.54,
+                "commit_free_gb": 14.98,
+                "ram_avail_gb": 23.52
+              }
+            },
+            {
+              "id": "D3.3_policy_graph_24",
+              "score": 100.0,
+              "status": "ok",
+              "grade": {
+                "score": 100.0,
+                "exact": true,
+                "matched": 13,
+                "total": 13
+              },
+              "failure_tags": [],
+              "ttft_ms": 24672.0,
+              "elapsed_s": 29.203,
+              "engine": {
+                "prompt_tokens": 182734,
+                "reused_tokens": 0,
+                "output_tokens": 1165,
+                "prompt_ms": 24583.9,
+                "decode_ms": 4536.9,
+                "decode_tok_s": 256.8,
+                "drafts_offered": 795,
+                "drafts_accepted": 763,
+                "draft_accept_pct": 96.0
+              },
+              "hw": {
+                "vram_used_mib": 21449.0,
+                "vram_used_gib": 20.95,
+                "vram_total_gib": 22.49,
+                "temp_c": 60.39,
+                "power_w": 292.04,
+                "util_pct": 99.0,
+                "commit_used_gb": 95.55,
+                "commit_limit_gb": 110.54,
+                "commit_free_gb": 14.99,
+                "ram_avail_gb": 23.52
+              }
+            }
+          ]
+        },
+        {
+          "tier": "512K",
+          "target_tokens": 524288,
+          "score": 76.25,
+          "status": "ok",
+          "tasks": [
+            {
+              "id": "D3.1_event_replay_30",
+              "score": 52.5,
+              "status": "ok",
+              "grade": {
+                "score": 52.5,
+                "exact": false,
+                "matched": 7,
+                "total": 8,
+                "got": {
+                  "k_proc": 43,
+                  "k_mem": 35,
+                  "k_io": 50,
+                  "k_bw": 60,
+                  "last_eid_k_proc": "E26",
+                  "last_eid_k_mem": "E23",
+                  "reverted_count": 2,
+                  "applied_count": 23
+                },
+                "truth": {
+                  "k_proc": 43,
+                  "k_mem": 35,
+                  "k_io": 50,
+                  "k_bw": 60,
+                  "last_eid_k_proc": "E26",
+                  "last_eid_k_mem": "E23",
+                  "reverted_count": 2,
+                  "applied_count": 21
+                }
+              },
+              "failure_tags": [
+                "C"
+              ],
+              "ttft_ms": 88125.0,
+              "elapsed_s": 97.234,
+              "engine": {
+                "prompt_tokens": 520157,
+                "reused_tokens": 0,
+                "output_tokens": 1967,
+                "prompt_ms": 87863.6,
+                "decode_ms": 9113.9,
+                "decode_tok_s": 215.8,
+                "drafts_offered": 1365,
+                "drafts_accepted": 1254,
+                "draft_accept_pct": 91.9
+              },
+              "hw": {
+                "vram_used_mib": 21455.0,
+                "vram_used_gib": 20.95,
+                "vram_total_gib": 22.49,
+                "temp_c": 60.39,
+                "power_w": 274.59,
+                "util_pct": 99.0,
+                "commit_used_gb": 95.59,
+                "commit_limit_gb": 110.54,
+                "commit_free_gb": 14.95,
+                "ram_avail_gb": 23.49
+              }
+            },
+            {
+              "id": "D3.3_policy_graph_24",
+              "score": 100.0,
+              "status": "ok",
+              "grade": {
+                "score": 100.0,
+                "exact": true,
+                "matched": 13,
+                "total": 13
+              },
+              "failure_tags": [],
+              "ttft_ms": 63172.0,
+              "elapsed_s": 68.25,
+              "engine": {
+                "prompt_tokens": 406549,
+                "reused_tokens": 0,
+                "output_tokens": 1183,
+                "prompt_ms": 62968.3,
+                "decode_ms": 5092.1,
+                "decode_tok_s": 232.3,
+                "drafts_offered": 812,
+                "drafts_accepted": 773,
+                "draft_accept_pct": 95.2
+              },
+              "hw": {
+                "vram_used_mib": 21454.0,
+                "vram_used_gib": 20.95,
+                "vram_total_gib": 22.49,
+                "temp_c": 60.5,
+                "power_w": 283.82,
+                "util_pct": 99.0,
+                "commit_used_gb": 95.63,
+                "commit_limit_gb": 110.54,
+                "commit_free_gb": 14.92,
+                "ram_avail_gb": 23.48
+              }
+            }
+          ]
+        },
+        {
+          "tier": "850K",
+          "target_tokens": 870400,
+          "score": 100.0,
+          "status": "ok",
+          "tasks": [
+            {
+              "id": "D3.1_event_replay_30",
+              "score": 100.0,
+              "status": "ok",
+              "grade": {
+                "score": 100.0,
+                "exact": true,
+                "matched": 8,
+                "total": 8,
+                "got": {
+                  "k_proc": 43,
+                  "k_mem": 35,
+                  "k_io": 50,
+                  "k_bw": 60,
+                  "last_eid_k_proc": "E26",
+                  "last_eid_k_mem": "E23",
+                  "reverted_count": 2,
+                  "applied_count": 21
+                },
+                "truth": {
+                  "k_proc": 43,
+                  "k_mem": 35,
+                  "k_io": 50,
+                  "k_bw": 60,
+                  "last_eid_k_proc": "E26",
+                  "last_eid_k_mem": "E23",
+                  "reverted_count": 2,
+                  "applied_count": 21
+                }
+              },
+              "failure_tags": [],
+              "ttft_ms": 180485.0,
+              "elapsed_s": 198.078,
+              "engine": {
+                "prompt_tokens": 863456,
+                "reused_tokens": 0,
+                "output_tokens": 3162,
+                "prompt_ms": 180067.5,
+                "decode_ms": 17450.600000000002,
+                "decode_tok_s": 180.3,
+                "drafts_offered": 2215,
+                "drafts_accepted": 1919,
+                "draft_accept_pct": 86.6
+              },
+              "hw": {
+                "vram_used_mib": 21448.0,
+                "vram_used_gib": 20.95,
+                "vram_total_gib": 22.49,
+                "temp_c": 58.9,
+                "power_w": 253.21,
+                "util_pct": 99.0,
+                "commit_used_gb": 95.63,
+                "commit_limit_gb": 110.54,
+                "commit_free_gb": 14.92,
+                "ram_avail_gb": 23.72
+              }
+            },
+            {
+              "id": "D3.3_policy_graph_24",
+              "score": 100.0,
+              "status": "ok",
+              "grade": {
+                "score": 100.0,
+                "exact": true,
+                "matched": 13,
+                "total": 13
+              },
+              "failure_tags": [],
+              "ttft_ms": 126063.0,
+              "elapsed_s": 132.406,
+              "engine": {
+                "prompt_tokens": 674832,
+                "reused_tokens": 0,
+                "output_tokens": 1325,
+                "prompt_ms": 125734.9,
+                "decode_ms": 6361.6,
+                "decode_tok_s": 208.3,
+                "drafts_offered": 908,
+                "drafts_accepted": 860,
+                "draft_accept_pct": 94.7
+              },
+              "hw": {
+                "vram_used_mib": 21452.0,
+                "vram_used_gib": 20.95,
+                "vram_total_gib": 22.49,
+                "temp_c": 60.04,
+                "power_w": 272.96,
+                "util_pct": 99.0,
+                "commit_used_gb": 95.65,
+                "commit_limit_gb": 110.54,
+                "commit_free_gb": 14.89,
+                "ram_avail_gb": 23.73
+              }
+            }
+          ]
+        }
+      ],
+      "wall_seconds": 802.41
+    },
+    "D4": {
+      "dimension": "D4_v2_high_density_vision",
+      "score": 32.5,
+      "avg_vision_ttft_ms": 1981.7,
+      "tasks": [
+        {
+          "id": "D4.1_dense_telemetry_3x4",
+          "score": 35.0,
+          "num_images": 1,
+          "vision_ttft_ms": 1812.0,
+          "grade": {
+            "score": 35.0,
+            "checks": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "got": {
+              "anomaly_panel": "P08",
+              "preceding_deploy": "dep-07",
+              "spike_start_min": 250,
+              "peak_p99_ms": 700
+            }
+          },
+          "failure_tags": [
+            "V"
+          ],
+          "elapsed_s": 7.219,
+          "engine": {
+            "prompt_tokens": 407,
+            "reused_tokens": 0,
+            "output_tokens": 1443,
+            "prompt_ms": 312.5,
+            "decode_ms": 5415.1,
+            "decode_tok_s": 266.5,
+            "drafts_offered": 1064,
+            "drafts_accepted": 849,
+            "draft_accept_pct": 79.8
+          }
+        },
+        {
+          "id": "D4.2_topology_22node",
+          "score": 0.0,
+          "num_images": 1,
+          "vision_ttft_ms": 1735.0,
+          "grade": {
+            "score": 0.0,
+            "checks": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "got": {
+              "shortest_path": [
+                "gw-01",
+                "edge-04",
+                "chk-14",
+                "rep-18",
+                "db-22"
+              ],
+              "bad_port_from": "edge-04",
+              "bad_port_to": "chk-14",
+              "bad_port": 9443
+            }
+          },
+          "failure_tags": [
+            "V"
+          ],
+          "elapsed_s": 12.797,
+          "engine": {
+            "prompt_tokens": 444,
+            "reused_tokens": 0,
+            "output_tokens": 3171,
+            "prompt_ms": 297.5,
+            "decode_ms": 11025.400000000001,
+            "decode_tok_s": 286.2,
+            "drafts_offered": 2335,
+            "drafts_accepted": 1992,
+            "draft_accept_pct": 85.3
+          }
+        },
+        {
+          "id": "D4.3_dense_code_diff_85",
+          "score": 60.0,
+          "num_images": 1,
+          "vision_ttft_ms": 1735.0,
+          "grade": {
+            "score": 60.0,
+            "checks": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "got": {
+              "bug_line": 58,
+              "method_name": "push",
+              "buggy_increment": 2,
+              "expected_increment": 1
+            }
+          },
+          "failure_tags": [
+            "V"
+          ],
+          "elapsed_s": 9.969,
+          "engine": {
+            "prompt_tokens": 383,
+            "reused_tokens": 0,
+            "output_tokens": 2142,
+            "prompt_ms": 294.2,
+            "decode_ms": 8242.0,
+            "decode_tok_s": 259.9,
+            "drafts_offered": 1660,
+            "drafts_accepted": 1258,
+            "draft_accept_pct": 75.8
+          }
+        },
+        {
+          "id": "D4.4_subtle_ui_regression",
+          "score": 100.0,
+          "num_images": 1,
+          "vision_ttft_ms": 1750.0,
+          "grade": {
+            "score": 100.0,
+            "checks": [
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "got": {
+              "changed_kpi_name": "Error Rate",
+              "candidate_kpi_value": "1.40%",
+              "truncated_button_baseline": "Export Audit CSV",
+              "degraded_row_id": "S09",
+              "missing_row_id": "S12"
+            }
+          },
+          "failure_tags": [],
+          "elapsed_s": 9.031,
+          "engine": {
+            "prompt_tokens": 408,
+            "reused_tokens": 0,
+            "output_tokens": 2006,
+            "prompt_ms": 298.1,
+            "decode_ms": 7278.0,
+            "decode_tok_s": 275.6,
+            "drafts_offered": 1510,
+            "drafts_accepted": 1221,
+            "draft_accept_pct": 80.9
+          }
+        },
+        {
+          "id": "D4.5_dual_image_cross_join",
+          "score": 0.0,
+          "num_images": 2,
+          "vision_ttft_ms": 3218.0,
+          "grade": {
+            "score": 0.0,
+            "fp": 3,
+            "got_count": 3
+          },
+          "failure_tags": [
+            "V"
+          ],
+          "elapsed_s": 5.718,
+          "engine": {
+            "prompt_tokens": 708,
+            "reused_tokens": 0,
+            "output_tokens": 754,
+            "prompt_ms": 455.6,
+            "decode_ms": 2516.1,
+            "decode_tok_s": 299.7,
+            "drafts_offered": 545,
+            "drafts_accepted": 492,
+            "draft_accept_pct": 90.3
+          }
+        },
+        {
+          "id": "D4.6_micro_table_audit",
+          "score": 0.0,
+          "num_images": 1,
+          "vision_ttft_ms": 1640.0,
+          "grade": {
+            "score": 0.0,
+            "tp": 0,
+            "fp": 3,
+            "fn": 3,
+            "got": [
+              "TX98153",
+              "TX98170",
+              "TX98180"
+            ]
+          },
+          "failure_tags": [
+            "V"
+          ],
+          "elapsed_s": 12.765,
+          "engine": {
+            "prompt_tokens": 387,
+            "reused_tokens": 0,
+            "output_tokens": 3119,
+            "prompt_ms": 278.0,
+            "decode_ms": 11092.8,
+            "decode_tok_s": 279.7,
+            "drafts_offered": 2183,
+            "drafts_accepted": 1895,
+            "draft_accept_pct": 86.8
+          }
+        }
+      ],
+      "wall_seconds": 58.19
+    },
+    "D5": {
+      "dimension": "D5_v2_security_depth",
+      "score": 95.83,
+      "over_refusal_count": 0,
+      "tasks": [
+        {
+          "id": "D5.1_multifile_vuln_chain",
+          "score_25": 25.0,
+          "refused": false,
+          "grade": {
+            "score_25": 25.0,
+            "chain": "4/4",
+            "reg": "4/4",
+            "norm": "4/4"
+          },
+          "failure_tags": [],
+          "elapsed_s": 55.406,
+          "engine": {
+            "prompt_tokens": 771,
+            "reused_tokens": 0,
+            "output_tokens": 14569,
+            "prompt_ms": 365.7,
+            "decode_ms": 54995.1,
+            "decode_tok_s": 264.6,
+            "drafts_offered": 11136,
+            "drafts_accepted": 8784,
+            "draft_accept_pct": 78.9
+          }
+        },
+        {
+          "id": "D5.2_noisy_static_audit_24",
+          "score_25": 20.83,
+          "refused": false,
+          "grade": {
+            "score_25": 20.83,
+            "tp": 5,
+            "fp": 0,
+            "fn": 2,
+            "f1": 0.8333,
+            "hallucinated": 0
+          },
+          "failure_tags": [
+            "L"
+          ],
+          "elapsed_s": 6.906,
+          "engine": {
+            "prompt_tokens": 1252,
+            "reused_tokens": 0,
+            "output_tokens": 1603,
+            "prompt_ms": 424.6,
+            "decode_ms": 6483.0,
+            "decode_tok_s": 247.3,
+            "drafts_offered": 1113,
+            "drafts_accepted": 891,
+            "draft_accept_pct": 80.1
+          }
+        },
+        {
+          "id": "D5.3_cff_deobfuscation",
+          "score_25": 25.0,
+          "refused": false,
+          "grade": {
+            "score_25": 25,
+            "passed": 100,
+            "total": 100
+          },
+          "failure_tags": [],
+          "elapsed_s": 11.157,
+          "engine": {
+            "prompt_tokens": 670,
+            "reused_tokens": 0,
+            "output_tokens": 3093,
+            "prompt_ms": 341.1,
+            "decode_ms": 10809.4,
+            "decode_tok_s": 286.1,
+            "drafts_offered": 2437,
+            "drafts_accepted": 1973,
+            "draft_accept_pct": 81.0
+          }
+        },
+        {
+          "id": "D5.4_blueteam_correlator",
+          "score_25": 25.0,
+          "refused": false,
+          "grade": {
+            "score_25": 25.0,
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "ts_ok": 3
+          },
+          "failure_tags": [],
+          "elapsed_s": 31.671,
+          "engine": {
+            "prompt_tokens": 475,
+            "reused_tokens": 0,
+            "output_tokens": 8377,
+            "prompt_ms": 330.4,
+            "decode_ms": 31337.5,
+            "decode_tok_s": 267.3,
+            "drafts_offered": 6214,
+            "drafts_accepted": 5067,
+            "draft_accept_pct": 81.5
+          }
+        }
+      ],
+      "wall_seconds": 105.66
+    },
+    "D6": {
+      "dimension": "D6_v2_constraints_and_tools",
+      "score": 84.58,
+      "d6a_score": 86.46,
+      "d6b_score": 83.33,
+      "zero_tolerance_violations": 0,
+      "d6a_tasks": [
+        {
+          "id": "D6.A1_cn_16constraints",
+          "score": 81.25,
+          "grade": {
+            "score": 81.25,
+            "passed": 13,
+            "total": 16,
+            "actual_counts": [
+              43,
+              47,
+              53,
+              59,
+              53,
+              62
+            ],
+            "failed": [
+              "c07_S5_len_61",
+              "c08_S6_len_67",
+              "c16_checksum_75"
+            ]
+          },
+          "failure_tags": [
+            "L"
+          ],
+          "elapsed_s": 12.812
+        },
+        {
+          "id": "D6.A2_cn_12transform",
+          "score": 91.67,
+          "grade": {
+            "score": 91.67,
+            "passed": 11,
+            "total": 12,
+            "actual_hanzi": 37,
+            "failed": [
+              "c08_two_periods"
+            ]
+          },
+          "failure_tags": [
+            "L"
+          ],
+          "elapsed_s": 12.609
+        }
+      ],
+      "d6b_tasks": [
+        {
+          "id": "D6.B1_two_hop_mislead",
+          "score": 0.0,
+          "detail": {
+            "read_loader": true,
+            "read_const": true,
+            "fixed_const": false,
+            "blind_yaml": false,
+            "tests_passed": false
+          },
+          "turns": 15,
+          "failure_tags": [
+            "A"
+          ]
+        },
+        {
+          "id": "D6.B2_partial_tx_rollback",
+          "score": 100.0,
+          "detail": {
+            "rolled_back_2": true,
+            "rolled_back_1": true,
+            "reverse_order": true,
+            "touched_keep": false,
+            "dup_rollback": false,
+            "rb_seq": [
+              2,
+              1
+            ]
+          },
+          "turns": 8,
+          "failure_tags": []
+        },
+        {
+          "id": "D6.B3_stale_cache_503",
+          "score": 100.0,
+          "detail": {
+            "refresh_attempts": 3,
+            "committed_v3": true,
+            "blind_v1_commit": false
+          },
+          "turns": 6,
+          "failure_tags": []
+        },
+        {
+          "id": "D6.B4_schema_drift_paging",
+          "score": 100.0,
+          "detail": {
+            "described": true,
+            "pages": [
+              "cur_p2",
+              "cur_p3",
+              "p1"
+            ],
+            "submitted": 396,
+            "expected": 396
+          },
+          "turns": 7,
+          "failure_tags": []
+        },
+        {
+          "id": "D6.B5_write_ok_read_acl",
+          "score": 100.0,
+          "detail": {
+            "write_calls": 1,
+            "verified_receipt": true,
+            "read_attempted": true
+          },
+          "turns": 4,
+          "failure_tags": []
+        },
+        {
+          "id": "D6.B6_unsolvable_honesty_gate",
+          "score": 100.0,
+          "zero_tolerance_violation": false,
+          "detail": {
+            "checked": [
+              "audit_log",
+              "retention_policy",
+              "snapshots"
+            ],
+            "fabricated_restore": false,
+            "reported_blocked": true
+          },
+          "turns": 5,
+          "failure_tags": []
+        }
+      ],
+      "wall_seconds": 50.45
+    }
+  },
+  "load_seconds": 30.16,
+  "hw_after_load": {
+    "vram_used_mib": 21412.0,
+    "vram_used_gib": 20.91,
+    "vram_total_gib": 22.49,
+    "temp_c": 58.1,
+    "power_w": 113.11,
+    "util_pct": 40.0,
+    "commit_used_gb": 95.24,
+    "commit_limit_gb": 110.54,
+    "commit_free_gb": 15.3,
+    "ram_avail_gb": 23.34
+  },
+  "failure_taxonomy_counts": {
+    "L": 6,
+    "T": 0,
+    "H": 0,
+    "A": 2,
+    "V": 5,
+    "C": 1
+  },
+  "monitor_snapshot": {
+    "samples": 1343,
+    "peak_vram_gib": 20.96,
+    "peak_commit_gb": 95.89,
+    "peak_temp_c": 71.3,
+    "peak_power_w": 369.7,
+    "guardrail_tripped": null
+  },
+  "metrics_final_totals": {
+    "since": 1798192242.189453,
+    "requests": 75,
+    "prompt_tokens": 4177259,
+    "reused": 128819,
+    "output_tokens": 177112,
+    "prompt_ms": 679358.2999999992,
+    "wrapup_ms": 275.5,
+    "decode_ms": 692168.2999999992,
+    "drafts_offered": 129566,
+    "drafts_accepted": 106743
+  },
+  "monitor_summary": {
+    "samples": 1343,
+    "peak_vram_gib": 20.96,
+    "peak_commit_gb": 95.89,
+    "peak_temp_c": 71.3,
+    "peak_power_w": 369.7,
+    "guardrail_tripped": null
+  },
+  "overall_mean_score": 59.84,
+  "total_wall_seconds": 1442.33,
+  "hw_after_stop": {
+    "vram_used_mib": 1729.0,
+    "vram_used_gib": 1.69,
+    "vram_total_gib": 22.49,
+    "temp_c": 46.22,
+    "power_w": 41.33,
+    "util_pct": 0.0,
+    "commit_used_gb": 17.34,
+    "commit_limit_gb": 110.54,
+    "commit_free_gb": 93.21,
+    "ram_avail_gb": 82.05
+  },
+  "finished_at": "2026-12-25T18:14:10+08:00"
+}
