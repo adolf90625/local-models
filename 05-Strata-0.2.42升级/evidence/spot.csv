@@ -1,0 +1,8 @@
+﻿case,aim,any_emit,simulated,retained,matches
+cn_heading,quote,False,0,True,True
+en_heading,quote,False,0,True,True
+result_in_prose,quote,False,0,True,True
+example_in_real_intro,use,True,1,False,True
+post_echo_alias,use,True,1,False,True
+bare_replay,ambiguous,True,1,False,unknown
+unmarked_intro,quote,True,1,False,False

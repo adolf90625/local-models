@@ -1,0 +1,20 @@
+@echo off
+setlocal EnableExtensions DisableDelayedExpansion
+chcp 65001 >nul
+title Codex - Local Models
+set "PY=%LOCALAPPDATA%\Strata\terminal\current\python\python.exe"
+if "%CODEX_LOCAL_V1_DIR%"=="" set "CODEX_LOCAL_V1_DIR=%~dp0codex-v1"
+set "MENU=%CODEX_LOCAL_V1_DIR%\menu.py"
+if not exist "%PY%" goto missing
+if not exist "%MENU%" goto missing
+"%PY%" -I -B -X utf8 "%MENU%" %*
+set "RC=%ERRORLEVEL%"
+if not "%RC%"=="0" if "%~1"=="" pause
+exit /b %RC%
+
+:missing
+echo Missing Strata Python or the Codex launcher.
+echo "%PY%"
+echo "%MENU%"
+if "%~1"=="" pause
+exit /b 2

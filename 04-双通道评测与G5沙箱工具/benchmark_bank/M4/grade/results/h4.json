@@ -1,0 +1,64 @@
+{
+  "key": "h4",
+  "proj": "hessian.js",
+  "tag": "Bug-4",
+  "refs": {
+    "": "d996501c087a3cecc5ce3e470106ebdb90657ca9",
+    "-test": "b4ee2ba4aa70216bcfc0af5f9279114f28bf884b",
+    "-fix": "63bb627b99267577e85c117008e8d896103b69c6",
+    "-full": "9e0204478c8952e1d505ea453a7006bc97f48f51",
+    "-original": "7c06f92bb85f47a3a9ed5c598b2157cd76bc76fa"
+  },
+  "tests": [
+    "test/long.test.js",
+    "test/object.test.js"
+  ],
+  "fixed": [
+    "lib/v1/encoder.js"
+  ],
+  "description": "Merge pull request #41 from node-modules/fix-null-issue",
+  "deps": "h2",
+  "zip_sha": "df17e2bf66a7828bf1ad754f31c500c1462cbe906f005a547b0dc689fbefa591",
+  "deps_sha": "97f025bd8b2f6ea82cd4c6bd54de931d49912af37c8c963a486979e0c060a133",
+  "box": "a8f3d4669fae408b9c89c0046a97e465",
+  "public": [
+    "test/long.test.js",
+    "test/object.test.js"
+  ],
+  "old": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 0,
+    "passed": 33,
+    "skipped": 0,
+    "failed": 0,
+    "reasons": []
+  },
+  "red": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "passed": 35,
+    "skipped": 0,
+    "failed": 1,
+    "reasons": [
+      [
+        "object.test.js v1.0 should write null for property like: { a: { \"$class\": \"yyy.yyy\", \"$\": null } }",
+        "expected Buffer [\n  4d,\n  74,\n  00,\n  07,\n  78,\n  78,\n  78,\n  2e,\n  78,\n  78,\n  78,\n  53,\n  00,\n  01,\n  61,\n  4d,\n  74,\n  00,\n  00,\n  53,\n  00,\n  01,\n  24,\n  4e,\n  53,\n  00,\n  06,\n  24,\n  63,\n  6c,\n  61,\n  73,\n  73,\n  53,\n  00,\n  07,\n  79,\n  79,\n  79,\n  2e,\n  79,\n  79,\n  79,\n  7a,\n  7a\n] to have pro"
+      ]
+    ]
+  },
+  "green": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 0,
+    "passed": 36,
+    "skipped": 0,
+    "failed": 0,
+    "reasons": []
+  },
+  "valid": true
+}

@@ -1,0 +1,25 @@
+{
+  "hidden": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 0,
+    "passed": 4,
+    "skipped": 0,
+    "failed": 0,
+    "reasons": [],
+    "box": "3bd5a13bbc01449485ccc79801c145ef",
+    "pass_all": true
+  },
+  "old": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 0,
+    "passed": 3,
+    "skipped": 0,
+    "failed": 0,
+    "reasons": [],
+    "box": "256ad02615d34ecfafeaf4e04298ffd6"
+  }
+}

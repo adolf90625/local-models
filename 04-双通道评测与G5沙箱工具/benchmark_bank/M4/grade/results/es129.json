@@ -1,0 +1,62 @@
+{
+  "key": "es129",
+  "proj": "eslint",
+  "tag": "Bug-129",
+  "refs": {
+    "": "b9e5b68f853404e852888ae0bd1d9e2712dbbca0",
+    "-test": "0e1253aea6a19994fb3ce4812caa051790938497",
+    "-fix": "15cf75c331bb46d976df511ae28ada823e2029ec",
+    "-full": "7d606620194abaa427b2462f00910c74a6eac191",
+    "-original": "72d41f0fd832ca8417244e138f8769add400fdec"
+  },
+  "tests": [
+    "tests/lib/rules/no-var.js"
+  ],
+  "fixed": [
+    "lib/rules/no-var.js"
+  ],
+  "description": "Fix: no-var autofix syntax error in single-line statements (fixes #7961) (#7962)",
+  "deps": "es",
+  "zip_sha": "9fbc0d27f9d88105c58c1975c28674103b9e64a8631b7bf9e204cbc65635a125",
+  "deps_sha": "6b517f7fdae121ab79f7fb767754ba6ed9eaf0955d01612b13011f135b6b6921",
+  "box": "1ef90758d3cb4fe9b3a9ee688cb55f29",
+  "public": [
+    "tests/lib/rules/no-var.js"
+  ],
+  "old": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 0,
+    "passed": 24,
+    "skipped": 0,
+    "failed": 0,
+    "reasons": []
+  },
+  "red": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "passed": 24,
+    "skipped": 0,
+    "failed": 1,
+    "reasons": [
+      [
+        "no-var invalid if (foo) var bar = 1;",
+        "Output is incorrect."
+      ]
+    ]
+  },
+  "green": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 0,
+    "passed": 25,
+    "skipped": 0,
+    "failed": 0,
+    "reasons": []
+  },
+  "valid": true
+}

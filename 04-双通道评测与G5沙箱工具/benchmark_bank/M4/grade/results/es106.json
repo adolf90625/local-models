@@ -1,0 +1,74 @@
+{
+  "key": "es106",
+  "proj": "eslint",
+  "tag": "Bug-106",
+  "refs": {
+    "": "d90ca46b0645a592c748051a79da18c35ac71003",
+    "-test": "526f7bb7301abb3dd172c80b6efc2be83bf5a5fe",
+    "-fix": "c7c4b3997df618325304c5827942dae3293899b6",
+    "-full": "5e56a8131f9a12c92df0274982c87af1e03e7a23",
+    "-original": "5c9a4add1ecbc9c9ea70a3bb68f974167f8b64f5"
+  },
+  "tests": [
+    "tests/lib/rules/quotes.js"
+  ],
+  "fixed": [
+    "lib/rules/quotes.js"
+  ],
+  "description": "Fix: Prevent `quotes` from fixing templates to directives (fixes #7610) (#7617)",
+  "deps": "es",
+  "zip_sha": "c9baeb88c92241923e574febc201cecbe6ea729d7361ee7e0a0be3b83fba0fcc",
+  "deps_sha": "6b517f7fdae121ab79f7fb767754ba6ed9eaf0955d01612b13011f135b6b6921",
+  "box": "b3176964eb8f4026af2318414d484a42",
+  "public": [
+    "tests/lib/rules/quotes.js"
+  ],
+  "old": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 0,
+    "passed": 58,
+    "skipped": 0,
+    "failed": 0,
+    "reasons": []
+  },
+  "red": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "passed": 60,
+    "skipped": 0,
+    "failed": 4,
+    "reasons": [
+      [
+        "quotes invalid `use strict`;",
+        "Output is incorrect."
+      ],
+      [
+        "quotes invalid function foo() { `use strict`; foo(); }",
+        "Output is incorrect."
+      ],
+      [
+        "quotes invalid foo = function() { `use strict`; foo(); }",
+        "Output is incorrect."
+      ],
+      [
+        "quotes invalid () => { `use strict`; foo(); }",
+        "Output is incorrect."
+      ]
+    ]
+  },
+  "green": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 0,
+    "passed": 64,
+    "skipped": 0,
+    "failed": 0,
+    "reasons": []
+  },
+  "valid": true
+}

@@ -1,0 +1,333 @@
+--- v16/frontend.py
++++ v17_final/frontend.py
+@@ -1778,7 +1778,8 @@
+     t = s[len(ARGS_START):]
+     body = t.lstrip()
+     try:
+-        obj, end = json.JSONDecoder(object_pairs_hook=_n0_object).raw_decode(body)
++        obj, end = json.JSONDecoder(
++            object_pairs_hook=_n0_object, parse_constant=_n0_reject_constant, parse_float=_n0_float).raw_decode(body)
+     except json.JSONDecodeError:
+         return None
+     if not isinstance(obj, dict):
+@@ -2010,7 +2011,7 @@
+         body = body[m.end():].rstrip()
+         body = body[:-3] if body.endswith("```") else body
+     try:
+-        obj = json.loads(body, object_pairs_hook=_n0_object)
++        obj = json.loads(body, object_pairs_hook=_n0_object, parse_constant=_n0_reject_constant, parse_float=_n0_float)
+     except json.JSONDecodeError:
+         return None
+     if not isinstance(obj, dict) or not isinstance(obj.get("name"), str) or obj["name"] not in schemas:
+@@ -2018,7 +2019,7 @@
+     args = obj.get("arguments", obj.get("parameters", {}))
+     if isinstance(args, str):
+         try:
+-            args = json.loads(args, object_pairs_hook=_n0_object)
++            args = json.loads(args, object_pairs_hook=_n0_object, parse_constant=_n0_reject_constant, parse_float=_n0_float)
+         except json.JSONDecodeError:
+             return None
+     if args is None:
+@@ -2027,8 +2028,9 @@
+         return None
+     name = obj["name"]
+     props, required = _tool_params(schemas[name])
+-    params = schemas[name].get("parameters") or {}
+-    args = _n0_fields(args, props, set(required), decode_extras=params.get("additionalProperties") is False)
++    raw_params = schemas[name].get("parameters")
++    decode_extras = isinstance(raw_params, dict) and raw_params.get("additionalProperties") is False
++    args = _n0_fields(args, props, set(required), decode_extras=decode_extras)
+     _n0_check(name, args, schemas[name], notes)
+     return ToolCall(name=name, arguments=args)
+ 
+@@ -2368,7 +2370,7 @@
+         held_json = False
+         if isinstance(inner, str):
+             try:
+-                parsed = json.loads(inner, object_pairs_hook=_n0_object)
++                parsed = json.loads(inner, object_pairs_hook=_n0_object, parse_constant=_n0_reject_constant, parse_float=_n0_float)
+             except json.JSONDecodeError:
+                 parsed = None
+             if isinstance(parsed, (dict, list, str)):
+@@ -2453,6 +2455,48 @@
+     return obj
+ 
+ 
++class _NonFiniteError(ValueError):
++    """Raised when JSON decoding encounters NaN, Infinity, -Infinity, or float overflow."""
++
++
++def _n0_reject_constant(token: str):
++    raise _NonFiniteError(f"non-finite JSON constant: {token}")
++
++
++def _n0_float(token: str) -> float:
++    n = float(token)
++    if not math.isfinite(n):
++        raise _NonFiniteError("non-finite number")
++    return n
++
++
++def _n0_json_safe(value) -> bool:
++    if value is None or isinstance(value, (bool, int, str)):
++        return True
++    if isinstance(value, float):
++        return math.isfinite(value)
++    if isinstance(value, list):
++        return all(_n0_json_safe(v) for v in value)
++    if isinstance(value, dict):
++        return all(isinstance(k, str) and _n0_json_safe(v) for k, v in value.items())
++    return False
++
++
++def _n0_string_only(spec) -> bool:
++    if not isinstance(spec, dict):
++        return False
++    if any(k in spec for k in ("anyOf", "oneOf", "allOf", "nullable")):
++        return False
++    if spec.get("type") in ("string", ["string"]):
++        return True
++    if "type" not in spec:
++        if "const" in spec and isinstance(spec["const"], str):
++            return True
++        if "enum" in spec and isinstance(spec["enum"], list) and spec["enum"] and all(isinstance(v, str) for v in spec["enum"]):
++            return True
++    return False
++
++
+ def _n0_valid(value, spec):
+     """Validate the supported tool schema keywords on both parser paths."""
+     if not isinstance(spec, dict):
+@@ -2489,8 +2533,7 @@
+ 
+ def _n0_decode(text, spec, *, optional=False, declared_prop=True):
+     """Plain strings are verbatim. A duplicate key is never a string fallback."""
+-    if isinstance(spec, dict) and spec.get("type") in ("string", ["string"]) and not any(
+-            key in spec for key in ("anyOf", "oneOf", "allOf", "nullable")):
++    if _n0_string_only(spec):
+         return text
+     declared = declared_type(spec)
+     s = text.strip()
+@@ -2502,30 +2545,23 @@
+                 return None
+             if optional:
+                 return _SKIP
+-            raise ValueError("null or empty required parameter")
++            return None if s.lower() in ("null", "none") else ""
+         if _declares(declared, "boolean") and s.lower() in ("true", "false"):
+-            bval = s.lower() == "true"  # #5979: Python spelling
+-            if _n0_valid(bval, spec):
+-                return bval
+-            raise ValueError("invalid boolean parameter")
++            return s.lower() == "true"  # #5979: Python spelling
+     try:
+-        value = json.loads(text, object_pairs_hook=_n0_object)
++        value = json.loads(text, object_pairs_hook=_n0_object, parse_constant=_n0_reject_constant, parse_float=_n0_float)
++    except _NonFiniteError:
++        if declared_prop and isinstance(spec, dict) and spec and _n0_valid(text, spec):
++            return text
++        raise
+     except json.JSONDecodeError:
+-        # Accept only the numeric spellings supported by coerce_value, subject to the full schema.
++        # Accept only the numeric spellings supported by coerce_value; let client validate constraints.
+         if non_string and _declares(declared, "integer") and re.fullmatch(r"[+-]?[0-9]+", s):
+-            n = int(s)
+-            if _n0_valid(n, spec):
+-                return n
+-            raise ValueError("invalid integer parameter")
++            return int(s)
+         if non_string and _declares(declared, "number") and re.fullmatch(
+                 r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?", s):
+-            n = float(s)
+-            if math.isfinite(n) and _n0_valid(n, spec):
+-                return n
+-            raise ValueError("invalid number parameter")
+-        if _n0_valid(text, spec):
+-            return text
+-        raise
++            return _n0_float(s)
++        return text
+     # If valid JSON violates schema constraints (e.g. minimum) while the raw text
+     # itself is valid under a string branch (e.g. oneOf: [integer(min>=1), string]),
+     # keep the string; duplicate JSON keys still raise ValueError above.
+@@ -2547,6 +2583,10 @@
+             value = _n0_decode("null" if value is None else value, spec, optional=key not in required)
+             if value is _SKIP:
+                 continue
++        elif declared is None and key in props and isinstance(value, str) and not _n0_string_only(spec) and not _n0_valid(value, spec):
++            value = _n0_decode(value, spec, optional=key not in required)
++            if value is _SKIP:
++                continue
+         args[key] = value
+     return args
+ 
+@@ -2557,31 +2597,45 @@
+     return any(n % k == 0 and lines[:k] * (n // k) == lines for k in range(1, n // 2 + 1))
+ 
+ 
++def _n0_schema_issues(args, params) -> list[str]:
++    if not isinstance(params, dict):
++        return [] if params is True else ["root_schema_false"]
++    issues = []
++    props = params.get("properties") or {}
++    missing = sorted(k for k in (params.get("required") or ()) if k not in args)
++    if missing:
++        issues.append("missing_required:" + ",".join(missing))
++    addl = params.get("additionalProperties", True)
++    if addl is False:
++        extras = sorted(k for k in args if k not in props)
++        if extras:
++            issues.append("undeclared:" + ",".join(extras))
++    invalid = sorted(
++        k for k, v in args.items()
++        if (k in props and not _n0_valid(v, props[k]))
++        or (k not in props and isinstance(addl, dict) and not _n0_valid(v, addl))
++    )
++    if invalid:
++        issues.append("invalid_field:" + ",".join(invalid))
++    root_kw = {k: params[k] for k in ("anyOf", "oneOf", "allOf", "const", "enum") if k in params}
++    if (root_kw and not _n0_valid(args, root_kw)) or (not issues and not _n0_valid(args, params)):
++        issues.append("root_constraint")
++    return issues
++
++
+ def _n0_check(name, args, schema, notes):
+-    params = schema.get("parameters") or {}
+-    checked = args
+-    extras = []
+-    if isinstance(args, dict) and isinstance(params, dict) and params.get("additionalProperties") is False:
+-        props = params.get("properties") or {}
+-        extras = [k for k in args if k not in props]
+-        if extras:
+-            # Only project the root for closed additionalProperties. Every declared
+-            # field and any root combinator/const/enum still apply strictly.
+-            checked = {k: v for k, v in args.items() if k in props}
+-            combinators = {k: params[k] for k in ("anyOf", "oneOf", "allOf", "const", "enum") if k in params}
+-            if (not checked or not all(_n0_valid(args[k], {}) for k in extras)
+-                    or (combinators and not _n0_valid(args, combinators))):
+-                raise ValueError("parameters do not match the declared tool")
+-    if not _n0_valid(checked, params):
+-        raise ValueError("parameters do not match the declared tool")
+-    if (schema.get("name") or name) in ("exec", "exec_command"):
+-        cmd = args.get("cmd")
+-        if not isinstance(cmd, str) or not cmd.strip():
++    if not isinstance(args, dict) or not _n0_json_safe(args):
++        raise ValueError("non-JSON-safe tool arguments")
++    if (schema.get("name") or name) in ("exec", "exec_command") and "cmd" in args:
++        cmd = args["cmd"]
++        if isinstance(cmd, str) and not cmd.strip():
+             raise ValueError("empty command")
+-        if notes is not None and _n0_command_ambiguous(cmd):
++        if isinstance(cmd, str) and notes is not None and _n0_command_ambiguous(cmd):
+             notes.append("repeated command block")
+-    if extras and notes is not None:
+-        notes.append("undeclared parameter forwarded: " + ",".join(sorted(extras)))
++    raw_params = schema.get("parameters", {})
++    issues = _n0_schema_issues(args, {} if raw_params is None else raw_params)
++    if issues and notes is not None:
++        notes.append("schema mismatch forwarded: " + "; ".join(issues))
+ 
+ 
+ def parse_tool_call(body: str, schema: dict | None = None, notes: list | None = None, recover: bool = False) -> ToolCall:
+@@ -2593,7 +2647,8 @@
+         raise ValueError("malformed tool call: " + body[:80])
+     name = body[len("<function="):body.index(">")].strip()      # `<function= capture>`: the model's stray space
+     rest = body[body.index(">") + 1:]
+-    params = (schema or {}).get("parameters") or {}
++    raw_params = (schema or {}).get("parameters")
++    params = raw_params if isinstance(raw_params, dict) else {}
+     props = params.get("properties") or {}
+     required = set(params.get("required") or ())
+     decode_extras = params.get("additionalProperties") is False
+@@ -3390,7 +3445,7 @@
+             return None
+         name = m.group(1).strip()
+         name = self.aliases.get(name, name)
+-        props = ((self.schemas.get(name) or {}).get("parameters") or {}).get("properties") or {}
++        props, _ = _tool_params(self.schemas.get(name))
+         return set(props) or None
+ 
+     def _wrapped_call_end(self) -> int:
+@@ -3432,7 +3487,7 @@
+                 if raw_name != raw_name.strip() and name not in self.schemas:
+                     return out
+                 self.scall = ToolCall(name=name, arguments={})
+-                props = ((self.schemas.get(name) or {}).get("parameters") or {}).get("properties") or {}
++                props, _ = _tool_params(self.schemas.get(name))
+                 self.sdeclared = {k: declared_type(v) for k, v in props.items()}
+                 out.append(Event("tool_start", call=self.scall))
+                 args("{")
+@@ -3444,7 +3499,8 @@
+                 got = None
+                 if self.recover and stripped.startswith("{") and not self.sset:
+                     # #6022: `<function=T>{"k": v}</function>`: the JSON object is the call's arguments (as parse_tool_call reads it), held until whole
+-                    params = (self.schemas.get(self.scall.name) or {}).get("parameters") or {}
++                    raw_params = (self.schemas.get(self.scall.name) or {}).get("parameters")
++                    params = raw_params if isinstance(raw_params, dict) else {}
+                     props = params.get("properties") or {}
+                     try:
+                         whole = json_args(ARGS_START + stripped, props,
+@@ -3465,7 +3521,8 @@
+                 if self.recover and (stripped.startswith(ARGS_START) or (stripped and ARGS_START.startswith(stripped))):
+                     # #6032 R3: the arguments as one JSON object: held until it is whole, then sent with the call's
+                     # other non-string values when it closes (as parse_tool_call reads it); a cut one sends nothing
+-                    params = (self.schemas.get(self.scall.name) or {}).get("parameters") or {}
++                    raw_params = (self.schemas.get(self.scall.name) or {}).get("parameters")
++                    params = raw_params if isinstance(raw_params, dict) else {}
+                     props = params.get("properties") or {}
+                     try:
+                         whole = json_args(stripped, props,
+@@ -3730,9 +3787,8 @@
+         """The one declared tool whose properties hold every one of `names` and whose required parameters are all in them."""
+         found = []
+         for tname, schema in self.schemas.items():
+-            params = (schema or {}).get("parameters") or {}
+-            props = params.get("properties") or {}
+-            if names and all(n in props for n in names) and all(r in names for r in params.get("required") or []):
++            props, required = _tool_params(schema)
++            if names and all(n in props for n in names) and all(r in names for r in required):
+                 found.append(tname)
+         return found[0] if len(found) == 1 else None
+ 
+@@ -4483,8 +4539,15 @@
+ 
+     def _emit_call(self, call: ToolCall) -> Event:
+         """Emit a tool_call event, converting display-field arguments when display_filter is active."""
+-        if self.display_filter is not None and call is not None and isinstance(call.arguments, dict):
+-            call.arguments = self.display_filter.convert_obj(call.arguments)
++        if call is not None and isinstance(call.arguments, dict):
++            params = (self.schemas.get(call.name) or {}).get("parameters")
++            req_fields = (params.get("required") if isinstance(params, dict) else None) or []
++            if req_fields:
++                missing = [r for r in req_fields if r not in call.arguments]
++                if missing:
++                    self.missing_required.append({"name": call.name, "missing": missing})
++            if self.display_filter is not None:
++                call.arguments = self.display_filter.convert_obj(call.arguments)
+         return Event("tool_call", call=call)
+ 
+     def _finish_call(self, body: str) -> list[Event]:
+@@ -4499,11 +4562,6 @@
+         call.name = name
+         if self.scall is not None:
+             call.id = self.scall.id
+-        req_fields = ((self.schemas.get(call.name) or {}).get("parameters") or {}).get("required") or []
+-        if req_fields and isinstance(call.arguments, dict):
+-            missing = [r for r in req_fields if r not in call.arguments]
+-            if missing:
+-                self.missing_required.append({"name": call.name, "missing": missing})
+         self._reset_scan()
+         self.state, self.lead = "content", True
+         return [self._emit_call(call)]
+@@ -4622,11 +4680,6 @@
+                     live = self._live_call
+                     self._live_call = None
+                     call = ToolCall(name=live.name, arguments=json.loads(raw_json), id=live.id)
+-                    req_fields = ((self.schemas.get(call.name) or {}).get("parameters") or {}).get("required") or []
+-                    if req_fields and isinstance(call.arguments, dict):
+-                        missing = [r for r in req_fields if r not in call.arguments]
+-                        if missing:
+-                            self.missing_required.append({"name": call.name, "missing": missing})
+                     self.state, self.lead = "content", True
+                     out.append(self._emit_call(call))
+                 else:

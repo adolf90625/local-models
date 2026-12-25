@@ -1,0 +1,13 @@
+{
+  "selected_from": "A4_256k_int8_r20k_df2selq4_c07",
+  "selected_at": "2026-12-24T23:02:00+08:00",
+  "rationale": "Native 256K context without YaRN, int8 KV halves pinned RAM (3.09 vs 6.00 GiB) keeping Windows Commit <=100.5/109.5 GiB (9.07 GiB free), +237 VRAM expert slots (6514), +22% faster 18K cold prefill (5592 tok/s), +67% faster decode vs baseline (145-147 vs 86-94 tok/s) via lossless DFlash2 selq4, zero conversation-cache Commit staircase or SSD spill.",
+  "max_context": 262144,
+  "kv": "int8",
+  "kv_resident": 20480,
+  "conv_cache_mib": 0,
+  "draft": "dflash2_selq4",
+  "spec": 6,
+  "draft_conf": 0.7,
+  "reasoning_effort": "high"
+}

@@ -1,0 +1,92 @@
+{
+  "deployed_at": "2026-12-25T10:30:00+08:00",
+  "archived_at": "2026-12-25T10:35:00+08:00",
+  "strata_version": "0.1.93",
+  "patch_version": "G1 V1.7",
+  "original_sha256": "0c0daed7d259027f43928f217ebba377e32474cceae306d569ace1dd982da496",
+  "deployed_sha256": "5de9307cdcaea90c507254f84a24dbf4360ca1b5314c210a3ecc401873d8e682",
+  "frontend_targets": [
+    "%LOCALAPPDATA%\\Strata\\components\\control\\0.1.93\\serve\\frontend.py",
+    "%LOCALAPPDATA%\\Strata\\terminal\\0.1.93\\serve\\frontend.py"
+  ],
+  "frontend_backups": [
+    "<REPO_ROOT>\\02-线上部署与一键回滚包\\backups\\control_0.1.93_frontend.py.orig",
+    "<REPO_ROOT>\\02-线上部署与一键回滚包\\backups\\terminal_0.1.93_frontend.py.orig"
+  ],
+  "rollback_script": "<REPO_ROOT>\\02-线上部署与一键回滚包\\rollback_to_0193_official.ps1",
+  "reapply_script": "<REPO_ROOT>\\02-线上部署与一键回滚包\\reapply_v17.ps1",
+  "official_to_v17_diff": "<REPO_ROOT>\\02-线上部署与一键回滚包\\release\\official_0193_to_v17.diff",
+  "launcher_plan_b": {
+    "bat": "<LAUNCHER_ROOT>\\Codex本地模型-离线启动.bat",
+    "updated_files": [
+      "<LOCAL_BRAIN_DIR>\\codex-v1\\qwen4.json",
+      "<LOCAL_BRAIN_DIR>\\codex-v1\\qwen38.json",
+      "<LOCAL_BRAIN_DIR>\\codex-v1\\menu.py"
+    ],
+    "backups_dir": "<REPO_ROOT>\\02-线上部署与一键回滚包\\backups\\codex-v1",
+    "qwen4_defaults": {
+      "kv": "fp16",
+      "max_context": 1048576,
+      "kv_resident": 20480,
+      "batch": 1,
+      "prefill": "auto",
+      "spec": 3,
+      "conversation_cache_mib": 0,
+      "reasoning_effort": "high",
+      "cli_context_window": 1048576,
+      "cli_auto_compact_token_limit": 262144,
+      "cli_sandbox": "workspace-write",
+      "cli_approval": "on-request"
+    },
+    "qwen38_defaults": {
+      "kv": "int8",
+      "max_context": 262144,
+      "kv_resident": 20480,
+      "prefill": "auto",
+      "draft": "dflash2",
+      "draft_model": "<DFLASH2_DIR>\\qwen3.8-flash-next-dflash2.q4_0-selq4.pack",
+      "spec": 6,
+      "draft_conf": 0.7,
+      "conversation_cache_mib": 0,
+      "reasoning_effort": "high",
+      "cli_context_window": 262144,
+      "cli_auto_compact_token_limit": 196608,
+      "cli_sandbox": "workspace-write",
+      "cli_approval": "on-request",
+      "qwen38_json_before_sha256": "00a06ff331c83a8208c8e0d2c22cd7006ed0ffe45656e5242a5478869dd65f3a",
+      "qwen38_json_after_sha256": "c78ac9f48f8f4a534007ff6c36c4ce3eeed3a7d3c6bfdfae5b54251535ac56fe",
+      "menu_py_before_sha256": "ce1c280fc5776f6d938f89ffcdfeb55ddfaf67ca5608c542527a41c7fbb7f39f",
+      "menu_py_after_sha256": "b89379c4b42a4d3be4beb8e4418f725196681acae4e25a36ca2ee157dabf8a74",
+      "rollback_script": "<REPO_ROOT>\\02-线上部署与一键回滚包\\rollback_qwen38_launcher.ps1",
+      "reapply_script": "<REPO_ROOT>\\02-线上部署与一键回滚包\\reapply_qwen38_golden.ps1"
+    },
+    "glimmer_defaults": {
+      "deployed_at": "2026-12-25T14:02:00+08:00",
+      "strata_version": "0.1.94",
+      "frontend_v17_0194_sha256": "e86f85fc76f60e773c19fa705953636dee0caafbb2bc8a7d01d6aeb7125e36dc",
+      "port": 8098,
+      "provider_id": "strata-glimmer-1-5-30b",
+      "model_name": "glimmer-chips-ud-q4_k_xl",
+      "kv": "q8_0",
+      "ctx": 262144,
+      "parallel": 1,
+      "draft_file": "<MODELS_DIR>\\gguf\\dflash-Muse-Glimmer-1.5-30B-Q4_K.gguf",
+      "draft_revision": "910b6e20c9764098ef08b708df2e2be98a3c8394",
+      "draft_k": 7,
+      "mmproj_file": "<MODELS_DIR>\\gguf\\mmproj-Muse-Glimmer-1.5-30B-Q8_0.gguf",
+      "vision_mode": "cpu",
+      "tokenizer": "<PACKS_DIR>\\glimmer-1.5-30b-chips-ud-q4_k_xl\\tokenizer",
+      "reasoning_effort": "high",
+      "cli_context_window": 262144,
+      "cli_auto_compact_token_limit": 196608,
+      "cli_sandbox": "workspace-write",
+      "cli_approval": "on-request",
+      "glimmer_json_sha256": "b96e43a24005b08348bf44f2d76120b4c933eecc5570cdd650cd0bec8abdcbc6",
+      "menu_py_before_sha256": "b89379c4b42a4d3be4beb8e4418f725196681acae4e25a36ca2ee157dabf8a74",
+      "menu_py_after_sha256": "bdcf5d282b88ee66b0455ce726fe7c2f5660f34fee0a1fbe6370499c419a2679",
+      "rollback_script": "<REPO_ROOT>\\02-线上部署与一键回滚包\\rollback_glimmer_launcher.ps1",
+      "reapply_script": "<REPO_ROOT>\\02-线上部署与一键回滚包\\reapply_glimmer_golden.ps1"
+    },
+    "check_passed": "11/11 (Qwen4 x 4 KV + Qwen3.8 x 4 KV + Glimmer x 3 KV, EXIT=0)"
+  }
+}

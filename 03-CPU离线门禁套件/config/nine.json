@@ -1,0 +1,149 @@
+[
+  {
+    "id": "M5-33",
+    "task": 12,
+    "entry": "agent",
+    "fn": "exec",
+    "params": [
+      "cmd"
+    ],
+    "prefix_length": 32,
+    "finish": "stop",
+    "line": 7514,
+    "tool_digest": "eda9d71d1e8aed9ec2817c6d4984ab1447e293e45dbae4fda8dec026a6455f33",
+    "declaration_count": 13,
+    "raw_stream": "unknown",
+    "input": "synthetic_surrogate"
+  },
+  {
+    "id": "M5-38",
+    "task": 14,
+    "entry": "chat",
+    "fn": "exec",
+    "params": [
+      "cmd",
+      "workdir"
+    ],
+    "prefix_length": 17,
+    "finish": "stop",
+    "line": 27950,
+    "tool_digest": "c2917afcb55407626124186b0d22f66e9e0f41be1707057d0577ae2bd9b76f20",
+    "declaration_count": 18,
+    "raw_stream": "unknown",
+    "input": "synthetic_surrogate"
+  },
+  {
+    "id": "M5-39",
+    "task": 15,
+    "entry": "chat",
+    "fn": "exec",
+    "params": [
+      "cmd",
+      "workdir"
+    ],
+    "prefix_length": 0,
+    "finish": "stop",
+    "line": 28118,
+    "tool_digest": "c2917afcb55407626124186b0d22f66e9e0f41be1707057d0577ae2bd9b76f20",
+    "declaration_count": 18,
+    "raw_stream": "unknown",
+    "input": "synthetic_surrogate"
+  },
+  {
+    "id": "M5-40",
+    "task": 15,
+    "entry": "agent",
+    "fn": "exec",
+    "params": [
+      "cmd"
+    ],
+    "prefix_length": 60,
+    "finish": "stop",
+    "line": 28148,
+    "tool_digest": "eda9d71d1e8aed9ec2817c6d4984ab1447e293e45dbae4fda8dec026a6455f33",
+    "declaration_count": 13,
+    "raw_stream": "unknown",
+    "input": "synthetic_surrogate"
+  },
+  {
+    "id": "M5-41",
+    "task": 16,
+    "entry": "agent",
+    "fn": "exec",
+    "params": [
+      "cmd",
+      "workdir"
+    ],
+    "prefix_length": 25,
+    "finish": "stop",
+    "line": 28250,
+    "tool_digest": "eda9d71d1e8aed9ec2817c6d4984ab1447e293e45dbae4fda8dec026a6455f33",
+    "declaration_count": 13,
+    "raw_stream": "unknown",
+    "input": "synthetic_surrogate"
+  },
+  {
+    "id": "M5-44",
+    "task": 17,
+    "entry": "agent",
+    "fn": "exec",
+    "params": [
+      "cmd"
+    ],
+    "prefix_length": 67,
+    "finish": "stop",
+    "line": 28742,
+    "tool_digest": "eda9d71d1e8aed9ec2817c6d4984ab1447e293e45dbae4fda8dec026a6455f33",
+    "declaration_count": 13,
+    "raw_stream": "unknown",
+    "input": "synthetic_surrogate"
+  },
+  {
+    "id": "M5-46",
+    "task": 18,
+    "entry": "chat",
+    "fn": "apply_patch",
+    "params": [
+      "input"
+    ],
+    "prefix_length": 37,
+    "finish": "stop",
+    "line": 29390,
+    "tool_digest": "c2917afcb55407626124186b0d22f66e9e0f41be1707057d0577ae2bd9b76f20",
+    "declaration_count": 18,
+    "raw_stream": "unknown",
+    "input": "synthetic_surrogate"
+  },
+  {
+    "id": "M5-52",
+    "task": 1,
+    "entry": "chat",
+    "fn": "exec",
+    "params": [
+      "cmd"
+    ],
+    "prefix_length": 0,
+    "finish": "stop",
+    "line": 74,
+    "tool_digest": "c2917afcb55407626124186b0d22f66e9e0f41be1707057d0577ae2bd9b76f20",
+    "declaration_count": 18,
+    "raw_stream": "unknown",
+    "input": "synthetic_surrogate"
+  },
+  {
+    "id": "M5-57",
+    "task": 14,
+    "entry": "chat",
+    "fn": "exec",
+    "params": [
+      "cmd"
+    ],
+    "prefix_length": 43,
+    "finish": "stop",
+    "line": 3949,
+    "tool_digest": "c2917afcb55407626124186b0d22f66e9e0f41be1707057d0577ae2bd9b76f20",
+    "declaration_count": 18,
+    "raw_stream": "unknown",
+    "input": "synthetic_surrogate"
+  }
+]

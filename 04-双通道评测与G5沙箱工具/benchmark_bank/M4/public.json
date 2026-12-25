@@ -1,0 +1,165 @@
+[
+  {
+    "number": 1,
+    "key": "ex5",
+    "project": "express",
+    "tier": "easy",
+    "task": "Express 的路径判定工具把 Windows 盘符后接正斜杠的绝对路径误认为相对路径。修正识别，保留反斜杠、Unix 和相对路径原有行为。",
+    "allowed": [
+      "lib/utils.js"
+    ],
+    "archive": "ex5.zip",
+    "sha256": "aea673d3334348936de7ed83195c8c467dbabdbb28b313c4997eee27c21c0281",
+    "public": [
+      "test/utils.js"
+    ],
+    "old_conflict": false
+  },
+  {
+    "number": 2,
+    "key": "es1",
+    "project": "eslint",
+    "tier": "easy",
+    "task": "ESLint 的 no-obj-calls 在 ES2015 环境漏报将全局 Reflect 当函数调用的情况。应与类似的不可调用全局对象一致处理，不误报合法的局部同名函数。",
+    "allowed": [
+      "lib/rules/no-obj-calls.js"
+    ],
+    "archive": "es1.zip",
+    "sha256": "ac8bdf730d66869719027dbb8fbcaba15c559a1f578b67450a61f71b6fab548a",
+    "public": [
+      "tests/lib/rules/no-obj-calls.js"
+    ],
+    "old_conflict": false
+  },
+  {
+    "number": 3,
+    "key": "es6",
+    "project": "eslint",
+    "tier": "easy",
+    "task": "ESLint 的 arrow-spacing 遇到默认参数本身是箭头函数的嵌套声明时，可能漏报外层箭头间距。保持既有配置及自动修复行为。",
+    "allowed": [
+      "lib/rules/arrow-spacing.js"
+    ],
+    "archive": "es6.zip",
+    "sha256": "597fb8ee871fb2b8150de0daae7a1d0d5e4a1d18ac84228ccc8f90a8341656f0",
+    "public": [
+      "tests/lib/rules/arrow-spacing.js"
+    ],
+    "old_conflict": false
+  },
+  {
+    "number": 4,
+    "key": "es11",
+    "project": "eslint",
+    "tier": "medium",
+    "task": "ESLint curly 规则使用 multi-or-nest 时，若代码块内单条语句前另起一行有注释，现有规则会错误要求去掉花括号。仅在控制结构外部的注释不应影响该判断。",
+    "allowed": [
+      "lib/rules/curly.js"
+    ],
+    "archive": "es11.zip",
+    "sha256": "fdb20e352b3755e9dfb37069dc884d36a74827e17d922fc7821c2a91950ddc8b",
+    "public": [
+      "tests/lib/rules/curly.js"
+    ],
+    "old_conflict": false
+  },
+  {
+    "number": 5,
+    "key": "es24",
+    "project": "eslint",
+    "tier": "medium",
+    "task": "ESLint no-extra-boolean-cast 在取反 Boolean 调用时有错误自动修复。检查无参（包括括号包裹）、多参、展开参数、序列表达式的行为。保留冗余诊断，不要改变副作用或生成无效代码，无法安全修复时保留原文。",
+    "allowed": [
+      "lib/rules/no-extra-boolean-cast.js"
+    ],
+    "archive": "es24.zip",
+    "sha256": "3db1343f3234ccd2eb0d0026edc614c505dc5e77c686c60e3beab1c7bd8cac18",
+    "public": [
+      "tests/lib/rules/no-extra-boolean-cast.js"
+    ],
+    "old_conflict": false
+  },
+  {
+    "number": 6,
+    "key": "h5",
+    "project": "hessian.js",
+    "tier": "medium",
+    "task": "Hessian 2.0 编码显式 long 类型、值为十进制字符串时会报 src.copy is not a function。让它正确处理长整数字符串，保持紧凑编码与完整精度，避免破坏已有数字输入。",
+    "allowed": [
+      "lib/v2/encoder.js"
+    ],
+    "archive": "h5.zip",
+    "sha256": "bf290884b2b48330394a8b7d082f6d7508bacec7c4197105d791898c96164663",
+    "public": [
+      "test/long.test.js"
+    ],
+    "old_conflict": false
+  },
+  {
+    "number": 7,
+    "key": "h8",
+    "project": "hessian.js",
+    "tier": "medium",
+    "task": "Hessian long 的安全整数边界与 ECMAScript 不一致。确保安全范围内返回数字，超出范围保持无损十进制字符串，特别检查正负 2 的 53 次幂附近的编解码。",
+    "allowed": [
+      "lib/utils.js"
+    ],
+    "archive": "h8.zip",
+    "sha256": "5b32899f8eee05ddf61ed6b5a90ff75f8720e0af8cdf39f80389733b6a2aa944",
+    "public": [
+      "test/v1.test.js"
+    ],
+    "old_conflict": true
+  },
+  {
+    "number": 8,
+    "key": "h2",
+    "project": "hessian.js",
+    "tier": "hard",
+    "task": "Hessian 解码 Map 为普通 JS 对象的兼容性回归。null 或复杂对象作为键时条目被丢弃。恢复按 JS 字符串键保留值的旧行为，同时保持两种协议版本及其他现有解码行为。",
+    "allowed": [
+      "lib/v1/decoder.js",
+      "lib/v2/decoder.js"
+    ],
+    "archive": "h2.zip",
+    "sha256": "3cff214536e59bfa50993d81437d6c5e8c4aa01adffa34ace9b2291ae8608b2a",
+    "public": [
+      "test/map.test.js"
+    ],
+    "old_conflict": true
+  },
+  {
+    "number": 9,
+    "key": "h7",
+    "project": "hessian.js",
+    "tier": "hard",
+    "task": "Hessian 将 ES6 Map 当作 java.util.Map 或 HashMap 编码时会丢失带有 Java 类型的键。确保两种协议下能往返保持键值关联，保留简单 Map 与普通对象的行为。",
+    "allowed": [
+      "lib/object.js",
+      "lib/v1/encoder.js"
+    ],
+    "archive": "h7.zip",
+    "sha256": "2eb2f547832d9f284042df1b454d6d80a02e98ee8081b502beca6473d5c9ab4f",
+    "public": [
+      "test/map.test.js"
+    ],
+    "old_conflict": false
+  },
+  {
+    "number": 10,
+    "key": "h6",
+    "project": "hessian.js",
+    "tier": "hard",
+    "task": "Hessian 解码 Java 内部类时，编译器产生的 this$数字 外部引用字段会造成循环，导致 JSON 序列化失败。处理两版协议，保持普通字段、对象引用与后续解码正确。",
+    "allowed": [
+      "lib/v1/decoder.js",
+      "lib/v2/decoder.js"
+    ],
+    "archive": "h6.zip",
+    "sha256": "04da4370500b911cb2251e24ba1a6cd064afc9cd6f19be9bf1ea38e8ce9e683e",
+    "public": [
+      "test/object.test.js"
+    ],
+    "old_conflict": true
+  }
+]

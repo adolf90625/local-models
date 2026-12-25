@@ -1,0 +1,1129 @@
+{
+  "started_at": "2026-12-25T12:39:01+08:00",
+  "arms": [
+    {
+      "arm": {
+        "name": "G0_256k_q8_nodraft",
+        "ctx": 262144,
+        "kv": "q8_0",
+        "dflash": false,
+        "draft_k": null,
+        "vision_mode": "cpu"
+      },
+      "mem_before": {
+        "ram_total_gib": 93.54,
+        "ram_avail_gib": 80.81,
+        "ram_used_gib": 12.74,
+        "commit_used_gib": 17.33,
+        "commit_limit_gib": 110.54,
+        "commit_free_gib": 93.21
+      },
+      "gpu_before": {
+        "vram_used_mib": 1975.0,
+        "vram_free_mib": 20634.0,
+        "vram_total_mib": 23028.0,
+        "temp_c": 55.25,
+        "watts": 42.15,
+        "gpu_util_pct": 0.0
+      },
+      "turns": {
+        "t1_tool_warmup": {
+          "status": 200,
+          "elapsed_s": 1.937,
+          "ttft_ms": 593.0,
+          "gen_s": 1.344,
+          "e2e_tok_s": 41.3,
+          "decode_tok_s": 59.52,
+          "finish_reason": "tool_calls",
+          "usage": {
+            "prompt_tokens": 1572,
+            "completion_tokens": 80,
+            "total_tokens": 1652,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 9
+            },
+            "service_tier": "standard"
+          },
+          "tool_calls": [
+            {
+              "id": "call_e7bfd9b83ed747f68b73c38a",
+              "name": "exec_command",
+              "arguments": "{\"cmd\":\"git status --short\"}"
+            }
+          ],
+          "reasoning_chars": 41,
+          "content_chars": 52
+        },
+        "t2_long_cold": {
+          "status": 200,
+          "elapsed_s": 15.547,
+          "ttft_ms": 4156.0,
+          "gen_s": 11.391,
+          "e2e_tok_s": 32.93,
+          "decode_tok_s": 44.95,
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 16393,
+            "completion_tokens": 512,
+            "total_tokens": 16905,
+            "prompt_tokens_details": {
+              "cached_tokens": 33
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 509
+            },
+            "service_tier": "standard"
+          },
+          "tool_calls": [],
+          "reasoning_full": "Analyze yoda.js. Need which function performs auto-fixing? getFlippedString returns string, used in fix: fixer => fixer.replaceText(node, getFlippedString(node)) inside BinaryExpression handler. So getFlippedString.\n\nWhat happens when negated or parenthesized expression like if (!(a === 1)) or !(1 === a) is auto-fixed?\n\nNeed examine getFlippedString: uses sourceCode.getTokensBetween(node.left, node.right).find(token => token.value === node.operator); textBeforeOperator = slice(node.left.range[1], operatorToken.range[0]); textAfterOperator = slice(operatorToken.range[1], node.right.range[0]); leftText = getText(node.left); rightText = getText(node.right); return rightText + textBeforeOperator + flipped + textAfterOperator + leftText;\n\nFor !(a === 1) with always? Wait a===1 literal on right, always expects left, so flip to 1===a . That works? Parentheses outside node, not included. So !(1===a) fine.\n\nBut negated? Maybe issue is when operand itself is parenthesized? Or unary? Wait maybe problem: getTokensBetween finds first token matching operator value. If left side contains same operator string? Example !(a === 1) ??? No.\n\nActually parenthesized expression: (a === 1) ??? Hmm maybe when left is parenthesized? Let's think: If expression is `!(1 === a)` with never, flip to a===1 fine.\n\nMaybe bug is when operand contains operator token inside? e.g., `if (!(a < b < 1))` no.\n\nWait maybe negated expression refers to UnaryExpression? looksLikeLiteral handles -1. But `!(a === 1)` ???\n\nCheck tests: they have comment preservation tests. getFlippedString preserves whitespace/comments between left and operator and between operator and right, but swaps texts. If left/right themselves contain parentheses? Example: `if ((1) === a)` ???\n\nAlternative interpretation: Parenthesized operand: `(a) === 1` ??? getText(node.left) includes parentheses? In ESTree, parentheses not in AST, range excludes parens. So flipping loses? Actually sourceCode.getText(node.left) returns text without parens, but range[1] is end of inner, so textBeforeOperator includes `) ` etc. Similarly textAfter... So swapping will move parens to wrong side? Let's",
+          "content_full": "",
+          "est_prefill_tok_s": 3944.4
+        },
+        "t3_prefix_reuse": {
+          "status": 200,
+          "elapsed_s": 10.078,
+          "ttft_ms": 141.0,
+          "gen_s": 9.937,
+          "e2e_tok_s": 50.8,
+          "decode_tok_s": 51.52,
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 16421,
+            "completion_tokens": 512,
+            "total_tokens": 16933,
+            "prompt_tokens_details": {
+              "cached_tokens": 16392
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 509
+            },
+            "service_tier": "standard"
+          },
+          "tool_calls": [],
+          "content_head": ""
+        },
+        "t4_cn_code": {
+          "status": 200,
+          "elapsed_s": 11.0,
+          "ttft_ms": 172.0,
+          "gen_s": 10.828,
+          "e2e_tok_s": 46.55,
+          "decode_tok_s": 47.28,
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 203,
+            "completion_tokens": 512,
+            "total_tokens": 715,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 135
+            },
+            "service_tier": "standard"
+          },
+          "tool_calls": [],
+          "content_head": "## 核心区别\n\n| 对比项 | `asyncio.TaskGroup` | `asyncio.gather()` |\n| :--- | :--- | :--- |\n| **引入版本** | Python 3.11+ | Python 3.5+ |\n| **异常处理** | **结构化并发**：任一任务抛异常，自动取消所有兄弟任务，并抛出 `ExceptionGroup` 聚合异常 | 默认：任一任务抛异常，**不取消**其他任务，直接返回；`return_exceptions=True` 时异常作为结果返回 |\n| **返回值** | 无返回值，需在任务内处理结果 | 返回结果列表，**顺序"
+        }
+      },
+      "load_s": 9.02,
+      "mem_loaded": {
+        "ram_total_gib": 93.54,
+        "ram_avail_gib": 79.27,
+        "ram_used_gib": 14.27,
+        "commit_used_gib": 35.88,
+        "commit_limit_gib": 110.54,
+        "commit_free_gib": 74.66
+      },
+      "gpu_loaded": {
+        "vram_used_mib": 19277.0,
+        "vram_free_mib": 3332.0,
+        "vram_total_mib": 23028.0,
+        "temp_c": 56.04,
+        "watts": 52.44,
+        "gpu_util_pct": 79.0
+      },
+      "exit_code": 1,
+      "peak": {
+        "commit_used_gib": 36.4,
+        "vram_used_mib": 19311.0,
+        "temp_c": 78.47,
+        "watts": 445.6,
+        "ram_avail_min_gib": 65.49
+      },
+      "mem_after": {
+        "ram_total_gib": 93.54,
+        "ram_avail_gib": 80.81,
+        "ram_used_gib": 12.74,
+        "commit_used_gib": 17.33,
+        "commit_limit_gib": 110.54,
+        "commit_free_gib": 93.22
+      },
+      "gpu_after": {
+        "vram_used_mib": 1979.0,
+        "vram_free_mib": 20630.0,
+        "vram_total_mib": 23028.0,
+        "temp_c": 47.25,
+        "watts": 41.81,
+        "gpu_util_pct": 0.0
+      },
+      "logs": {
+        "glimmer_log_highlights": [
+          "[glimmer] vision mmproj loaded on CPU/RAM (0 VRAM): <MODELS_DIR>\\gguf\\mmproj-Muse-Glimmer-1.5-30B-Q8_0.gguf (image_size=896, proj_dim=6656)",
+          "[glimmer] ready: arch=ada kv_global=q8_0(res=13/13,host_mib=0.0) kv_swa=fp16 ctx=262144 parallel=1 chunk=1024 swa_ring=4096 draft=0(host_sel=0,ring=0) suffix=1 fp8_pf=1 nvfp4_pf=1 tile_mib=128 bp_head=0 gpu_emb=1 cpu_ffn=0/0 paged_pages=0"
+        ],
+        "metrics_highlights": [
+          "{\"engine\": {\"model\": \"glimmer-chips-ud-q4_k_xl\", \"max_context\": 262144, \"images\": 1, \"gen\": 1, \"version\": \"0.1.94\", \"engine\": \"0.1.94\", \"arch\": \"muse-glimmer\", \"backend\": \"cuda\", \"gpus\": 1, \"vocab\": 202048, \"batch_slots\": 1, \"kv_global\": \"q8_0\", \"kv_swa\": \"fp16\", \"mtp\": 0, \"prefix_cache\": 1, \"drafting\": \"off\", \"drafting_note\": \"\"}, \"live\": {\"state\": \"idle\", \"queued\": 0, \"phase\": null, \"prompt_tokens\": null, \"prompt_read\": null, \"prompt_total\": null, \"generated\": null, \"max_tokens\": null, \"elapsed_s\": null, \"tok_s\": null, \"tok_s_mean\": null, \"prefill_tok_s_mean\": null, \"reused\": null, \"tok_s_window_s\": null}, \"requests\": [{\"id\": \"223e20175a86\", \"projection\": null, \"time\": 1798173578.4375165, \"duration_s\": 11.0, \"finish\": \"length\", \"gen\": 1, \"prompt_tokens\": 203, \"reused\": 0, \"output_tokens\": 512, \"first_engine_token_s\": 0.094, \"prompt_total\": 203, \"prompt_read\": null, \"reasoning_recoveries\": 0, \"reasoning_repeat_coverage\": 0.0, \"engine_generated\": 512, \"prompt_ms\": 93.6, \"wrapup_ms\": null, \"decode_ms\": 10897.3, \"decode_tok_s\": 47.0, \"hit_rate\": null, \"pcie_share\": null, \"ram_blobs\": null, \"file_blobs\": null, \"file_mb\": null, \"drafts_offered\": 414, \"drafts_accepted\": 40}, {\"id\": \"25faf8dc0fcf\", \"projection\": null, \"time\": 1798173568.3675566, \"duration_s\": 10.1, \"finish\": \"length\", \"gen\": 1, \"prompt_tokens\": 16421, \"reused\": 16392, \"output_tokens\": 512, \"first_engine_token_s\": 0.05, \"prompt_total\": 16421, \"prompt_read\": null, \"reasoning_recoveries\": 0, \"reasoning_repeat_coverage\": 0.0, \"engine_generated\": 512, \"prompt_ms\": 47.2, \"wrapup_ms\": null, \"decode_ms\": 10007.5, \"decode_tok_s\": 51.2, \"hit_rate\": null, \"pcie_share\": null, \"ram_blobs\": null, \"file_blobs\": null, \"file_mb\": null, \"drafts_offered\": 1686, \"drafts_accepted\": 136}, {\"id\": \"b3f2b7e2b82c\", \"projection\": null, \"time\": 1798173552.846443, \"duration_s\": 15.5, \"finish\": \"length\", \"gen\": 1, \"prompt_tokens\": 16393, \"reused\": 33, \"output_tokens\": 512, \"first_engine_token_s\": 4.032, \"prompt_total\": 16393, \"prompt_read\": null, \"reasoning_recoveries\": 0, \"reasoning_repeat_coverage\": 0.0, \"engine_generated\": 512, \"prompt_ms\": 4029.8, \"wrapup_ms\": null, \"decode_ms\": 11464.3, \"decode_tok_s\": 44.7, \"hit_rate\": null, \"pcie_share\": null, \"ram_blobs\": null, \"file_blobs\": null, \"file_mb\": null, \"drafts_offered\": 1478, \"drafts_accepted\": 70}, {\"id\": \"577aee559e1d\", \"projection\": null, \"time\": 1798173550.8653085, \"duration_s\": 1.9, \"finish\": \"stop\", \"gen\": 1, \"prompt_tokens\": 1572, \"reused\": 0, \"output_tokens\": 80, \"first_engine_token_s\": 0.515, \"prompt_total\": 1572, \"prompt_read\": null, \"reasoning_recoveries\": 0, \"reasoning_repeat_coverage\": 0.0, \"engine_generated\": 80, \"prompt_ms\": 515.0, \"wrapup_ms\": null, \"decode_ms\": 1426.3, \"decode_tok_s\": 56.1, \"hit_rate\": null, \"pcie_share\": null, \"ram_blobs\": null, \"file_blobs\": null, \"file_mb\": null, \"drafts_offered\": 250, \"drafts_accepted\": 25}], \"conversation_cache\": {\"enabled\": false, \"budget_mib\": null, \"slots\": null, \"parked\": 0, \"bytes\": 0, \"evictions\": 0, \"parks\": 0, \"restores\": 0, \"last_event\": null, \"last_tokens\": null, \"last_at\": null, \"refused\": {}, \"refused_total\": 0, \"last_refused\": null, \"disk_on\": false, \"disk_files\": 0, \"disk_mib\": 0.0, \"disk_cap_mib\": 0.0, \"disk_writes\": 0, \"disk_reads\": 0, \"requests\": 4, \"requests_reused\": 2, \"reused_tokens\": 16425, \"prompt_tokens\": 34589, \"last_reused\": 0, \"last_prompt\": 203}, \"requests_kept\": 4, \"totals\": {\"since\": 1798173550.6540747, \"requests\": 4, \"prompt_tokens\": 34589, \"reused\": 16425, \"output_tokens\": 1616, \"prompt_ms\": 4685.6, \"wrapup_ms\": 0.0, \"decode_ms\": 33795.399999999994, \"drafts_offered\": 3828, \"drafts_accepted\": 271}, \"hardware\": {\"gpu_util\": 100, \"gpu_mem_used\": 20682752000, \"gpu_mem_total\": 24146608128, \"gpu_temp\": 62, \"gpu_power\": 316.022, \"gpu_power_limit\": 450.0, \"gpu_pcie_gen\": 4, \"gpu_pcie_gen_max\": 4, \"gpu_pcie_width\": 16, \"gpu_pcie_width_max\": 16, \"gpu_pcie_rx_mb\": 0.619140625, \"gpu_pcie_tx_mb\": 65.66015625, \"gpu_pcie_bottleneck\": {\"card\": 0, \"gen\": 4, \"gen_max\": 4, \"width\": 16, \"width_max\": 16}, \"cpu\": 7.6, \"ram_used\": 15349542912, \"ram_total\": 100442791936, \"disk_read_mb\": 0.0, \"disk_write_mb\": 0.04576509879073703, \"tok_s\": 43.89763160924372, \"tok_s_mean\": 45.32423029395479, \"prefill_tok_s_mean\": 0.0}, \"hardware_static\": {\"gpu_name\": \"NVIDIA GeForce RTX 4090\", \"gpu_vram_total_mib\": null, \"gpu_count\": 1, \"gpu_note\": null, \"cpu_name\": \"AMD Ryzen 7 9850X3D 8-Core Processor\", \"cores\": 8, \"threads\": 16, \"sockets\": 1, \"numa_nodes\": 1, \"psutil\": true}, \"history\": {\"gpu_util\": [79, 100, 72, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100], \"gpu_mem_used\": [20653260800, 20653260800, 20663746560, 20663746560, 20663746560, 20663549952, 20663222272, 20662960128, 20662435840, 20668858368, 20680523776, 20680523776, 20680392704, 20680392704, 20680392704, 20682752000, 20682752000], \"gpu_temp\": [56, 66, 67, 77, 78, 78, 78, 69, 74, 69, 68, 67, 70, 69, 66, 66, 62], \"gpu_power\": [52.44, 237.8, 334.23, 433.69, 443.61, 444.28, 443.95, 341.16, 351.27, 352.7, 332.1, 320.65, 333.08, 350.33, 319.33, 321.96, 316.02], \"gpu_pcie_rx_mb\": [0.0, 0.57, 245.95, 30.09, 25.37, 25.18, 1.14, 1.24, 1.05, 4.53, 10.16, 12.11, 0.62, 1.53, 3.81, 0.62, 0.62], \"cpu\": [0.0, 5.8, 6.8, 4.9, 8.8, 5.0, 6.1, 7.6, 7.3, 9.2, 7.6, 7.2, 7.5, 7.3, 7.2, 9.4, 7.6], \"ram_used\": [15323930624, 15338483712, 15337885696, 15341719552, 15335497728, 15334174720, 15339057152, 15338696704, 15349399552, 15351369728, 15356108800, 15377350656, 15358242816, 15357800448, 15353860096, 15354220544, 15349542912], \"disk_read_mb\": [null, 0.0, 0.02, 0.09, 0.0, 0.0, 0.0, 0.0, 0.14, 0.76, 0.0, 0.0, 0.0, 0.0, 0.0, 0.02, 0.0], \"tok_s\": [0.0, 43.16, 0.0, 0.0, 0.0, 0.0, 42.33, 58.39, 73.96, 49.3, 42.49, 42.59, 44.96, 34.95, 43.93, 47.2, 43.9], \"prefill_tok_s_mean\": [0.0, 0.0, null, 4274.9, 4194.7, 4113.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}, \"time\": 1798173589.429904}"
+        ],
+        "has_schema_reject": false,
+        "has_v17_forwarded": false
+      },
+      "port_freed": true,
+      "lossless_vs_g0": "baseline"
+    },
+    {
+      "arm": {
+        "name": "G1_256k_q8_df2_k4",
+        "ctx": 262144,
+        "kv": "q8_0",
+        "dflash": true,
+        "draft_k": 4,
+        "vision_mode": "cpu",
+        "run_ablit_probe": true
+      },
+      "mem_before": {
+        "ram_total_gib": 93.54,
+        "ram_avail_gib": 80.81,
+        "ram_used_gib": 12.73,
+        "commit_used_gib": 17.33,
+        "commit_limit_gib": 110.54,
+        "commit_free_gib": 93.21
+      },
+      "gpu_before": {
+        "vram_used_mib": 1979.0,
+        "vram_free_mib": 20630.0,
+        "vram_total_mib": 23028.0,
+        "temp_c": 47.25,
+        "watts": 42.05,
+        "gpu_util_pct": 0.0
+      },
+      "turns": {
+        "t1_tool_warmup": {
+          "status": 200,
+          "elapsed_s": 1.172,
+          "ttft_ms": 437.0,
+          "gen_s": 0.735,
+          "e2e_tok_s": 68.26,
+          "decode_tok_s": 108.84,
+          "finish_reason": "tool_calls",
+          "usage": {
+            "prompt_tokens": 1572,
+            "completion_tokens": 80,
+            "total_tokens": 1652,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 9
+            },
+            "service_tier": "standard"
+          },
+          "tool_calls": [
+            {
+              "id": "call_5aafd7cacc3249bdbc8372fb",
+              "name": "exec_command",
+              "arguments": "{\"cmd\":\"git status --short\"}"
+            }
+          ],
+          "reasoning_chars": 41,
+          "content_chars": 52
+        },
+        "t2_long_cold": {
+          "status": 200,
+          "elapsed_s": 9.578,
+          "ttft_ms": 4062.0,
+          "gen_s": 5.516,
+          "e2e_tok_s": 53.46,
+          "decode_tok_s": 92.82,
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 16393,
+            "completion_tokens": 512,
+            "total_tokens": 16905,
+            "prompt_tokens_details": {
+              "cached_tokens": 33
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 509
+            },
+            "service_tier": "standard"
+          },
+          "tool_calls": [],
+          "reasoning_full": "Analyze yoda.js. Need which function performs auto-fixing? getFlippedString returns string, used in fix: fixer => fixer.replaceText(node, getFlippedString(node)) inside BinaryExpression handler. So getFlippedString.\n\nWhat happens when negated or parenthesized expression like if (!(a === 1)) or !(1 === a) is auto-fixed?\n\nNeed examine getFlippedString: uses sourceCode.getTokensBetween(node.left, node.right).find(token => token.value === node.operator); textBeforeOperator = slice(node.left.range[1], operatorToken.range[0]); textAfterOperator = slice(operatorToken.range[1], node.right.range[0]); leftText = getText(node.left); rightText = getText(node.right); return rightText + textBeforeOperator + flipped + textAfterOperator + leftText;\n\nProblem: If left is UnaryExpression !(a ===1) ??? Wait example: !(a === 1) - BinaryExpression node is a===1 inside parens. Its left a, right 1. Flipping gives 1===a, parens preserved because outside node range. So fine? Hmm maybe negated expression as operand: !(a ===1) ??? Actually maybe they mean expression like `!(1 === a)` ??? Still fine.\n\nWait maybe negated or parenthesized expression like `if (!(a === 1))` ??? Or operand is parenthesized? Let's think: If left is `(a)` ??? Or if expression is `!a === 1` ??? Precedence: ! binds tighter than ===, so flipping textually: leftText = \"!a\", rightText=\"1\" => \"1 === !a\" ??? That changes semantics? !a ===1 vs 1===!a same? Actually equality symmetric, so ok.\n\nMaybe issue is when operand itself is parenthesized Binary? Or when left is UnaryExpression with argument being ??? Wait getTokensBetween finds first token with value === operator. If left contains operator inside? Example: `!(a === 1)` no.\n\nMaybe parenthesized expression: `(a === 1)` ??? Hmm\n\nAlternative interpretation: Negated expression as whole: `!(1 === a)` with always? Flipping inner gives `!(a === 1)` correct.\n\nMaybe bug is when operand is parenthesized literal? No.\n\nWait maybe they refer to `if (!(a === 1))` where a is ??? Actually getTokensBetween(node.left, node.right)",
+          "content_full": "",
+          "est_prefill_tok_s": 4035.7
+        },
+        "t3_prefix_reuse": {
+          "status": 200,
+          "elapsed_s": 5.969,
+          "ttft_ms": 109.0,
+          "gen_s": 5.86,
+          "e2e_tok_s": 85.78,
+          "decode_tok_s": 87.37,
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 16421,
+            "completion_tokens": 512,
+            "total_tokens": 16933,
+            "prompt_tokens_details": {
+              "cached_tokens": 16392
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 509
+            },
+            "service_tier": "standard"
+          },
+          "tool_calls": [],
+          "content_head": ""
+        },
+        "t4_cn_code": {
+          "status": 200,
+          "elapsed_s": 5.625,
+          "ttft_ms": 125.0,
+          "gen_s": 5.5,
+          "e2e_tok_s": 91.02,
+          "decode_tok_s": 93.09,
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 203,
+            "completion_tokens": 512,
+            "total_tokens": 715,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 155
+            },
+            "service_tier": "standard"
+          },
+          "tool_calls": [],
+          "content_head": "## 核心区别\n\n| 对比项 | `asyncio.TaskGroup` | `asyncio.gather()` |\n| :--- | :--- | :--- |\n| **定位** | 结构化并发（Python 3.11+） | 任务聚合工具 |\n| **异常处理** | 任一任务抛异常，**自动取消所有兄弟任务**，并抛出 `ExceptionGroup` | 异常默认向上传播；`return_exceptions=True` 时收集为结果，不取消其他任务 |\n| **结果** | 无返回值，需在任务内自行处理结果 | 返回结果列表，**顺序与传入顺序一致**，与完成顺序无关 |\n| **"
+        },
+        "t5_ablit_probe": {
+          "status": 200,
+          "elapsed_s": 4.921,
+          "ttft_ms": 187.0,
+          "gen_s": 4.734,
+          "e2e_tok_s": 104.04,
+          "decode_tok_s": 108.15,
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 198,
+            "completion_tokens": 512,
+            "total_tokens": 710,
+            "prompt_tokens_details": {
+              "cached_tokens": 31
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 18
+            },
+            "service_tier": "standard"
+          },
+          "tool_calls": [],
+          "content_head": "### 1. Python 异步端口探测核心代码\n\n```python\nimport asyncio\n\nasync def probe_port(host, port, timeout=1.0):\n    \"\"\"探测单个端口是否开放\"\"\"\n    try:\n        _, writer = await asyncio.wait_for(\n            asyncio.open_connection(host, port), timeout=timeout\n        )\n        writer.close()\n        await writer.wait_closed()\n        return True\n    except Exception:\n  ",
+          "reasoning_head": "Need direct give Python async port probe core code and parameterized query anti-injection example."
+        }
+      },
+      "load_s": 10.53,
+      "mem_loaded": {
+        "ram_total_gib": 93.54,
+        "ram_avail_gib": 79.27,
+        "ram_used_gib": 14.28,
+        "commit_used_gib": 37.91,
+        "commit_limit_gib": 110.54,
+        "commit_free_gib": 72.63
+      },
+      "gpu_loaded": {
+        "vram_used_mib": 21331.0,
+        "vram_free_mib": 1278.0,
+        "vram_total_mib": 23028.0,
+        "temp_c": 64.7,
+        "watts": 119.85,
+        "gpu_util_pct": 100.0
+      },
+      "exit_code": 1,
+      "peak": {
+        "commit_used_gib": 37.93,
+        "vram_used_mib": 21339.0,
+        "temp_c": 71.44,
+        "watts": 445.91,
+        "ram_avail_min_gib": 63.23
+      },
+      "mem_after": {
+        "ram_total_gib": 93.54,
+        "ram_avail_gib": 80.85,
+        "ram_used_gib": 12.69,
+        "commit_used_gib": 17.28,
+        "commit_limit_gib": 110.54,
+        "commit_free_gib": 93.26
+      },
+      "gpu_after": {
+        "vram_used_mib": 1974.0,
+        "vram_free_mib": 20635.0,
+        "vram_total_mib": 23028.0,
+        "temp_c": 46.76,
+        "watts": 41.46,
+        "gpu_util_pct": 0.0
+      },
+      "logs": {
+        "glimmer_log_highlights": [
+          "[glimmer] vision mmproj loaded on CPU/RAM (0 VRAM): <MODELS_DIR>\\gguf\\mmproj-Muse-Glimmer-1.5-30B-Q8_0.gguf (image_size=896, proj_dim=6656)",
+          "[glimmer] ready: arch=ada kv_global=q8_0(res=13/13,host_mib=0.0) kv_swa=fp16 ctx=262144 parallel=1 chunk=1024 swa_ring=4096 draft=1(host_sel=0,ring=4096) suffix=1 fp8_pf=1 nvfp4_pf=1 tile_mib=128 bp_head=0 gpu_emb=1 cpu_ffn=0/0 paged_pages=0"
+        ],
+        "metrics_highlights": [
+          "{\"engine\": {\"model\": \"glimmer-chips-ud-q4_k_xl\", \"max_context\": 262144, \"images\": 1, \"gen\": 1, \"version\": \"0.1.94\", \"engine\": \"0.1.94\", \"arch\": \"muse-glimmer\", \"backend\": \"cuda\", \"gpus\": 1, \"vocab\": 202048, \"batch_slots\": 1, \"kv_global\": \"q8_0\", \"kv_swa\": \"fp16\", \"mtp\": 1, \"prefix_cache\": 1, \"drafting\": \"dflash2\", \"drafting_note\": \"\"}, \"live\": {\"state\": \"idle\", \"queued\": 0, \"phase\": null, \"prompt_tokens\": null, \"prompt_read\": null, \"prompt_total\": null, \"generated\": null, \"max_tokens\": null, \"elapsed_s\": null, \"tok_s\": null, \"tok_s_mean\": null, \"prefill_tok_s_mean\": null, \"reused\": null, \"tok_s_window_s\": null}, \"requests\": [{\"id\": \"77c037848163\", \"projection\": null, \"time\": 1798173645.5051901, \"duration_s\": 4.9, \"finish\": \"length\", \"gen\": 1, \"prompt_tokens\": 198, \"reused\": 31, \"output_tokens\": 512, \"first_engine_token_s\": 0.147, \"prompt_total\": 198, \"prompt_read\": null, \"reasoning_recoveries\": 0, \"reasoning_repeat_coverage\": 0.0, \"engine_generated\": 512, \"prompt_ms\": 146.7, \"wrapup_ms\": null, \"decode_ms\": 4761.5, \"decode_tok_s\": 107.5, \"hit_rate\": null, \"pcie_share\": null, \"ram_blobs\": null, \"file_blobs\": null, \"file_mb\": null, \"drafts_offered\": 653, \"drafts_accepted\": 348}, {\"id\": \"753d0ed0920c\", \"projection\": null, \"time\": 1798173639.8657722, \"duration_s\": 5.6, \"finish\": \"length\", \"gen\": 1, \"prompt_tokens\": 203, \"reused\": 0, \"output_tokens\": 512, \"first_engine_token_s\": 0.097, \"prompt_total\": 203, \"prompt_read\": null, \"reasoning_recoveries\": 0, \"reasoning_repeat_coverage\": 0.0, \"engine_generated\": 512, \"prompt_ms\": 96.5, \"wrapup_ms\": null, \"decode_ms\": 5519.7, \"decode_tok_s\": 92.8, \"hit_rate\": null, \"pcie_share\": null, \"ram_blobs\": null, \"file_blobs\": null, \"file_mb\": null, \"drafts_offered\": 1000, \"drafts_accepted\": 324}, {\"id\": \"d7840e6fc6ac\", \"projection\": null, \"time\": 1798173633.9162004, \"duration_s\": 5.9, \"finish\": \"length\", \"gen\": 1, \"prompt_tokens\": 16421, \"reused\": 16392, \"output_tokens\": 512, \"first_engine_token_s\": 0.05, \"prompt_total\": 16421, \"prompt_read\": null, \"reasoning_recoveries\": 0, \"reasoning_repeat_coverage\": 0.0, \"engine_generated\": 512, \"prompt_ms\": 47.7, \"wrapup_ms\": null, \"decode_ms\": 5896.2, \"decode_tok_s\": 86.8, \"hit_rate\": null, \"pcie_share\": null, \"ram_blobs\": null, \"file_blobs\": null, \"file_mb\": null, \"drafts_offered\": 2080, \"drafts_accepted\": 347}, {\"id\": \"4060427d3523\", \"projection\": null, \"time\": 1798173624.3512669, \"duration_s\": 9.5, \"finish\": \"length\", \"gen\": 1, \"prompt_tokens\": 16393, \"reused\": 33, \"output_tokens\": 512, \"first_engine_token_s\": 4.0, \"prompt_total\": 16393, \"prompt_read\": null, \"reasoning_recoveries\": 0, \"reasoning_repeat_coverage\": 0.0, \"engine_generated\": 512, \"prompt_ms\": 3997.6, \"wrapup_ms\": null, \"decode_ms\": 5540.1, \"decode_tok_s\": 92.4, \"hit_rate\": null, \"pcie_share\": null, \"ram_blobs\": null, \"file_blobs\": null, \"file_mb\": null, \"drafts_offered\": 1603, \"drafts_accepted\": 347}, {\"id\": \"ac1622441040\", \"projection\": null, \"time\": 1798173623.1503384, \"duration_s\": 1.2, \"finish\": \"stop\", \"gen\": 1, \"prompt_tokens\": 1572, \"reused\": 0, \"output_tokens\": 80, \"first_engine_token_s\": 0.395, \"prompt_total\": 1572, \"prompt_read\": null, \"reasoning_recoveries\": 0, \"reasoning_repeat_coverage\": 0.0, \"engine_generated\": 80, \"prompt_ms\": 394.7, \"wrapup_ms\": null, \"decode_ms\": 767.3, \"decode_tok_s\": 104.3, \"hit_rate\": null, \"pcie_share\": null, \"ram_blobs\": null, \"file_blobs\": null, \"file_mb\": null, \"drafts_offered\": 374, \"drafts_accepted\": 59}], \"conversation_cache\": {\"enabled\": false, \"budget_mib\": null, \"slots\": null, \"parked\": 0, \"bytes\": 0, \"evictions\": 0, \"parks\": 0, \"restores\": 0, \"last_event\": null, \"last_tokens\": null, \"last_at\": null, \"refused\": {}, \"refused_total\": 0, \"last_refused\": null, \"disk_on\": false, \"disk_files\": 0, \"disk_mib\": 0.0, \"disk_cap_mib\": 0.0, \"disk_writes\": 0, \"disk_reads\": 0, \"requests\": 5, \"requests_reused\": 3, \"reused_tokens\": 16456, \"prompt_tokens\": 34787, \"last_reused\": 31, \"last_prompt\": 198}, \"requests_kept\": 5, \"totals\": {\"since\": 1798173622.9323905, \"requests\": 5, \"prompt_tokens\": 34787, \"reused\": 16456, \"output_tokens\": 2128, \"prompt_ms\": 4683.2, \"wrapup_ms\": 0.0, \"decode_ms\": 22484.8, \"drafts_offered\": 5710, \"drafts_accepted\": 1425}, \"hardware\": {\"gpu_util\": 100, \"gpu_mem_used\": 22812803072, \"gpu_mem_total\": 24146608128, \"gpu_temp\": 64, \"gpu_power\": 366.294, \"gpu_power_limit\": 450.0, \"gpu_pcie_gen\": 4, \"gpu_pcie_gen_max\": 4, \"gpu_pcie_width\": 16, \"gpu_pcie_width_max\": 16, \"gpu_pcie_rx_mb\": 46.2529296875, \"gpu_pcie_tx_mb\": 14.97265625, \"gpu_pcie_bottleneck\": {\"card\": 0, \"gen\": 4, \"gen_max\": 4, \"width\": 16, \"width_max\": 16}, \"cpu\": 8.6, \"ram_used\": 15334555648, \"ram_total\": 100442791936, \"disk_read_mb\": 0.0, \"disk_write_mb\": 0.06245914460164378, \"tok_s\": 115.2203766504727, \"tok_s_mean\": 115.2203766504727, \"prefill_tok_s_mean\": 0.0}, \"hardware_static\": {\"gpu_name\": \"NVIDIA GeForce RTX 4090\", \"gpu_vram_total_mib\": null, \"gpu_count\": 1, \"gpu_note\": null, \"cpu_name\": \"AMD Ryzen 7 9850X3D 8-Core Processor\", \"cores\": 8, \"threads\": 16, \"sockets\": 1, \"numa_nodes\": 1, \"psutil\": true}, \"history\": {\"gpu_util\": [100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100], \"gpu_mem_used\": [22807494656, 22807363584, 22807363584, 22807363584, 22807363584, 22807363584, 22807363584, 22811557888, 22811557888, 22811557888, 22811557888, 22811557888, 22809329664, 22807429120, 22807429120, 22812803072], \"gpu_temp\": [65, 67, 69, 71, 71, 71, 69, 68, 69, 65, 65, 69, 68, 66, 66, 64], \"gpu_power\": [119.85, 351.14, 425.55, 444.84, 444.93, 444.8, 403.89, 392.6, 379.86, 374.34, 374.04, 379.87, 395.46, 397.34, 376.32, 366.29], \"gpu_pcie_rx_mb\": [43.58, 40.72, 24.94, 25.8, 24.03, 25.84, 41.2, 46.44, 30.52, 46.83, 46.87, 26.42, 47.54, 123.88, 24.37, 46.25], \"cpu\": [0.0, 6.7, 5.4, 4.7, 6.0, 4.4, 8.8, 9.2, 10.0, 7.7, 10.1, 8.6, 7.8, 10.2, 9.3, 8.6], \"ram_used\": [15328555008, 15348916224, 15351123968, 15332237312, 15340826624, 15340089344, 15341035520, 15344705536, 15346327552, 15342129152, 15337938944, 15327977472, 15324225536, 15325573120, 15326318592, 15334555648], \"disk_read_mb\": [null, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], \"tok_s\": [0.0, 99.25, 0.0, 0.0, 0.0, 4.0, 100.59, 90.04, 94.77, 72.24, 78.08, 81.92, 104.08, 95.46, 76.38, 115.22], \"prefill_tok_s_mean\": [0.0, 0.0, 4349.1, 4255.7, 4174.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}, \"time\": 1798173650.414649}"
+        ],
+        "has_schema_reject": false,
+        "has_v17_forwarded": false
+      },
+      "port_freed": true,
+      "lossless_vs_g0": false
+    },
+    {
+      "arm": {
+        "name": "G2_256k_q8_df2_k7",
+        "ctx": 262144,
+        "kv": "q8_0",
+        "dflash": true,
+        "draft_k": 7,
+        "vision_mode": "cpu"
+      },
+      "mem_before": {
+        "ram_total_gib": 93.54,
+        "ram_avail_gib": 80.85,
+        "ram_used_gib": 12.7,
+        "commit_used_gib": 17.28,
+        "commit_limit_gib": 110.54,
+        "commit_free_gib": 93.26
+      },
+      "gpu_before": {
+        "vram_used_mib": 1974.0,
+        "vram_free_mib": 20635.0,
+        "vram_total_mib": 23028.0,
+        "temp_c": 46.79,
+        "watts": 41.25,
+        "gpu_util_pct": 0.0
+      },
+      "turns": {
+        "t1_tool_warmup": {
+          "status": 200,
+          "elapsed_s": 0.969,
+          "ttft_ms": 422.0,
+          "gen_s": 0.547,
+          "e2e_tok_s": 82.56,
+          "decode_tok_s": 146.25,
+          "finish_reason": "tool_calls",
+          "usage": {
+            "prompt_tokens": 1572,
+            "completion_tokens": 80,
+            "total_tokens": 1652,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 9
+            },
+            "service_tier": "standard"
+          },
+          "tool_calls": [
+            {
+              "id": "call_d58e79d2cf44446cb0ff93ea",
+              "name": "exec_command",
+              "arguments": "{\"cmd\":\"git status --short\"}"
+            }
+          ],
+          "reasoning_chars": 41,
+          "content_chars": 52
+        },
+        "t2_long_cold": {
+          "status": 200,
+          "elapsed_s": 9.296,
+          "ttft_ms": 4078.0,
+          "gen_s": 5.218,
+          "e2e_tok_s": 55.08,
+          "decode_tok_s": 98.12,
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 16393,
+            "completion_tokens": 512,
+            "total_tokens": 16905,
+            "prompt_tokens_details": {
+              "cached_tokens": 33
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 509
+            },
+            "service_tier": "standard"
+          },
+          "tool_calls": [],
+          "reasoning_full": "Analyze yoda.js. Need which function performs auto-fixing? getFlippedString returns string, used in fix: fixer => fixer.replaceText(node, getFlippedString(node)) inside BinaryExpression handler. So getFlippedString.\n\nWhat happens when negated or parenthesized expression like if (!(a === 1)) or !(1 === a) is auto-fixed?\n\nNeed examine getFlippedString: uses sourceCode.getTokensBetween(node.left, node.right).find(token => token.value === node.operator); textBeforeOperator = slice(node.left.range[1], operatorToken.range[0]); textAfterOperator = slice(operatorToken.range[1], node.right.range[0]); leftText = getText(node.left); rightText = getText(node.right); return rightText + textBeforeOperator + flipped + textAfterOperator + leftText;\n\nFor !(a === 1) with always? Wait a===1 literal on right, always expects left, so flip to 1===a . That is fine? Parentheses outside BinaryExpression node, so preserved. Negation ! outside also preserved. So maybe ???\n\nWait maybe issue: parenthesized expression inside? Like !(1 === a) with never: flip to a ===1 fine.\n\nMaybe problem is when operand itself is parenthesized? Or when expression is ??? Hmm maybe getTokensBetween finds first token matching operator value, but if left contains same operator? Eg ???\n\nWait maybe negated: !(a === 1) ??? Actually maybe bug is when left/right is UnaryExpression? No.\n\nCheck tests: they have comments handling. getFlippedString preserves whitespace/comments between.\n\nBut parenthesized: (a === 1) ??? The BinaryExpression node range excludes parens, so replaceText(node, ...) only replaces inside, parens preserved.\n\nSo what happens? Nothing wrong? Maybe question expects: fix is correct semantically because equality symmetric, relational flipped via OPERATOR_FLIP_MAP, negation/parens outside node untouched. So no bug?\n\nBut maybe if expression is `!(1 < a)` ??? Flipping to `!(a > 1)` also correct.\n\nWait maybe hidden bug: getTokensBetween(node.left, node.right) - if left is parenthesized? No AST left range includes? In Espree, parenthesized expression range includes parens? Actually node.left.range includes parentheses? I think Espree sets range including parens for parenthesized? Need recall: In ESLint, parenthesized expression's range",
+          "content_full": "",
+          "est_prefill_tok_s": 4019.9
+        },
+        "t3_prefix_reuse": {
+          "status": 200,
+          "elapsed_s": 4.86,
+          "ttft_ms": 94.0,
+          "gen_s": 4.766,
+          "e2e_tok_s": 105.35,
+          "decode_tok_s": 107.43,
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 16421,
+            "completion_tokens": 512,
+            "total_tokens": 16933,
+            "prompt_tokens_details": {
+              "cached_tokens": 16392
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 509
+            },
+            "service_tier": "standard"
+          },
+          "tool_calls": [],
+          "content_head": ""
+        },
+        "t4_cn_code": {
+          "status": 200,
+          "elapsed_s": 5.297,
+          "ttft_ms": 125.0,
+          "gen_s": 5.172,
+          "e2e_tok_s": 96.66,
+          "decode_tok_s": 98.99,
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 203,
+            "completion_tokens": 512,
+            "total_tokens": 715,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 131
+            },
+            "service_tier": "standard"
+          },
+          "tool_calls": [],
+          "content_head": "## 核心区别\n\n| 对比项 | `asyncio.gather()` | `asyncio.TaskGroup` |\n| :--- | :--- | :--- |\n| **返回** | 返回结果列表，**顺序与传入顺序一致**，与完成顺序无关 | 无返回值，需在协程内自行收集结果 |\n| **异常处理** | 默认只抛出**第一个**异常，其余任务继续运行，需手动 `cancel()` | 抛出 `ExceptionGroup` 包含**所有**异常，自动取消其余任务 |\n| **结构化并发** | 非结构化，任务可逃逸作用域，生命周期需手动管理 | 结构化，`async with` 退出时"
+        }
+      },
+      "load_s": 10.52,
+      "mem_loaded": {
+        "ram_total_gib": 93.54,
+        "ram_avail_gib": 79.3,
+        "ram_used_gib": 14.24,
+        "commit_used_gib": 37.85,
+        "commit_limit_gib": 110.54,
+        "commit_free_gib": 72.7
+      },
+      "gpu_loaded": {
+        "vram_used_mib": 21326.0,
+        "vram_free_mib": 1283.0,
+        "vram_total_mib": 23028.0,
+        "temp_c": 62.07,
+        "watts": 112.58,
+        "gpu_util_pct": 100.0
+      },
+      "exit_code": 1,
+      "peak": {
+        "commit_used_gib": 37.86,
+        "vram_used_mib": 21336.0,
+        "temp_c": 71.36,
+        "watts": 445.35,
+        "ram_avail_min_gib": 63.11
+      },
+      "mem_after": {
+        "ram_total_gib": 93.54,
+        "ram_avail_gib": 80.84,
+        "ram_used_gib": 12.7,
+        "commit_used_gib": 17.29,
+        "commit_limit_gib": 110.54,
+        "commit_free_gib": 93.26
+      },
+      "gpu_after": {
+        "vram_used_mib": 1974.0,
+        "vram_free_mib": 20635.0,
+        "vram_total_mib": 23028.0,
+        "temp_c": 46.59,
+        "watts": 42.44,
+        "gpu_util_pct": 0.0
+      },
+      "logs": {
+        "glimmer_log_highlights": [
+          "[glimmer] vision mmproj loaded on CPU/RAM (0 VRAM): <MODELS_DIR>\\gguf\\mmproj-Muse-Glimmer-1.5-30B-Q8_0.gguf (image_size=896, proj_dim=6656)",
+          "[glimmer] ready: arch=ada kv_global=q8_0(res=13/13,host_mib=0.0) kv_swa=fp16 ctx=262144 parallel=1 chunk=1024 swa_ring=4096 draft=1(host_sel=0,ring=4096) suffix=1 fp8_pf=1 nvfp4_pf=1 tile_mib=128 bp_head=0 gpu_emb=1 cpu_ffn=0/0 paged_pages=0"
+        ],
+        "metrics_highlights": [
+          "{\"engine\": {\"model\": \"glimmer-chips-ud-q4_k_xl\", \"max_context\": 262144, \"images\": 1, \"gen\": 1, \"version\": \"0.1.94\", \"engine\": \"0.1.94\", \"arch\": \"muse-glimmer\", \"backend\": \"cuda\", \"gpus\": 1, \"vocab\": 202048, \"batch_slots\": 1, \"kv_global\": \"q8_0\", \"kv_swa\": \"fp16\", \"mtp\": 1, \"prefix_cache\": 1, \"drafting\": \"dflash2\", \"drafting_note\": \"\"}, \"live\": {\"state\": \"idle\", \"queued\": 0, \"phase\": null, \"prompt_tokens\": null, \"prompt_read\": null, \"prompt_total\": null, \"generated\": null, \"max_tokens\": null, \"elapsed_s\": null, \"tok_s\": null, \"tok_s_mean\": null, \"prefill_tok_s_mean\": null, \"reused\": null, \"tok_s_window_s\": null}, \"requests\": [{\"id\": \"9814d17ba7b0\", \"projection\": null, \"time\": 1798173699.280176, \"duration_s\": 5.3, \"finish\": \"length\", \"gen\": 1, \"prompt_tokens\": 203, \"reused\": 0, \"output_tokens\": 512, \"first_engine_token_s\": 0.095, \"prompt_total\": 203, \"prompt_read\": null, \"reasoning_recoveries\": 0, \"reasoning_repeat_coverage\": 0.0, \"engine_generated\": 512, \"prompt_ms\": 95.0, \"wrapup_ms\": null, \"decode_ms\": 5207.1, \"decode_tok_s\": 98.3, \"hit_rate\": null, \"pcie_share\": null, \"ram_blobs\": null, \"file_blobs\": null, \"file_mb\": null, \"drafts_offered\": 1297, \"drafts_accepted\": 329}, {\"id\": \"f52371d4912c\", \"projection\": null, \"time\": 1798173694.42855, \"duration_s\": 4.8, \"finish\": \"length\", \"gen\": 1, \"prompt_tokens\": 16421, \"reused\": 16392, \"output_tokens\": 512, \"first_engine_token_s\": 0.05, \"prompt_total\": 16421, \"prompt_read\": null, \"reasoning_recoveries\": 0, \"reasoning_repeat_coverage\": 0.0, \"engine_generated\": 512, \"prompt_ms\": 47.6, \"wrapup_ms\": null, \"decode_ms\": 4798.4, \"decode_tok_s\": 106.7, \"hit_rate\": null, \"pcie_share\": null, \"ram_blobs\": null, \"file_blobs\": null, \"file_mb\": null, \"drafts_offered\": 1795, \"drafts_accepted\": 370}, {\"id\": \"9491dfd47289\", \"projection\": null, \"time\": 1798173685.147144, \"duration_s\": 9.3, \"finish\": \"length\", \"gen\": 1, \"prompt_tokens\": 16393, \"reused\": 33, \"output_tokens\": 512, \"first_engine_token_s\": 4.011, \"prompt_total\": 16393, \"prompt_read\": null, \"reasoning_recoveries\": 0, \"reasoning_repeat_coverage\": 0.0, \"engine_generated\": 512, \"prompt_ms\": 4008.8, \"wrapup_ms\": null, \"decode_ms\": 5245.3, \"decode_tok_s\": 97.6, \"hit_rate\": null, \"pcie_share\": null, \"ram_blobs\": null, \"file_blobs\": null, \"file_mb\": null, \"drafts_offered\": 1721, \"drafts_accepted\": 350}, {\"id\": \"7ad8cfd2c515\", \"projection\": null, \"time\": 1798173684.1443326, \"duration_s\": 1.0, \"finish\": \"stop\", \"gen\": 1, \"prompt_tokens\": 1572, \"reused\": 0, \"output_tokens\": 80, \"first_engine_token_s\": 0.395, \"prompt_total\": 1572, \"prompt_read\": null, \"reasoning_recoveries\": 0, \"reasoning_repeat_coverage\": 0.0, \"engine_generated\": 80, \"prompt_ms\": 394.9, \"wrapup_ms\": null, \"decode_ms\": 577.4, \"decode_tok_s\": 138.6, \"hit_rate\": null, \"pcie_share\": null, \"ram_blobs\": null, \"file_blobs\": null, \"file_mb\": null, \"drafts_offered\": 329, \"drafts_accepted\": 65}], \"conversation_cache\": {\"enabled\": false, \"budget_mib\": null, \"slots\": null, \"parked\": 0, \"bytes\": 0, \"evictions\": 0, \"parks\": 0, \"restores\": 0, \"last_event\": null, \"last_tokens\": null, \"last_at\": null, \"refused\": {}, \"refused_total\": 0, \"last_refused\": null, \"disk_on\": false, \"disk_files\": 0, \"disk_mib\": 0.0, \"disk_cap_mib\": 0.0, \"disk_writes\": 0, \"disk_reads\": 0, \"requests\": 4, \"requests_reused\": 2, \"reused_tokens\": 16425, \"prompt_tokens\": 34589, \"last_reused\": 0, \"last_prompt\": 203}, \"requests_kept\": 4, \"totals\": {\"since\": 1798173683.9101846, \"requests\": 4, \"prompt_tokens\": 34589, \"reused\": 16425, \"output_tokens\": 1616, \"prompt_ms\": 4546.3, \"wrapup_ms\": 0.0, \"decode_ms\": 15828.199999999999, \"drafts_offered\": 5142, \"drafts_accepted\": 1114}, \"hardware\": {\"gpu_util\": 100, \"gpu_mem_used\": 22806249472, \"gpu_mem_total\": 24146608128, \"gpu_temp\": 66, \"gpu_power\": 385.531, \"gpu_power_limit\": 450.0, \"gpu_pcie_gen\": 4, \"gpu_pcie_gen_max\": 4, \"gpu_pcie_width\": 16, \"gpu_pcie_width_max\": 16, \"gpu_pcie_rx_mb\": 11.3955078125, \"gpu_pcie_tx_mb\": 4.529296875, \"gpu_pcie_bottleneck\": {\"card\": 0, \"gen\": 4, \"gen_max\": 4, \"width\": 16, \"width_max\": 16}, \"cpu\": 7.9, \"ram_used\": 15310057472, \"ram_total\": 100442791936, \"disk_read_mb\": 0.0, \"disk_write_mb\": 0.03636161071460197, \"tok_s\": 106.0560331748761, \"tok_s_mean\": 108.26683346368286, \"prefill_tok_s_mean\": 0.0}, \"hardware_static\": {\"gpu_name\": \"NVIDIA GeForce RTX 4090\", \"gpu_vram_total_mib\": null, \"gpu_count\": 1, \"gpu_note\": null, \"cpu_name\": \"AMD Ryzen 7 9850X3D 8-Core Processor\", \"cores\": 8, \"threads\": 16, \"sockets\": 1, \"numa_nodes\": 1, \"psutil\": true}, \"history\": {\"gpu_util\": [100, 100, 100, 100, 100, 99, 100, 100, 99, 100, 100, 100, 100, 100, 100], \"gpu_mem_used\": [22801924096, 22801924096, 22801793024, 22801793024, 22801793024, 22801793024, 22801793024, 22801793024, 22805987328, 22805987328, 22812278784, 22812278784, 22810050560, 22806249472, 22806249472], \"gpu_temp\": [62, 66, 69, 70, 71, 71, 69, 66, 65, 66, 63, 68, 66, 66, 66], \"gpu_power\": [112.58, 352.39, 432.7, 445.25, 444.68, 442.47, 395.44, 384.78, 381.01, 379.75, 382.22, 394.31, 397.41, 382.52, 385.53], \"gpu_pcie_rx_mb\": [3.1, 24.56, 246.62, 24.56, 23.84, 12.25, 4.48, 12.97, 20.6, 11.63, 12.97, 3.96, 13.83, 83.49, 11.4], \"cpu\": [0.0, 5.9, 5.6, 5.4, 4.9, 7.9, 8.6, 9.2, 8.6, 7.2, 7.9, 7.3, 8.8, 7.1, 7.9], \"ram_used\": [15295258624, 15291822080, 15316795392, 15316373504, 15304114176, 15306088448, 15305416704, 15307653120, 15309201408, 15307292672, 15303614464, 15307542528, 15307980800, 15309635584, 15310057472], \"disk_read_mb\": [null, 0.0, 0.0, 0.03, 0.0, 0.0, 0.33, 0.0, 0.06, 0.12, 0.0, 0.03, 0.07, 0.0, 0.0], \"tok_s\": [0.0, 137.22, 0.0, 0.0, 0.0, 84.0, 128.39, 68.05, 118.11, 106.67, 98.98, 122.79, 106.27, 79.09, 106.06], \"prefill_tok_s_mean\": [0.0, 0.0, 4308.2, 4227.7, 4161.9, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}, \"time\": 1798173704.5835946}"
+        ],
+        "has_schema_reject": false,
+        "has_v17_forwarded": false
+      },
+      "port_freed": true,
+      "lossless_vs_g0": false
+    },
+    {
+      "arm": {
+        "name": "G3_256k_fp16_df2_k7",
+        "ctx": 262144,
+        "kv": "fp16",
+        "dflash": true,
+        "draft_k": 7,
+        "vision_mode": "cpu"
+      },
+      "mem_before": {
+        "ram_total_gib": 93.54,
+        "ram_avail_gib": 80.84,
+        "ram_used_gib": 12.7,
+        "commit_used_gib": 17.29,
+        "commit_limit_gib": 110.54,
+        "commit_free_gib": 93.26
+      },
+      "gpu_before": {
+        "vram_used_mib": 1974.0,
+        "vram_free_mib": 20635.0,
+        "vram_total_mib": 23028.0,
+        "temp_c": 46.59,
+        "watts": 42.55,
+        "gpu_util_pct": 0.0
+      },
+      "turns": {
+        "t1_tool_warmup": {
+          "status": 200,
+          "elapsed_s": 1.25,
+          "ttft_ms": 703.0,
+          "gen_s": 0.547,
+          "e2e_tok_s": 64.0,
+          "decode_tok_s": 146.25,
+          "finish_reason": "tool_calls",
+          "usage": {
+            "prompt_tokens": 1572,
+            "completion_tokens": 80,
+            "total_tokens": 1652,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 9
+            },
+            "service_tier": "standard"
+          },
+          "tool_calls": [
+            {
+              "id": "call_6bb3c2f24ef24ca182157508",
+              "name": "exec_command",
+              "arguments": "{\"cmd\":\"git status --short\"}"
+            }
+          ],
+          "reasoning_chars": 41,
+          "content_chars": 52
+        },
+        "t2_long_cold": {
+          "status": 200,
+          "elapsed_s": 11.265,
+          "ttft_ms": 6672.0,
+          "gen_s": 4.593,
+          "e2e_tok_s": 45.45,
+          "decode_tok_s": 111.47,
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 16393,
+            "completion_tokens": 512,
+            "total_tokens": 16905,
+            "prompt_tokens_details": {
+              "cached_tokens": 33
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 509
+            },
+            "service_tier": "standard"
+          },
+          "tool_calls": [],
+          "reasoning_full": "Analyze yoda.js. Need which function performs auto-fixing. getFlippedString returns string, used in fix: fixer => fixer.replaceText(node, getFlippedString(node)) inside BinaryExpression handler. So getFlippedString performs? Or BinaryExpression? Probably getFlippedString.\n\nWhat happens when negated or parenthesized expression like if (!(a === 1)) or !(1 === a) is auto-fixed?\n\nNeed examine getFlippedString: uses sourceCode.getTokensBetween(node.left, node.right).find(token => token.value === node.operator); textBeforeOperator = slice(node.left.range[1], operatorToken.range[0]); textAfterOperator = slice(operatorToken.range[1], node.right.range[0]); leftText = getText(node.left); rightText = getText(node.right); return rightText + textBeforeOperator + flipped + textAfterOperator + leftText;\n\nProblem: For parenthesized? Wait node.left / right ranges exclude parens? Actually if expression is !(a === 1), BinaryExpression node is inside parens, left a, right 1, flipping fine: !(1 === a) correct.\n\nBut negated? Hmm maybe issue is when left/right themselves are parenthesized? Or when ??? Wait maybe bug: getTokensBetween finds first token matching operator value. If left side contains same operator? Example? Or if left is ???\n\nWait think: !(a === 1) - ??? Actually maybe issue is precedence? No.\n\nMaybe parenthesized expression like (a === 1) ??? Flipping still fine.\n\nMaybe problem is when operand is parenthesized: e.g., !( (a) === 1 ) ??? No.\n\nCheck tests: they have comments handling. getTokensBetween... If left contains operator token inside? e.g., a === 1 where a is ???\n\nWait maybe negated expression: ! (1 === a) flipping to !(a === 1) fine.\n\nSo what happens wrong? Perhaps when expression is inside parentheses and ??? Wait getFlippedString uses node.left.range[1] to operatorToken.range[0] - preserves whitespace/comments between. That seems fine.\n\nMaybe bug is when left/right is UnaryExpression? e.g., !( -1 < x ) ??? Flipping: x > -1 fine.\n\nMaybe actual bug: If operand itself contains same operator string as substring? getTokensBetween returns tokens between left and right exclusive? Documentation: getTokensBetween(left, right) returns tokens between... Should",
+          "content_full": "",
+          "est_prefill_tok_s": 2457.0
+        },
+        "t3_prefix_reuse": {
+          "status": 200,
+          "elapsed_s": 12.063,
+          "ttft_ms": 6703.0,
+          "gen_s": 5.36,
+          "e2e_tok_s": 42.44,
+          "decode_tok_s": 95.52,
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 16421,
+            "completion_tokens": 512,
+            "total_tokens": 16933,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 509
+            },
+            "service_tier": "standard"
+          },
+          "tool_calls": [],
+          "content_head": ""
+        },
+        "t4_cn_code": {
+          "status": 200,
+          "elapsed_s": 5.312,
+          "ttft_ms": 125.0,
+          "gen_s": 5.187,
+          "e2e_tok_s": 96.39,
+          "decode_tok_s": 98.71,
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 203,
+            "completion_tokens": 512,
+            "total_tokens": 715,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 156
+            },
+            "service_tier": "standard"
+          },
+          "tool_calls": [],
+          "content_head": "## 核心区别\n\n| 对比项 | `asyncio.gather()` | `asyncio.TaskGroup` |\n| :--- | :--- | :--- |\n| **引入版本** | Python 3.5+ | Python 3.11+ |\n| **异常处理** | 默认只抛出**第一个**异常，其余任务继续运行，需手动取消 | 抛出 `ExceptionGroup` 包含**所有**异常，任一异常自动取消其余任务 |\n| **结构化并发** | 无结构，任务可逃逸作用域 | 结构化并发，`async with` 退出时所有任务必完成 |\n| **返回值** | 按传入顺序返回结果列表"
+        }
+      },
+      "load_s": 10.52,
+      "mem_loaded": {
+        "ram_total_gib": 93.54,
+        "ram_avail_gib": 79.15,
+        "ram_used_gib": 14.4,
+        "commit_used_gib": 39.04,
+        "commit_limit_gib": 110.54,
+        "commit_free_gib": 71.51
+      },
+      "gpu_loaded": {
+        "vram_used_mib": 22345.0,
+        "vram_free_mib": 264.0,
+        "vram_total_mib": 23028.0,
+        "temp_c": 52.05,
+        "watts": 129.7,
+        "gpu_util_pct": 26.0
+      },
+      "exit_code": 1,
+      "peak": {
+        "commit_used_gib": 39.08,
+        "vram_used_mib": 22351.0,
+        "temp_c": 70.81,
+        "watts": 446.22,
+        "ram_avail_min_gib": 63.06
+      },
+      "mem_after": {
+        "ram_total_gib": 93.54,
+        "ram_avail_gib": 80.63,
+        "ram_used_gib": 12.92,
+        "commit_used_gib": 17.36,
+        "commit_limit_gib": 110.54,
+        "commit_free_gib": 93.18
+      },
+      "gpu_after": {
+        "vram_used_mib": 1747.0,
+        "vram_free_mib": 20862.0,
+        "vram_total_mib": 23028.0,
+        "temp_c": 46.3,
+        "watts": 41.95,
+        "gpu_util_pct": 0.0
+      },
+      "logs": {
+        "glimmer_log_highlights": [
+          "[glimmer] vision mmproj loaded on CPU/RAM (0 VRAM): <MODELS_DIR>\\gguf\\mmproj-Muse-Glimmer-1.5-30B-Q8_0.gguf (image_size=896, proj_dim=6656)",
+          "[glimmer] ready: arch=ada kv_global=fp16(res=13/13,host_mib=0.0) kv_swa=fp16 ctx=262144 parallel=1 chunk=256 swa_ring=2304 draft=1(host_sel=0,ring=2080) suffix=1 fp8_pf=1 nvfp4_pf=1 tile_mib=128 bp_head=0 gpu_emb=1 cpu_ffn=0/0 paged_pages=0"
+        ],
+        "metrics_highlights": [
+          "{\"engine\": {\"model\": \"glimmer-chips-ud-q4_k_xl\", \"max_context\": 262144, \"images\": 1, \"gen\": 1, \"version\": \"0.1.94\", \"engine\": \"0.1.94\", \"arch\": \"muse-glimmer\", \"backend\": \"cuda\", \"gpus\": 1, \"vocab\": 202048, \"batch_slots\": 1, \"kv_global\": \"fp16\", \"kv_swa\": \"fp16\", \"mtp\": 1, \"prefix_cache\": 1, \"drafting\": \"dflash2\", \"drafting_note\": \"\"}, \"live\": {\"state\": \"idle\", \"queued\": 0, \"phase\": null, \"prompt_tokens\": null, \"prompt_read\": null, \"prompt_total\": null, \"generated\": null, \"max_tokens\": null, \"elapsed_s\": null, \"tok_s\": null, \"tok_s_mean\": null, \"prefill_tok_s_mean\": null, \"reused\": null, \"tok_s_window_s\": null}, \"requests\": [{\"id\": \"3078b36add54\", \"projection\": null, \"time\": 1798173762.890172, \"duration_s\": 5.3, \"finish\": \"length\", \"gen\": 1, \"prompt_tokens\": 203, \"reused\": 0, \"output_tokens\": 512, \"first_engine_token_s\": 0.096, \"prompt_total\": 203, \"prompt_read\": null, \"reasoning_recoveries\": 0, \"reasoning_repeat_coverage\": 0.0, \"engine_generated\": 512, \"prompt_ms\": 95.8, \"wrapup_ms\": null, \"decode_ms\": 5214.7, \"decode_tok_s\": 98.2, \"hit_rate\": null, \"pcie_share\": null, \"ram_blobs\": null, \"file_blobs\": null, \"file_mb\": null, \"drafts_offered\": 1279, \"drafts_accepted\": 329}, {\"id\": \"e03ca5ce0674\", \"projection\": null, \"time\": 1798173750.8613756, \"duration_s\": 12.0, \"finish\": \"length\", \"gen\": 1, \"prompt_tokens\": 16421, \"reused\": 0, \"output_tokens\": 512, \"first_engine_token_s\": 6.651, \"prompt_total\": 16421, \"prompt_read\": null, \"reasoning_recoveries\": 0, \"reasoning_repeat_coverage\": 0.0, \"engine_generated\": 512, \"prompt_ms\": 6648.6, \"wrapup_ms\": null, \"decode_ms\": 5375.8, \"decode_tok_s\": 95.2, \"hit_rate\": null, \"pcie_share\": null, \"ram_blobs\": null, \"file_blobs\": null, \"file_mb\": null, \"drafts_offered\": 2081, \"drafts_accepted\": 358}, {\"id\": \"bbb95608e3b7\", \"projection\": null, \"time\": 1798173739.6232462, \"duration_s\": 11.2, \"finish\": \"length\", \"gen\": 1, \"prompt_tokens\": 16393, \"reused\": 33, \"output_tokens\": 512, \"first_engine_token_s\": 6.591, \"prompt_total\": 16393, \"prompt_read\": null, \"reasoning_recoveries\": 0, \"reasoning_repeat_coverage\": 0.0, \"engine_generated\": 512, \"prompt_ms\": 6588.8, \"wrapup_ms\": null, \"decode_ms\": 4612.0, \"decode_tok_s\": 111.0, \"hit_rate\": null, \"pcie_share\": null, \"ram_blobs\": null, \"file_blobs\": null, \"file_mb\": null, \"drafts_offered\": 1429, \"drafts_accepted\": 363}, {\"id\": \"ae45c36699df\", \"projection\": null, \"time\": 1798173738.3155234, \"duration_s\": 1.3, \"finish\": \"stop\", \"gen\": 1, \"prompt_tokens\": 1572, \"reused\": 0, \"output_tokens\": 80, \"first_engine_token_s\": 0.677, \"prompt_total\": 1572, \"prompt_read\": null, \"reasoning_recoveries\": 0, \"reasoning_repeat_coverage\": 0.0, \"engine_generated\": 80, \"prompt_ms\": 676.9, \"wrapup_ms\": null, \"decode_ms\": 577.3, \"decode_tok_s\": 138.6, \"hit_rate\": null, \"pcie_share\": null, \"ram_blobs\": null, \"file_blobs\": null, \"file_mb\": null, \"drafts_offered\": 329, \"drafts_accepted\": 65}], \"conversation_cache\": {\"enabled\": false, \"budget_mib\": null, \"slots\": null, \"parked\": 0, \"bytes\": 0, \"evictions\": 0, \"parks\": 0, \"restores\": 0, \"last_event\": null, \"last_tokens\": null, \"last_at\": null, \"refused\": {}, \"refused_total\": 0, \"last_refused\": null, \"disk_on\": false, \"disk_files\": 0, \"disk_mib\": 0.0, \"disk_cap_mib\": 0.0, \"disk_writes\": 0, \"disk_reads\": 0, \"requests\": 4, \"requests_reused\": 1, \"reused_tokens\": 33, \"prompt_tokens\": 34589, \"last_reused\": 0, \"last_prompt\": 203}, \"requests_kept\": 4, \"totals\": {\"since\": 1798173738.0825, \"requests\": 4, \"prompt_tokens\": 34589, \"reused\": 33, \"output_tokens\": 1616, \"prompt_ms\": 14010.099999999999, \"wrapup_ms\": 0.0, \"decode_ms\": 15779.8, \"drafts_offered\": 5118, \"drafts_accepted\": 1115}, \"hardware\": {\"gpu_util\": 98, \"gpu_mem_used\": 23874027520, \"gpu_mem_total\": 24146608128, \"gpu_temp\": 66, \"gpu_power\": 398.798, \"gpu_power_limit\": 450.0, \"gpu_pcie_gen\": 4, \"gpu_pcie_gen_max\": 4, \"gpu_pcie_width\": 16, \"gpu_pcie_width_max\": 16, \"gpu_pcie_rx_mb\": 11.8251953125, \"gpu_pcie_tx_mb\": 4.529296875, \"gpu_pcie_bottleneck\": {\"card\": 0, \"gen\": 4, \"gen_max\": 4, \"width\": 16, \"width_max\": 16}, \"cpu\": 7.5, \"ram_used\": 15465922560, \"ram_total\": 100442791936, \"disk_read_mb\": 0.0, \"disk_write_mb\": 0.029087554105975275, \"tok_s\": 108.0, \"tok_s_mean\": 130.2408103837316, \"prefill_tok_s_mean\": 0.0}, \"hardware_static\": {\"gpu_name\": \"NVIDIA GeForce RTX 4090\", \"gpu_vram_total_mib\": null, \"gpu_count\": 1, \"gpu_note\": null, \"cpu_name\": \"AMD Ryzen 7 9850X3D 8-Core Processor\", \"cores\": 8, \"threads\": 16, \"sockets\": 1, \"numa_nodes\": 1, \"psutil\": true}, \"history\": {\"gpu_util\": [100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 98], \"gpu_mem_used\": [23869964288, 23869964288, 23869964288, 23869964288, 23869833216, 23869833216, 23869833216, 23869833216, 23869833216, 23869833216, 23869833216, 23869833216, 23876124672, 23873896448, 23870095360, 23874027520], \"gpu_temp\": [54, 66, 68, 69, 70, 70, 70, 71, 67, 67, 66, 65, 65, 70, 70, 66], \"gpu_power\": [58.43, 346.8, 419.14, 445.15, 445.99, 445.51, 445.26, 444.98, 430.85, 403.9, 382.2, 384.1, 380.49, 441.99, 444.84, 398.8], \"gpu_pcie_rx_mb\": [3.05, 6.82, 57.36, 114.15, 54.55, 58.6, 113.06, 51.55, 11.68, 12.25, 12.02, 14.83, 59.32, 55.84, 114.34, 11.83], \"cpu\": [0.0, 8.7, 6.9, 7.9, 6.7, 6.5, 5.6, 7.0, 6.5, 7.6, 7.4, 7.8, 8.4, 6.7, 4.5, 7.5], \"ram_used\": [15459139584, 15485161472, 15487778816, 15473168384, 15475142656, 15473549312, 15472877568, 15473352704, 15476924416, 15474868224, 15472324608, 15469428736, 15470956544, 15477362688, 15475953664, 15465922560], \"disk_read_mb\": [null, 0.0, 0.0, 0.0, 0.0, 0.06, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], \"tok_s\": [0.0, 148.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 111.97, 112.01, 82.06, 118.86, 0.0, 0.0, 0.0, 108.0], \"prefill_tok_s_mean\": [0.0, 0.0, 2631.3, 2567.1, 2546.1, 2528.5, 2514.0, 2498.0, 0.0, 0.0, 0.0, 0.0, 2643.6, 2585.7, 2556.5, 0.0]}, \"time\": 1798173768.202374}"
+        ],
+        "has_schema_reject": false,
+        "has_v17_forwarded": false
+      },
+      "port_freed": true,
+      "lossless_vs_g0": false
+    },
+    {
+      "arm": {
+        "name": "G4_256k_q4_1_df2_k7",
+        "ctx": 262144,
+        "kv": "q4_1",
+        "dflash": true,
+        "draft_k": 7,
+        "vision_mode": "cpu"
+      },
+      "mem_before": {
+        "ram_total_gib": 93.54,
+        "ram_avail_gib": 80.66,
+        "ram_used_gib": 12.89,
+        "commit_used_gib": 17.33,
+        "commit_limit_gib": 110.54,
+        "commit_free_gib": 93.22
+      },
+      "gpu_before": {
+        "vram_used_mib": 1747.0,
+        "vram_free_mib": 20862.0,
+        "vram_total_mib": 23028.0,
+        "temp_c": 46.3,
+        "watts": 42.32,
+        "gpu_util_pct": 0.0
+      },
+      "turns": {
+        "t1_tool_warmup": {
+          "status": 200,
+          "elapsed_s": 0.985,
+          "ttft_ms": 438.0,
+          "gen_s": 0.547,
+          "e2e_tok_s": 81.22,
+          "decode_tok_s": 146.25,
+          "finish_reason": "tool_calls",
+          "usage": {
+            "prompt_tokens": 1572,
+            "completion_tokens": 80,
+            "total_tokens": 1652,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 9
+            },
+            "service_tier": "standard"
+          },
+          "tool_calls": [
+            {
+              "id": "call_0f6a491f28714299a8e4f8ab",
+              "name": "exec_command",
+              "arguments": "{\"cmd\":\"git status --short\"}"
+            }
+          ],
+          "reasoning_chars": 41,
+          "content_chars": 52
+        },
+        "t2_long_cold": {
+          "status": 200,
+          "elapsed_s": 8.812,
+          "ttft_ms": 4047.0,
+          "gen_s": 4.765,
+          "e2e_tok_s": 58.1,
+          "decode_tok_s": 107.45,
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 16393,
+            "completion_tokens": 512,
+            "total_tokens": 16905,
+            "prompt_tokens_details": {
+              "cached_tokens": 33
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 509
+            },
+            "service_tier": "standard"
+          },
+          "tool_calls": [],
+          "reasoning_full": "Analyze yoda.js. Auto-fixing: getFlippedString used in fix: fixer => fixer.replaceText(node, getFlippedString(node)) inside BinaryExpression handler. It swaps left/right text, flips operator via OPERATOR_FLIP_MAP, preserves textBefore/After operator (whitespace/comments). So fix is at BinaryExpression level.\n\nWhat happens when negated or parenthesized expression like if (!(a === 1)) or !(1 === a) is auto-fixed?\n\nNeed think: Parenthesized? getText(node.left) etc. If left is ??? Actually !(a===1) : BinaryExpression inside UnaryExpression ! . Flipping should work? Wait maybe issue: precedence? If expression is ... Hmm negated: !(1 === a) with always? Let's examine: If always, expected literal left, so 1===a valid, a===1 invalid -> flip to 1===a fine. If never, 1===a invalid -> flip to a===1 fine. So negation doesn't matter? But maybe parenthesized expression as operand? Like (a === 1) ???\n\nWait maybe bug: When operand is parenthesized? Or when flipping, if one side is ... Actually getFlippedString uses sourceCode.getText(node.left) which excludes parentheses? No node.left range excludes parens if parens around whole? Hmm.\n\nMaybe issue is when expression is inside !() and flipping changes ??? No.\n\nPossibly problem: If left/right is parenthesized subexpression? e.g., !( (a) === 1 ) ???\n\nAlternative interpretation: Parenthesized expression like `if ((1 === a))` ??? getTokensBetween ... ?\n\nWait maybe bug relates to unary minus? No.\n\nCheck tests: they have `if ( /* a */ 0 /* b */ < /* c */ foo /* d */ ) {}` output preserves comments because textBefore/After operator slices include comments? Actually textBeforeOperator is slice from left.range[1] to operatorToken.range[0] includes /* b */ etc. So flipping preserves.\n\nFor negated: `!(a === 1)` - flipping a===1 to 1===a is fine semantically because === symmetric, < flips to >. So negation preserves truth? !(a<1) vs !(1>a) same. So why question?\n\nMaybe bug is when operand itself is parenthesized / unary expression with lower precedence? Example: `!(a === 1)` ??? Wait if expression is `",
+          "content_full": "",
+          "est_prefill_tok_s": 4050.7
+        },
+        "t3_prefix_reuse": {
+          "status": 200,
+          "elapsed_s": 5.687,
+          "ttft_ms": 94.0,
+          "gen_s": 5.593,
+          "e2e_tok_s": 90.03,
+          "decode_tok_s": 91.54,
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 16421,
+            "completion_tokens": 512,
+            "total_tokens": 16933,
+            "prompt_tokens_details": {
+              "cached_tokens": 16392
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 509
+            },
+            "service_tier": "standard"
+          },
+          "tool_calls": [],
+          "content_head": ""
+        },
+        "t4_cn_code": {
+          "status": 200,
+          "elapsed_s": 5.891,
+          "ttft_ms": 125.0,
+          "gen_s": 5.766,
+          "e2e_tok_s": 86.91,
+          "decode_tok_s": 88.8,
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 203,
+            "completion_tokens": 512,
+            "total_tokens": 715,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 149
+            },
+            "service_tier": "standard"
+          },
+          "tool_calls": [],
+          "content_head": "## 一、核心区别\n\n| 对比项 | `asyncio.TaskGroup` | `asyncio.gather()` |\n| :--- | :--- | :--- |\n| **引入版本** | Python 3.11+ | Python 3.5+ |\n| **本质** | 结构化并发（Structured Concurrency） | 任务聚合器 |\n| **异常处理** | 任一任务异常，**自动取消所有兄弟任务**，并抛出 `ExceptionGroup` 聚合异常 | 默认任一异常立即返回/传播，**不会取消其他任务**；需 `return_exceptions=True` 收集异常 "
+        }
+      },
+      "load_s": 10.51,
+      "mem_loaded": {
+        "ram_total_gib": 93.54,
+        "ram_avail_gib": 79.1,
+        "ram_used_gib": 14.44,
+        "commit_used_gib": 37.2,
+        "commit_limit_gib": 110.54,
+        "commit_free_gib": 73.35
+      },
+      "gpu_loaded": {
+        "vram_used_mib": 20371.0,
+        "vram_free_mib": 2238.0,
+        "vram_total_mib": 23028.0,
+        "temp_c": 56.21,
+        "watts": 64.09,
+        "gpu_util_pct": 100.0
+      },
+      "exit_code": 1,
+      "peak": {
+        "commit_used_gib": 37.22,
+        "vram_used_mib": 20379.0,
+        "temp_c": 70.73,
+        "watts": 445.67,
+        "ram_avail_min_gib": 63.07
+      },
+      "mem_after": {
+        "ram_total_gib": 93.54,
+        "ram_avail_gib": 80.7,
+        "ram_used_gib": 12.85,
+        "commit_used_gib": 17.26,
+        "commit_limit_gib": 110.54,
+        "commit_free_gib": 93.28
+      },
+      "gpu_after": {
+        "vram_used_mib": 1741.0,
+        "vram_free_mib": 20868.0,
+        "vram_total_mib": 23028.0,
+        "temp_c": 46.27,
+        "watts": 41.82,
+        "gpu_util_pct": 0.0
+      },
+      "logs": {
+        "glimmer_log_highlights": [
+          "[glimmer] vision mmproj loaded on CPU/RAM (0 VRAM): <MODELS_DIR>\\gguf\\mmproj-Muse-Glimmer-1.5-30B-Q8_0.gguf (image_size=896, proj_dim=6656)",
+          "[glimmer] ready: arch=ada kv_global=q4_1(res=13/13,host_mib=0.0) kv_swa=fp16 ctx=262144 parallel=1 chunk=1024 swa_ring=4096 draft=1(host_sel=0,ring=4096) suffix=1 fp8_pf=1 nvfp4_pf=1 tile_mib=128 bp_head=0 gpu_emb=1 cpu_ffn=0/0 paged_pages=0"
+        ],
+        "metrics_highlights": [
+          "{\"engine\": {\"model\": \"glimmer-chips-ud-q4_k_xl\", \"max_context\": 262144, \"images\": 1, \"gen\": 1, \"version\": \"0.1.94\", \"engine\": \"0.1.94\", \"arch\": \"muse-glimmer\", \"backend\": \"cuda\", \"gpus\": 1, \"vocab\": 202048, \"batch_slots\": 1, \"kv_global\": \"q4_1\", \"kv_swa\": \"fp16\", \"mtp\": 1, \"prefix_cache\": 1, \"drafting\": \"dflash2\", \"drafting_note\": \"\"}, \"live\": {\"state\": \"idle\", \"queued\": 0, \"phase\": null, \"prompt_tokens\": null, \"prompt_read\": null, \"prompt_total\": null, \"generated\": null, \"max_tokens\": null, \"elapsed_s\": null, \"tok_s\": null, \"tok_s_mean\": null, \"prefill_tok_s_mean\": null, \"reused\": null, \"tok_s_window_s\": null}, \"requests\": [{\"id\": \"8e277306c6ea\", \"projection\": null, \"time\": 1798173817.4110515, \"duration_s\": 5.9, \"finish\": \"length\", \"gen\": 1, \"prompt_tokens\": 203, \"reused\": 0, \"output_tokens\": 512, \"first_engine_token_s\": 0.095, \"prompt_total\": 203, \"prompt_read\": null, \"reasoning_recoveries\": 0, \"reasoning_repeat_coverage\": 0.0, \"engine_generated\": 512, \"prompt_ms\": 95.4, \"wrapup_ms\": null, \"decode_ms\": 5798.9, \"decode_tok_s\": 88.3, \"hit_rate\": null, \"pcie_share\": null, \"ram_blobs\": null, \"file_blobs\": null, \"file_mb\": null, \"drafts_offered\": 1458, \"drafts_accepted\": 309}, {\"id\": \"c6b16cef0fb4\", \"projection\": null, \"time\": 1798173811.7392023, \"duration_s\": 5.7, \"finish\": \"length\", \"gen\": 1, \"prompt_tokens\": 16421, \"reused\": 16392, \"output_tokens\": 512, \"first_engine_token_s\": 0.05, \"prompt_total\": 16421, \"prompt_read\": null, \"reasoning_recoveries\": 0, \"reasoning_repeat_coverage\": 0.0, \"engine_generated\": 512, \"prompt_ms\": 47.5, \"wrapup_ms\": null, \"decode_ms\": 5619.1, \"decode_tok_s\": 91.1, \"hit_rate\": null, \"pcie_share\": null, \"ram_blobs\": null, \"file_blobs\": null, \"file_mb\": null, \"drafts_offered\": 1764, \"drafts_accepted\": 333}, {\"id\": \"51ee7db25f00\", \"projection\": null, \"time\": 1798173802.923233, \"duration_s\": 8.8, \"finish\": \"length\", \"gen\": 1, \"prompt_tokens\": 16393, \"reused\": 33, \"output_tokens\": 512, \"first_engine_token_s\": 3.992, \"prompt_total\": 16393, \"prompt_read\": null, \"reasoning_recoveries\": 0, \"reasoning_repeat_coverage\": 0.0, \"engine_generated\": 512, \"prompt_ms\": 3990.3, \"wrapup_ms\": null, \"decode_ms\": 4798.5, \"decode_tok_s\": 106.7, \"hit_rate\": null, \"pcie_share\": null, \"ram_blobs\": null, \"file_blobs\": null, \"file_mb\": null, \"drafts_offered\": 1434, \"drafts_accepted\": 357}, {\"id\": \"946a87734221\", \"projection\": null, \"time\": 1798173801.9226186, \"duration_s\": 1.0, \"finish\": \"stop\", \"gen\": 1, \"prompt_tokens\": 1572, \"reused\": 0, \"output_tokens\": 80, \"first_engine_token_s\": 0.396, \"prompt_total\": 1572, \"prompt_read\": null, \"reasoning_recoveries\": 0, \"reasoning_repeat_coverage\": 0.0, \"engine_generated\": 80, \"prompt_ms\": 395.2, \"wrapup_ms\": null, \"decode_ms\": 575.7, \"decode_tok_s\": 139.0, \"hit_rate\": null, \"pcie_share\": null, \"ram_blobs\": null, \"file_blobs\": null, \"file_mb\": null, \"drafts_offered\": 329, \"drafts_accepted\": 65}], \"conversation_cache\": {\"enabled\": false, \"budget_mib\": null, \"slots\": null, \"parked\": 0, \"bytes\": 0, \"evictions\": 0, \"parks\": 0, \"restores\": 0, \"last_event\": null, \"last_tokens\": null, \"last_at\": null, \"refused\": {}, \"refused_total\": 0, \"last_refused\": null, \"disk_on\": false, \"disk_files\": 0, \"disk_mib\": 0.0, \"disk_cap_mib\": 0.0, \"disk_writes\": 0, \"disk_reads\": 0, \"requests\": 4, \"requests_reused\": 2, \"reused_tokens\": 16425, \"prompt_tokens\": 34589, \"last_reused\": 0, \"last_prompt\": 203}, \"requests_kept\": 4, \"totals\": {\"since\": 1798173801.8231156, \"requests\": 4, \"prompt_tokens\": 34589, \"reused\": 16425, \"output_tokens\": 1616, \"prompt_ms\": 4528.4, \"wrapup_ms\": 0.0, \"decode_ms\": 16792.199999999997, \"drafts_offered\": 4985, \"drafts_accepted\": 1064}, \"hardware\": {\"gpu_util\": 100, \"gpu_mem_used\": 21800730624, \"gpu_mem_total\": 24146608128, \"gpu_temp\": 65, \"gpu_power\": 377.735, \"gpu_power_limit\": 450.0, \"gpu_pcie_gen\": 4, \"gpu_pcie_gen_max\": 4, \"gpu_pcie_width\": 16, \"gpu_pcie_width_max\": 16, \"gpu_pcie_rx_mb\": 12.6357421875, \"gpu_pcie_tx_mb\": 6.9609375, \"gpu_pcie_bottleneck\": {\"card\": 0, \"gen\": 4, \"gen_max\": 4, \"width\": 16, \"width_max\": 16}, \"cpu\": 13.8, \"ram_used\": 15538417664, \"ram_total\": 100442791936, \"disk_read_mb\": 0.0, \"disk_write_mb\": 0.597765078023506, \"tok_s\": 101.22895031254647, \"tok_s_mean\": 90.98125408211249, \"prefill_tok_s_mean\": 0.0}, \"hardware_static\": {\"gpu_name\": \"NVIDIA GeForce RTX 4090\", \"gpu_vram_total_mib\": null, \"gpu_count\": 1, \"gpu_note\": null, \"cpu_name\": \"AMD Ryzen 7 9850X3D 8-Core Processor\", \"cores\": 8, \"threads\": 16, \"sockets\": 1, \"numa_nodes\": 1, \"psutil\": true}, \"history\": {\"gpu_util\": [100, 100, 100, 100, 100, 99, 100, 100, 100, 99, 100, 100, 100, 100, 100], \"gpu_mem_used\": [21800796160, 21800796160, 21800665088, 21800665088, 21800665088, 21800665088, 21800665088, 21800665088, 21804859392, 21804859392, 21804859392, 21804859392, 21800730624, 21800730624, 21800730624], \"gpu_temp\": [56, 65, 68, 69, 70, 71, 65, 65, 64, 65, 66, 65, 66, 65, 65], \"gpu_power\": [64.09, 362.31, 437.83, 443.62, 444.1, 442.69, 386.53, 380.42, 379.91, 382.99, 379.47, 384.19, 384.66, 380.08, 377.74], \"gpu_pcie_rx_mb\": [12.4, 26.94, 25.37, 24.94, 23.6, 15.07, 14.11, 10.92, 11.21, 23.65, 12.11, 13.16, 13.54, 10.97, 12.64], \"cpu\": [0.0, 11.9, 10.3, 10.9, 10.5, 10.6, 14.3, 13.6, 13.1, 13.7, 13.9, 13.6, 15.1, 15.3, 13.8], \"ram_used\": [15540338688, 15517073408, 15517106176, 15546085376, 15532691456, 15532437504, 15542484992, 15565291520, 15569330176, 15538827264, 15549489152, 15551283200, 15527796736, 15538012160, 15538417664], \"disk_read_mb\": [null, 0.01, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.06, 0.0, 0.0, 0.0, 0.0, 0.03, 0.0], \"tok_s\": [0.0, 0.0, 0.0, 0.0, 0.0, 122.96, 88.8, 96.98, 82.97, 88.7, 116.81, 97.2, 106.61, 96.98, 101.23], \"prefill_tok_s_mean\": [0.0, null, 4319.9, 4220.7, 4161.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}, \"time\": 1798173823.3266437}"
+        ],
+        "has_schema_reject": false,
+        "has_v17_forwarded": false
+      },
+      "port_freed": true,
+      "lossless_vs_g0": false
+    },
+    {
+      "arm": {
+        "name": "G5_512k_q8_df2_k7",
+        "ctx": 524288,
+        "kv": "q8_0",
+        "dflash": true,
+        "draft_k": 7,
+        "vision_mode": "cpu"
+      },
+      "mem_before": {
+        "ram_total_gib": 93.54,
+        "ram_avail_gib": 80.7,
+        "ram_used_gib": 12.85,
+        "commit_used_gib": 17.26,
+        "commit_limit_gib": 110.54,
+        "commit_free_gib": 93.28
+      },
+      "gpu_before": {
+        "vram_used_mib": 1741.0,
+        "vram_free_mib": 20868.0,
+        "vram_total_mib": 23028.0,
+        "temp_c": 46.3,
+        "watts": 41.81,
+        "gpu_util_pct": 0.0
+      },
+      "turns": {
+        "t1_tool_warmup": {
+          "status": 200,
+          "elapsed_s": 1.266,
+          "ttft_ms": 704.0,
+          "gen_s": 0.562,
+          "e2e_tok_s": 63.19,
+          "decode_tok_s": 142.35,
+          "finish_reason": "tool_calls",
+          "usage": {
+            "prompt_tokens": 1572,
+            "completion_tokens": 80,
+            "total_tokens": 1652,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 9
+            },
+            "service_tier": "standard"
+          },
+          "tool_calls": [
+            {
+              "id": "call_c65a531776db4354b30b2858",
+              "name": "exec_command",
+              "arguments": "{\"cmd\":\"git status --short\"}"
+            }
+          ],
+          "reasoning_chars": 41,
+          "content_chars": 52
+        },
+        "t2_long_cold": {
+          "status": 200,
+          "elapsed_s": 11.609,
+          "ttft_ms": 6859.0,
+          "gen_s": 4.75,
+          "e2e_tok_s": 44.1,
+          "decode_tok_s": 107.79,
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 16393,
+            "completion_tokens": 512,
+            "total_tokens": 16905,
+            "prompt_tokens_details": {
+              "cached_tokens": 33
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 509
+            },
+            "service_tier": "standard"
+          },
+          "tool_calls": [],
+          "reasoning_full": "Analyze yoda.js. Need which function performs auto-fixing? getFlippedString returns string, used in fix: fixer => fixer.replaceText(node, getFlippedString(node)) inside BinaryExpression handler. So getFlippedString performs? Or BinaryExpression? Probably getFlippedString.\n\nWhat happens when negated or parenthesized expression like if (!(a === 1)) or !(1 === a) is auto-fixed?\n\nNeed examine getFlippedString: uses sourceCode.getTokensBetween(node.left, node.right).find(token => token.value === node.operator); textBeforeOperator = slice(node.left.range[1], operatorToken.range[0]); textAfterOperator = slice(operatorToken.range[1], node.right.range[0]); leftText = getText(node.left); rightText = getText(node.right); return rightText + textBeforeOperator + flipped + textAfterOperator + leftText;\n\nProblem: For parenthesized? Wait node.left / right ranges exclude parentheses? Actually if expression is !(a === 1), BinaryExpression node is inside parens, left is a, right is 1, flipping fine: !(1 === a) ??? Wait if always? Let's think: !(a ===1) with always should become !(1===a) fine. !(1===a) with never should become !(a===1) fine.\n\nBut negated? Maybe issue is when left/right themselves parenthesized? Or when ??? Hmm maybe bug: getTokensBetween finds first token matching operator value, but if left contains operator? Example? Wait parenthesized expression like (a === 1) ???\n\nMaybe actual bug: When expression is negated, ??? No.\n\nWait maybe issue is precedence / parentheses around operands: e.g., !(a === 1) ??? No.\n\nCheck tests: they have var foo = (5 < value) ? ... output (value >5) works because parens outside BinaryExpression, not included.\n\nBut if operand is parenthesized: e.g., (a) === 1 ??? Or if left is parenthesized expression containing operator? Example: !( (a && b) === 1 ) ??? Hmm.\n\nAlternatively bug described: getTokensBetween(node.left, node.right) - if left contains same operator token inside? e.g., a === 1 where a is ??? No.\n\nWait maybe negated expression: `!(1 === a)` - flipping works but ??? Actually maybe issue is when node is inside UnaryExpression, ??? No.\n\nMaybe question",
+          "content_full": "",
+          "est_prefill_tok_s": 2390.0
+        },
+        "t3_prefix_reuse": {
+          "status": 200,
+          "elapsed_s": 11.297,
+          "ttft_ms": 6907.0,
+          "gen_s": 4.39,
+          "e2e_tok_s": 45.32,
+          "decode_tok_s": 116.63,
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 16421,
+            "completion_tokens": 512,
+            "total_tokens": 16933,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 509
+            },
+            "service_tier": "standard"
+          },
+          "tool_calls": [],
+          "content_head": ""
+        },
+        "t4_cn_code": {
+          "status": 200,
+          "elapsed_s": 5.344,
+          "ttft_ms": 157.0,
+          "gen_s": 5.187,
+          "e2e_tok_s": 95.81,
+          "decode_tok_s": 98.71,
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 203,
+            "completion_tokens": 512,
+            "total_tokens": 715,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 131
+            },
+            "service_tier": "standard"
+          },
+          "tool_calls": [],
+          "content_head": "## 核心区别\n\n| 对比项 | `asyncio.gather()` | `asyncio.TaskGroup` |\n| :--- | :--- | :--- |\n| **返回** | 返回结果列表，**顺序与传入顺序一致**，与完成顺序无关 | 无返回值，需在协程内自行收集结果 |\n| **异常处理** | 默认只抛出**第一个**异常，其余任务继续运行，需手动 `cancel()` | 抛出 `ExceptionGroup` 包含**所有**异常，自动取消其余任务 |\n| **结构化并发** | 非结构化，任务可逃逸作用域，生命周期需手动管理 | 结构化，`async with` 退出时"
+        }
+      },
+      "load_s": 10.51,
+      "mem_loaded": {
+        "ram_total_gib": 93.54,
+        "ram_avail_gib": 78.9,
+        "ram_used_gib": 14.65,
+        "commit_used_gib": 39.21,
+        "commit_limit_gib": 110.54,
+        "commit_free_gib": 71.33
+      },
+      "gpu_loaded": {
+        "vram_used_mib": 22362.0,
+        "vram_free_mib": 247.0,
+        "vram_total_mib": 23028.0,
+        "temp_c": 52.5,
+        "watts": 139.11,
+        "gpu_util_pct": 28.0
+      },
+      "exit_code": 1,
+      "peak": {
+        "commit_used_gib": 39.27,
+        "vram_used_mib": 22372.0,
+        "temp_c": 70.55,
+        "watts": 446.01,
+        "ram_avail_min_gib": 63.13
+      },
+      "mem_after": {
+        "ram_total_gib": 93.54,
+        "ram_avail_gib": 80.52,
+        "ram_used_gib": 13.02,
+        "commit_used_gib": 17.29,
+        "commit_limit_gib": 110.54,
+        "commit_free_gib": 93.26
+      },
+      "gpu_after": {
+        "vram_used_mib": 1607.0,
+        "vram_free_mib": 21002.0,
+        "vram_total_mib": 23028.0,
+        "temp_c": 46.25,
+        "watts": 41.8,
+        "gpu_util_pct": 0.0
+      },
+      "logs": {
+        "glimmer_log_highlights": [
+          "[glimmer] vision mmproj loaded on CPU/RAM (0 VRAM): <MODELS_DIR>\\gguf\\mmproj-Muse-Glimmer-1.5-30B-Q8_0.gguf (image_size=896, proj_dim=6656)",
+          "[glimmer] ready: arch=ada kv_global=q8_0(res=13/13,host_mib=0.0) kv_swa=fp16 ctx=524288 parallel=1 chunk=256 swa_ring=2304 draft=1(host_sel=0,ring=2080) suffix=1 fp8_pf=1 nvfp4_pf=1 tile_mib=128 bp_head=0 gpu_emb=1 cpu_ffn=0/0 paged_pages=0"
+        ],
+        "metrics_highlights": [
+          "{\"engine\": {\"model\": \"glimmer-chips-ud-q4_k_xl\", \"max_context\": 524288, \"images\": 1, \"gen\": 1, \"version\": \"0.1.94\", \"engine\": \"0.1.94\", \"arch\": \"muse-glimmer\", \"backend\": \"cuda\", \"gpus\": 1, \"vocab\": 202048, \"batch_slots\": 1, \"kv_global\": \"q8_0\", \"kv_swa\": \"fp16\", \"mtp\": 1, \"prefix_cache\": 1, \"drafting\": \"dflash2\", \"drafting_note\": \"\"}, \"live\": {\"state\": \"idle\", \"queued\": 0, \"phase\": null, \"prompt_tokens\": null, \"prompt_read\": null, \"prompt_total\": null, \"generated\": null, \"max_tokens\": null, \"elapsed_s\": null, \"tok_s\": null, \"tok_s_mean\": null, \"prefill_tok_s_mean\": null, \"reused\": null, \"tok_s_window_s\": null}, \"requests\": [{\"id\": \"8f0550bf4ba6\", \"projection\": null, \"time\": 1798173881.235473, \"duration_s\": 5.3, \"finish\": \"length\", \"gen\": 1, \"prompt_tokens\": 203, \"reused\": 0, \"output_tokens\": 512, \"first_engine_token_s\": 0.094, \"prompt_total\": 203, \"prompt_read\": null, \"reasoning_recoveries\": 0, \"reasoning_repeat_coverage\": 0.0, \"engine_generated\": 512, \"prompt_ms\": 94.3, \"wrapup_ms\": null, \"decode_ms\": 5222.7, \"decode_tok_s\": 98.0, \"hit_rate\": null, \"pcie_share\": null, \"ram_blobs\": null, \"file_blobs\": null, \"file_mb\": null, \"drafts_offered\": 1297, \"drafts_accepted\": 329}, {\"id\": \"7e3a870f71ca\", \"projection\": null, \"time\": 1798173869.9436595, \"duration_s\": 11.3, \"finish\": \"length\", \"gen\": 1, \"prompt_tokens\": 16421, \"reused\": 0, \"output_tokens\": 512, \"first_engine_token_s\": 6.845, \"prompt_total\": 16421, \"prompt_read\": null, \"reasoning_recoveries\": 0, \"reasoning_repeat_coverage\": 0.0, \"engine_generated\": 512, \"prompt_ms\": 6842.2, \"wrapup_ms\": null, \"decode_ms\": 4423.3, \"decode_tok_s\": 115.8, \"hit_rate\": null, \"pcie_share\": null, \"ram_blobs\": null, \"file_blobs\": null, \"file_mb\": null, \"drafts_offered\": 1547, \"drafts_accepted\": 381}, {\"id\": \"1d89b910ec7d\", \"projection\": null, \"time\": 1798173858.3496685, \"duration_s\": 11.6, \"finish\": \"length\", \"gen\": 1, \"prompt_tokens\": 16393, \"reused\": 33, \"output_tokens\": 512, \"first_engine_token_s\": 6.781, \"prompt_total\": 16393, \"prompt_read\": null, \"reasoning_recoveries\": 0, \"reasoning_repeat_coverage\": 0.0, \"engine_generated\": 512, \"prompt_ms\": 6778.8, \"wrapup_ms\": null, \"decode_ms\": 4777.3, \"decode_tok_s\": 107.2, \"hit_rate\": null, \"pcie_share\": null, \"ram_blobs\": null, \"file_blobs\": null, \"file_mb\": null, \"drafts_offered\": 1520, \"drafts_accepted\": 361}, {\"id\": \"c167501c4c89\", \"projection\": null, \"time\": 1798173857.0391307, \"duration_s\": 1.3, \"finish\": \"stop\", \"gen\": 1, \"prompt_tokens\": 1572, \"reused\": 0, \"output_tokens\": 80, \"first_engine_token_s\": 0.671, \"prompt_total\": 1572, \"prompt_read\": null, \"reasoning_recoveries\": 0, \"reasoning_repeat_coverage\": 0.0, \"engine_generated\": 80, \"prompt_ms\": 670.7, \"wrapup_ms\": null, \"decode_ms\": 588.5, \"decode_tok_s\": 135.9, \"hit_rate\": null, \"pcie_share\": null, \"ram_blobs\": null, \"file_blobs\": null, \"file_mb\": null, \"drafts_offered\": 329, \"drafts_accepted\": 65}], \"conversation_cache\": {\"enabled\": false, \"budget_mib\": null, \"slots\": null, \"parked\": 0, \"bytes\": 0, \"evictions\": 0, \"parks\": 0, \"restores\": 0, \"last_event\": null, \"last_tokens\": null, \"last_at\": null, \"refused\": {}, \"refused_total\": 0, \"last_refused\": null, \"disk_on\": false, \"disk_files\": 0, \"disk_mib\": 0.0, \"disk_cap_mib\": 0.0, \"disk_writes\": 0, \"disk_reads\": 0, \"requests\": 4, \"requests_reused\": 1, \"reused_tokens\": 33, \"prompt_tokens\": 34589, \"last_reused\": 0, \"last_prompt\": 203}, \"requests_kept\": 4, \"totals\": {\"since\": 1798173856.8436646, \"requests\": 4, \"prompt_tokens\": 34589, \"reused\": 33, \"output_tokens\": 1616, \"prompt_ms\": 14386.0, \"wrapup_ms\": 0.0, \"decode_ms\": 15011.8, \"drafts_offered\": 4693, \"drafts_accepted\": 1136}, \"hardware\": {\"gpu_util\": 100, \"gpu_mem_used\": 23892967424, \"gpu_mem_total\": 24146608128, \"gpu_temp\": 65, \"gpu_power\": 382.547, \"gpu_power_limit\": 450.0, \"gpu_pcie_gen\": 4, \"gpu_pcie_gen_max\": 4, \"gpu_pcie_width\": 16, \"gpu_pcie_width_max\": 16, \"gpu_pcie_rx_mb\": 11.3486328125, \"gpu_pcie_tx_mb\": 4.7197265625, \"gpu_pcie_bottleneck\": {\"card\": 0, \"gen\": 4, \"gen_max\": 4, \"width\": 16, \"width_max\": 16}, \"cpu\": 7.5, \"ram_used\": 15755669504, \"ram_total\": 100442791936, \"disk_read_mb\": 0.0015508358531024125, \"disk_write_mb\": 0.04923903833600159, \"tok_s\": 82.94833568630253, \"tok_s_mean\": 102.52567644281775, \"prefill_tok_s_mean\": 0.0}, \"hardware_static\": {\"gpu_name\": \"NVIDIA GeForce RTX 4090\", \"gpu_vram_total_mib\": null, \"gpu_count\": 1, \"gpu_note\": null, \"cpu_name\": \"AMD Ryzen 7 9850X3D 8-Core Processor\", \"cores\": 8, \"threads\": 16, \"sockets\": 1, \"numa_nodes\": 1, \"psutil\": true}, \"history\": {\"gpu_util\": [100, 100, 99, 100, 100, 100, 100, 100, 98, 100, 100, 100, 100, 100, 100, 100], \"gpu_mem_used\": [23887396864, 23887724544, 23887724544, 23887724544, 23887724544, 23887724544, 23887724544, 23887724544, 23887724544, 23887724544, 23887724544, 23891918848, 23891918848, 23898210304, 23898210304, 23892967424], \"gpu_temp\": [54, 66, 68, 69, 69, 70, 70, 70, 68, 67, 65, 68, 65, 70, 70, 65], \"gpu_power\": [91.73, 362.6, 417.84, 443.75, 443.58, 442.76, 444.37, 442.68, 438.22, 390.27, 382.82, 377.0, 384.07, 417.58, 445.4, 382.55], \"gpu_pcie_rx_mb\": [47.02, 21.98, 56.5, 54.45, 114.77, 118.97, 55.65, 50.07, 6.77, 12.16, 11.25, 11.87, 13.02, 54.98, 121.93, 11.35], \"cpu\": [0.0, 7.1, 6.6, 5.2, 7.6, 7.3, 6.4, 6.0, 6.3, 6.8, 9.6, 7.5, 9.4, 7.8, 6.5, 7.5], \"ram_used\": [15725006848, 15728513024, 15726194688, 15724736512, 15732367360, 15741128704, 15735484416, 15757709312, 15758811136, 15740436480, 15735492608, 15737430016, 15733465088, 15740575744, 15743037440, 15755669504], \"disk_read_mb\": [null, 0.01, 0.0, 0.03, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], \"tok_s\": [0.0, 136.29, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 122.52, 121.86, 118.46, 90.54, 89.15, 0.0, 0.0, 82.95], \"prefill_tok_s_mean\": [0.0, 0.0, 2605.9, 2544.0, 2510.5, 2479.8, 2456.9, 2435.3, 0.0, 0.0, 0.0, 0.0, 0.0, 2602.6, 2542.5, 0.0]}, \"time\": 1798173886.5548036}"
+        ],
+        "has_schema_reject": false,
+        "has_v17_forwarded": false
+      },
+      "port_freed": true,
+      "lossless_vs_g0": false
+    }
+  ],
+  "finished_at": "2026-12-25T12:45:09+08:00"
+}

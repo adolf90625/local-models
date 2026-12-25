@@ -1,0 +1,62 @@
+{
+  "key": "es1",
+  "proj": "eslint",
+  "tag": "Bug-1",
+  "refs": {
+    "": "4742d82ee9daf68c9095c283ce1d0dab42fe9e32",
+    "-test": "e7839668c859752e5237c829ee2a1745625b7347",
+    "-fix": "34eabf1c68f005fe7e44468b56b97c979e290467",
+    "-full": "b7eae65999bb607c1ca19c618a855f0914980329",
+    "-original": "4278c424f775556316cfd9af84acea64d6ba15d2"
+  },
+  "tests": [
+    "tests/lib/rules/no-obj-calls.js"
+  ],
+  "fixed": [
+    "lib/rules/no-obj-calls.js"
+  ],
+  "description": "Update: make no-obj-calls report errors for Reflect (fixes #7700) (#7710)",
+  "deps": "es",
+  "zip_sha": "ac8bdf730d66869719027dbb8fbcaba15c559a1f578b67450a61f71b6fab548a",
+  "deps_sha": "6b517f7fdae121ab79f7fb767754ba6ed9eaf0955d01612b13011f135b6b6921",
+  "box": "6933b21f03ef4530a482b2f68cfec0e3",
+  "public": [
+    "tests/lib/rules/no-obj-calls.js"
+  ],
+  "old": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 0,
+    "passed": 3,
+    "skipped": 0,
+    "failed": 0,
+    "reasons": []
+  },
+  "red": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "passed": 3,
+    "skipped": 0,
+    "failed": 1,
+    "reasons": [
+      [
+        "no-obj-calls invalid var x = Reflect();",
+        "Should have 1 error but had 0: []"
+      ]
+    ]
+  },
+  "green": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 0,
+    "passed": 4,
+    "skipped": 0,
+    "failed": 0,
+    "reasons": []
+  },
+  "valid": true
+}

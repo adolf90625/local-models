@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "seq": 168,
+  "app": "current",
+  "engine": "current",
+  "control": "current",
+  "q4": "current",
+  "appVersion": "0.2.42",
+  "controlVersion": "0.1.94",
+  "engineVersion": "0.1.94",
+  "q4Version": "0.1.94"
+}

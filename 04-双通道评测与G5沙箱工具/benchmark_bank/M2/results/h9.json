@@ -1,0 +1,59 @@
+{
+  "key": "h9",
+  "proj": "hessian.js",
+  "tag": "Bug-9",
+  "refs": {
+    "": "68dd5347b54e4702f6a2f43bea862abc784a9f6c",
+    "-test": "8f8699ea924bdaa07cb7cbc44899c97f4cbc8587",
+    "-fix": "6772d3ca45b437b2a8c5c5d27e4419d46f7ec688",
+    "-full": "f0bab1275b0341aaf547ba0dce6753cb2d7fe56b",
+    "-original": "f22c27617edcba99bdd6a9f1f7c3daa99797d091"
+  },
+  "tests": [
+    "test/map.test.js"
+  ],
+  "fixed": [
+    "lib/v1/decoder.js"
+  ],
+  "description": "Merge pull request #38 from node-modules/null-key",
+  "deps": "h2",
+  "zip_sha": "8d5315d0be8c9301d73fbbd78d6e3e4f5fc4dc897fd3f303489a25b7392e3908",
+  "deps_sha": "97f025bd8b2f6ea82cd4c6bd54de931d49912af37c8c963a486979e0c060a133",
+  "box": "dee20a9eb279433a94881c0fdf1d266f",
+  "old": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 0,
+    "passed": 10,
+    "skipped": 0,
+    "failed": 0,
+    "reasons": []
+  },
+  "red": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "passed": 10,
+    "skipped": 0,
+    "failed": 1,
+    "reasons": [
+      [
+        "map.test.js should decode successful when key is null",
+        "Cannot read properties of null (reading 'toString')"
+      ]
+    ]
+  },
+  "green": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 0,
+    "passed": 11,
+    "skipped": 0,
+    "failed": 0,
+    "reasons": []
+  },
+  "valid": true
+}

@@ -1,0 +1,70 @@
+{
+  "key": "es126",
+  "proj": "eslint",
+  "tag": "Bug-126",
+  "refs": {
+    "": "f71937af3046584fdec8cc928ed222e1f0b8f11d",
+    "-test": "85707b5de05a108e4015778d99fbe5f16d0cf2aa",
+    "-fix": "a257b3eb4c49e9278dcc4dd6610b0057cc542282",
+    "-full": "2939a3b47031cf915b1b4ff799e6bda4ade6081a",
+    "-original": "709a7344b9a779b5a0b98217babef79489c26a44"
+  },
+  "tests": [
+    "tests/lib/rules/valid-typeof.js"
+  ],
+  "fixed": [
+    "lib/rules/valid-typeof.js"
+  ],
+  "description": "Update: Allow template string in `valid-typeof` comparison (fixes #7166) (#7168)",
+  "deps": "es",
+  "zip_sha": "7dd1cc3737ee4b02786271bde25792a610da735c49d73fe2b85fa44773ec8aef",
+  "deps_sha": "6b517f7fdae121ab79f7fb767754ba6ed9eaf0955d01612b13011f135b6b6921",
+  "box": "5cc966fa53f143d6b95478603820fd2e",
+  "public": [
+    "tests/lib/rules/valid-typeof.js"
+  ],
+  "old": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 0,
+    "passed": 45,
+    "skipped": 0,
+    "failed": 0,
+    "reasons": []
+  },
+  "red": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "passed": 48,
+    "skipped": 0,
+    "failed": 3,
+    "reasons": [
+      [
+        "valid-typeof valid typeof foo === `string`",
+        "Should have no errors but had 1: [\n  {\n    ruleId: 'valid-typeof',\n    severity: 1,\n    message: 'Typeof comparisons should be to string literals.',\n    line: 1,\n    column: 16,\n    nodeType: 'TemplateLiteral',\n    source: 'typeof foo === `string`'\n  }\n]"
+      ],
+      [
+        "valid-typeof valid `object` === typeof foo",
+        "Should have no errors but had 1: [\n  {\n    ruleId: 'valid-typeof',\n    severity: 1,\n    message: 'Typeof comparisons should be to string literals.',\n    line: 1,\n    column: 1,\n    nodeType: 'TemplateLiteral',\n    source: '`object` === typeof foo'\n  }\n]"
+      ],
+      [
+        "valid-typeof invalid if (typeof bar === `umdefined`) {}",
+        "Should have 1 error but had 0: []"
+      ]
+    ]
+  },
+  "green": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 0,
+    "passed": 51,
+    "skipped": 0,
+    "failed": 0,
+    "reasons": []
+  },
+  "valid": true
+}

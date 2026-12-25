@@ -1,0 +1,13 @@
+{
+  "model": "qwen4",
+  "port": 8095,
+  "started_at": 1798169056.673848,
+  "engine": "0.1.94",
+  "kv": "fp16",
+  "ready": true,
+  "http": 200,
+  "content": "OK",
+  "finish": "stop",
+  "stopped": true,
+  "seconds": 39.87
+}

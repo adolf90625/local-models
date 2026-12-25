@@ -1,0 +1,60 @@
+{
+  "key": "h5",
+  "proj": "hessian.js",
+  "tag": "Bug-5",
+  "refs": {
+    "": "be3ad2dd39d9667b48f22bece4069f5033016ce6",
+    "-test": "02b3fea2b86ca7a2a74371051ad4c53a97ee8e0d",
+    "-fix": "bf6c42d4de25ba8e6637bf6fd875f5681bcf3790",
+    "-full": "fbb903028f5c124dd30d340e9dd7a8998bfac9fa",
+    "-original": "964d4b1795120edf30d8e2ab92f17f2ee35a4ef6"
+  },
+  "tests": [
+    "test/long.test.js"
+  ],
+  "fixed": [
+    "lib/v2/encoder.js",
+    "package.json"
+  ],
+  "description": "Merge pull request #46 from node-modules/fix-write-long",
+  "deps": "h2",
+  "zip_sha": "bf290884b2b48330394a8b7d082f6d7508bacec7c4197105d791898c96164663",
+  "deps_sha": "97f025bd8b2f6ea82cd4c6bd54de931d49912af37c8c963a486979e0c060a133",
+  "box": "3f19e153273d4b29a15a60f55e4512a2",
+  "old": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 0,
+    "passed": 10,
+    "skipped": 0,
+    "failed": 0,
+    "reasons": []
+  },
+  "red": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "passed": 10,
+    "skipped": 0,
+    "failed": 1,
+    "reasons": [
+      [
+        "long.test.js v2.0 should write { $class: \"long\": $: \"...\" } ok",
+        "src.copy is not a function"
+      ]
+    ]
+  },
+  "green": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 0,
+    "passed": 11,
+    "skipped": 0,
+    "failed": 0,
+    "reasons": []
+  },
+  "valid": true
+}

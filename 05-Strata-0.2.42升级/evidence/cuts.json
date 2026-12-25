@@ -1,0 +1,13 @@
+{
+  "env": {
+    "python": "%USERPROFILE%\\Documents\\Codex\\Strata-0242-20261225\\control\\python\\python.exe",
+    "control": "0.1.94",
+    "server_sha256": "00447750ae75afb6e244d8d214d37f5184750591fed9b78c0b645b3c57f74342",
+    "frontend_sha256": "e86f85fc76f60e773c19fa705953636dee0caafbb2bc8a7d01d6aeb7125e36dc",
+    "cpu_only": true,
+    "forbidden_events": [],
+    "stamp": "2026-12-25T11:19:29+08:00"
+  },
+  "positions": 1209,
+  "failures": 0
+}

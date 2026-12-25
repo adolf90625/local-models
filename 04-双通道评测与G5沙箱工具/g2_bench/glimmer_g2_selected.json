@@ -1,0 +1,26 @@
+{
+  "selected_arm": "G2_256k_q8_df2_k7",
+  "selected_at": "2026-12-25T12:46:00+08:00",
+  "model": "Muse-Glimmer-1.5-30B-CHiPS-Abliterated-UD-Q4_K_XL",
+  "strata_version": "0.1.94",
+  "hardware": "RTX 4090 (23,028 MiB) + 93.5 GiB RAM (Windows)",
+  "config": {
+    "model_file": "<MODELS_DIR>\\gguf\\Muse-Glimmer-1.5-30B-CHiPS-Abliterated-UD-Q4_K_XL.gguf",
+    "draft_file": "<MODELS_DIR>\\gguf\\dflash-Muse-Glimmer-1.5-30B-Q4_K.gguf",
+    "draft_revision": "910b6e20c9764098ef08b708df2e2be98a3c8394",
+    "mmproj_file": "<MODELS_DIR>\\gguf\\mmproj-Muse-Glimmer-1.5-30B-Q8_0.gguf",
+    "ctx": 262144,
+    "parallel": 1,
+    "kv": "q8_0",
+    "kv_swa": "fp16",
+    "draft_k": 7,
+    "vision_mode": "cpu",
+    "reasoning_effort_default": "high"
+  },
+  "rationale": [
+    "Avoids the 22.3 GiB VRAM shrink cliff observed in G3 (256K fp16) and G5 (512K q8_0), where strata-glimmer silently drops prefill chunk 1024->256 (-40% prefill) and swa_ring 4096->2304 (0% multi-turn prefix reuse, TTFT 94ms -> 6,700ms).",
+    "Stays 100% GPU-resident (res=13/13, host_mib=0.0, PeakVRAM=21,336/23,028 MiB, 1.7 GiB headroom) with PeakCommit=37.86/110.54 GiB (72.7 GiB free, zero memory pressure).",
+    "DFlash-2 (910b6e20, draft_k=7) delivers +113.5% average decode speedup over no-draft baseline (47.8 -> 102.1 tok/s overall; 146.3 tok/s tool call; 107.4 tok/s 16.4K reuse; 99.0 tok/s Chinese Python code) and beats both k=4 and q4_1 KV.",
+    "Preserves 99.8% multi-turn prefix reuse (16,392/16,421 cached, TTFT=94 ms) and clean CHiPS-Abliterated compliance on security/coding prompts."
+  ]
+}

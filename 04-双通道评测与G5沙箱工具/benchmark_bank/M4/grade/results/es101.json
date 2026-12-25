@@ -1,0 +1,78 @@
+{
+  "key": "es101",
+  "proj": "eslint",
+  "tag": "Bug-101",
+  "refs": {
+    "": "fffdf13bc1a68d41ef35d8776400a905c21febb6",
+    "-test": "58bb864a8ff5e18b0153c666e85a73baf5ded4ef",
+    "-fix": "b9a633cdd29b54e026bdb4ebd1525b0087487452",
+    "-full": "65dad00ea699ef91f6861e03a5ab369e3c043126",
+    "-original": "56a662b4ebccf9e50acddcec38816060c89e8f5b"
+  },
+  "tests": [
+    "tests/lib/rules/no-useless-escape.js"
+  ],
+  "fixed": [
+    "lib/rules/no-useless-escape.js"
+  ],
+  "description": "Fix: allow escaped backreferences in `no-useless-escape` (fixes #7472) (#7474)",
+  "deps": "es",
+  "zip_sha": "2de098e2d13c2313cfc2a36fe1026f6d41becc93bb56d19e661d6662f08b4599",
+  "deps_sha": "6b517f7fdae121ab79f7fb767754ba6ed9eaf0955d01612b13011f135b6b6921",
+  "box": "0fe959c80e6646c5aef70ed7a0382f83",
+  "public": [
+    "tests/lib/rules/no-useless-escape.js"
+  ],
+  "old": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 0,
+    "passed": 120,
+    "skipped": 0,
+    "failed": 0,
+    "reasons": []
+  },
+  "red": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "passed": 120,
+    "skipped": 0,
+    "failed": 5,
+    "reasons": [
+      [
+        "no-useless-escape valid var foo = /\\0/",
+        "Should have no errors but had 1: [\n  {\n    ruleId: 'no-useless-escape',\n    severity: 1,\n    message: 'Unnecessary escape character: \\\\0.',\n    line: 1,\n    column: 12,\n    nodeType: 'Literal',\n    source: 'var foo = /\\\\0/'\n  }\n]"
+      ],
+      [
+        "no-useless-escape valid var foo = /\\1/",
+        "Should have no errors but had 1: [\n  {\n    ruleId: 'no-useless-escape',\n    severity: 1,\n    message: 'Unnecessary escape character: \\\\1.',\n    line: 1,\n    column: 12,\n    nodeType: 'Literal',\n    source: 'var foo = /\\\\1/'\n  }\n]"
+      ],
+      [
+        "no-useless-escape valid var foo = /(a)\\1/",
+        "Should have no errors but had 1: [\n  {\n    ruleId: 'no-useless-escape',\n    severity: 1,\n    message: 'Unnecessary escape character: \\\\1.',\n    line: 1,\n    column: 15,\n    nodeType: 'Literal',\n    source: 'var foo = /(a)\\\\1/'\n  }\n]"
+      ],
+      [
+        "no-useless-escape valid var foo = /(a)\\12/",
+        "Should have no errors but had 1: [\n  {\n    ruleId: 'no-useless-escape',\n    severity: 1,\n    message: 'Unnecessary escape character: \\\\1.',\n    line: 1,\n    column: 15,\n    nodeType: 'Literal',\n    source: 'var foo = /(a)\\\\12/'\n  }\n]"
+      ],
+      [
+        "no-useless-escape valid var foo = /[\\0]/",
+        "Should have no errors but had 1: [\n  {\n    ruleId: 'no-useless-escape',\n    severity: 1,\n    message: 'Unnecessary escape character: \\\\0.',\n    line: 1,\n    column: 13,\n    nodeType: 'Literal',\n    source: 'var foo = /[\\\\0]/'\n  }\n]"
+      ]
+    ]
+  },
+  "green": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 0,
+    "passed": 125,
+    "skipped": 0,
+    "failed": 0,
+    "reasons": []
+  },
+  "valid": true
+}

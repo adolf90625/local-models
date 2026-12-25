@@ -1,0 +1,48 @@
+{
+  "key": "es135",
+  "proj": "eslint",
+  "tag": "Bug-135",
+  "refs": {
+    "": "eb4b1e03f82e3e76db65de07b07d2f94d0a8b25e",
+    "-test": "661cc66a38cf4672b0c84ecabc5b620d9945671b",
+    "-fix": "9b3b139ff31c1cbf4a6c94c9edb7bba7adf6d890",
+    "-full": "5c6560709a68f8385a1ad5149c01c01dcb511ee6",
+    "-original": "75c741946e4255cdd8e744578bf474b3a7571cec"
+  },
+  "tests": [
+    "tests/lib/rules/complexity.js"
+  ],
+  "fixed": [
+    "lib/rules/complexity.js"
+  ],
+  "description": "Update: Logical-and is counted in `complexity` rule (fixes #8535) (#9754)",
+  "deps": "es",
+  "zip_sha": "1f2d16d41b361ea59897582ccf3d87ff6f98f275a04f2efb496245b5087e0388",
+  "deps_sha": "6b517f7fdae121ab79f7fb767754ba6ed9eaf0955d01612b13011f135b6b6921",
+  "box": "2f133c8bf1eb4ab3b24215935d3e7f0f",
+  "public": [
+    "tests/lib/rules/complexity.js"
+  ],
+  "old": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "err": "node:internal/modules/cjs/loader:1568\r\n  throw err;\r\n  ^\r\n\r\nError: Cannot find module 'eslint-scope'\r\nRequire stack:\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-2f133c8bf1eb4ab3b24215935d3e7f0f\\repo\\lib\\linter.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-2f133c8bf1eb4ab3b24215935d3e7f0f\\repo\\lib\\testers\\rule-tester.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-2f133c8bf1eb4ab3b24215935d3e7f0f\\repo\\tests\\lib\\rules\\complexity.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-2f133c8bf1eb4ab3b24215935d3e7f0f\\repo\\[eval]\r\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1564:15)\r\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)\r\n    at defaultResolveImplForCJSLoading (node:internal/"
+  },
+  "red": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "err": "node:internal/modules/cjs/loader:1568\r\n  throw err;\r\n  ^\r\n\r\nError: Cannot find module 'eslint-scope'\r\nRequire stack:\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-2f133c8bf1eb4ab3b24215935d3e7f0f\\repo\\lib\\linter.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-2f133c8bf1eb4ab3b24215935d3e7f0f\\repo\\lib\\testers\\rule-tester.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-2f133c8bf1eb4ab3b24215935d3e7f0f\\repo\\tests\\lib\\rules\\complexity.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-2f133c8bf1eb4ab3b24215935d3e7f0f\\repo\\[eval]\r\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1564:15)\r\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)\r\n    at defaultResolveImplForCJSLoading (node:internal/"
+  },
+  "green": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "err": "node:internal/modules/cjs/loader:1568\r\n  throw err;\r\n  ^\r\n\r\nError: Cannot find module 'eslint-scope'\r\nRequire stack:\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-2f133c8bf1eb4ab3b24215935d3e7f0f\\repo\\lib\\linter.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-2f133c8bf1eb4ab3b24215935d3e7f0f\\repo\\lib\\testers\\rule-tester.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-2f133c8bf1eb4ab3b24215935d3e7f0f\\repo\\tests\\lib\\rules\\complexity.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-2f133c8bf1eb4ab3b24215935d3e7f0f\\repo\\[eval]\r\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1564:15)\r\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)\r\n    at defaultResolveImplForCJSLoading (node:internal/"
+  },
+  "valid": false
+}

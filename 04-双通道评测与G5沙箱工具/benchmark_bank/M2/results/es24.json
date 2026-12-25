@@ -1,0 +1,74 @@
+{
+  "key": "es24",
+  "proj": "eslint",
+  "tag": "Bug-24",
+  "refs": {
+    "": "834f45d32ed322940dd185a32e5342193fdde914",
+    "-test": "ee7fd0f8171598cbed18bf4c89706fcda98797f2",
+    "-fix": "73cda6f82bdc53a76f6aa1a24c675319444dc47f",
+    "-full": "4f99209a91f36fba8db3239a8e4ec7305146dfb2",
+    "-original": "16248e2aff3d0a706c955f1fa811a2aefba69697"
+  },
+  "tests": [
+    "tests/lib/rules/no-extra-boolean-cast.js"
+  ],
+  "fixed": [
+    "lib/rules/no-extra-boolean-cast.js"
+  ],
+  "description": "Fix: no-extra-boolean-cast incorrect Boolean() autofixing (fixes #7977) (#8037)",
+  "deps": "es",
+  "zip_sha": "3db1343f3234ccd2eb0d0026edc614c505dc5e77c686c60e3beab1c7bd8cac18",
+  "deps_sha": "6b517f7fdae121ab79f7fb767754ba6ed9eaf0955d01612b13011f135b6b6921",
+  "box": "1f8b504483134082835fbf813e043019",
+  "public": [
+    "tests/lib/rules/no-extra-boolean-cast.js"
+  ],
+  "old": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 0,
+    "passed": 30,
+    "skipped": 0,
+    "failed": 0,
+    "reasons": []
+  },
+  "red": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "passed": 31,
+    "skipped": 0,
+    "failed": 4,
+    "reasons": [
+      [
+        "no-extra-boolean-cast invalid !Boolean(...foo);",
+        "Output is incorrect."
+      ],
+      [
+        "no-extra-boolean-cast invalid !Boolean(foo, bar());",
+        "Output is incorrect."
+      ],
+      [
+        "no-extra-boolean-cast invalid !Boolean();",
+        "Cannot read properties of undefined (reading 'type')"
+      ],
+      [
+        "no-extra-boolean-cast invalid !(Boolean());",
+        "Cannot read properties of undefined (reading 'type')"
+      ]
+    ]
+  },
+  "green": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 0,
+    "passed": 35,
+    "skipped": 0,
+    "failed": 0,
+    "reasons": []
+  },
+  "valid": true
+}

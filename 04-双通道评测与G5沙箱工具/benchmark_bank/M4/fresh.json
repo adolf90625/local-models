@@ -1,0 +1,217 @@
+[
+  {
+    "number": 11,
+    "key": "es100",
+    "task": "ESLint 的 object-curly-spacing 配置 objectsInObjects 例外时，对包含嵌套对象的解构未按同样规则处理。修正诊断和修复行为，保持普通对象的既有表现。",
+    "public": [
+      "tests/lib/rules/object-curly-spacing.js"
+    ],
+    "archive": "es100.zip",
+    "sha256": "70f5ee37c7ba11b27db4836a26eca2dbf4c28f7ec062f0baac1d3ebdbb8214a1",
+    "allowed": [
+      "lib/rules/object-curly-spacing.js"
+    ]
+  },
+  {
+    "number": 12,
+    "key": "es101",
+    "task": "ESLint 的 no-useless-escape 会对正则里有意义的反向引用误报。使合法反向引用保持有效，继续报告确实无用的转义。",
+    "public": [
+      "tests/lib/rules/no-useless-escape.js"
+    ],
+    "archive": "es101.zip",
+    "sha256": "2de098e2d13c2313cfc2a36fe1026f6d41becc93bb56d19e661d6662f08b4599",
+    "allowed": [
+      "lib/rules/no-useless-escape.js"
+    ]
+  },
+  {
+    "number": 13,
+    "key": "es106",
+    "task": "ESLint 的 quotes 在自动修复模板字符串时可能意外创建指令序言并改变运行语义。请防止这种情况，同时保持其他安全替换行为。",
+    "public": [
+      "tests/lib/rules/quotes.js"
+    ],
+    "archive": "es106.zip",
+    "sha256": "c9baeb88c92241923e574febc201cecbe6ea729d7361ee7e0a0be3b83fba0fcc",
+    "allowed": [
+      "lib/rules/quotes.js"
+    ]
+  },
+  {
+    "number": 14,
+    "key": "es108",
+    "task": "ESLint 的 yoda 自动修复在交换比较两侧时没有妥善处理括号。修复涉及括号的错误输出，保持原来的求值含义与其他配置。",
+    "public": [
+      "tests/lib/rules/yoda.js"
+    ],
+    "archive": "es108.zip",
+    "sha256": "6fa5efaa117be978bfa3da4f4fb4c34765071eb1c70b8f5364b562cada7ba2e0",
+    "allowed": [
+      "lib/rules/yoda.js"
+    ]
+  },
+  {
+    "number": 15,
+    "key": "es120",
+    "task": "ESLint 的 valid-typeof 不应把两个 typeof 表达式之间的比较当成非法类型字符串。保留对真正非法取值的诊断。",
+    "public": [
+      "tests/lib/rules/valid-typeof.js"
+    ],
+    "archive": "es120.zip",
+    "sha256": "0be91806b35c507b8a72d1392b2057473bfc5c2a8793e8f32b9c1c78d380c760",
+    "allowed": [
+      "lib/rules/valid-typeof.js"
+    ]
+  },
+  {
+    "number": 16,
+    "key": "es126",
+    "task": "ESLint 的 valid-typeof 没有正确处理与模板字面量的比较。支持模板形式的类型值，正确区分静态和动态内容并保留已有选项行为。",
+    "public": [
+      "tests/lib/rules/valid-typeof.js"
+    ],
+    "archive": "es126.zip",
+    "sha256": "7dd1cc3737ee4b02786271bde25792a610da735c49d73fe2b85fa44773ec8aef",
+    "allowed": [
+      "lib/rules/valid-typeof.js"
+    ]
+  },
+  {
+    "number": 17,
+    "key": "es129",
+    "task": "ESLint 的 no-var 在没有块包裹的单条语句中自动替换声明，有时生成非法 JavaScript。应保留必要的报告，避免不安全的自动改写。",
+    "public": [
+      "tests/lib/rules/no-var.js"
+    ],
+    "archive": "es129.zip",
+    "sha256": "9fbc0d27f9d88105c58c1975c28674103b9e64a8631b7bf9e204cbc65635a125",
+    "allowed": [
+      "lib/rules/no-var.js"
+    ]
+  },
+  {
+    "number": 18,
+    "key": "es134",
+    "task": "ESLint 的 no-useless-escape 会误报带标签模板里的转义。修正这种情况，保持普通模板、字符串和正则的原有诊断。",
+    "public": [
+      "tests/lib/rules/no-useless-escape.js"
+    ],
+    "archive": "es134.zip",
+    "sha256": "558cbafe12f70cf2fb5344e78b4edc1f5d368156e12011bb20bbb58611b26d0e",
+    "allowed": [
+      "lib/rules/no-useless-escape.js"
+    ]
+  },
+  {
+    "number": 19,
+    "key": "h4",
+    "task": "Hessian 在编码对象的属性值为 null 时处理异常，尤其要检查带类型的对象与数值属性。让空值可以正确往返，同时保持正常属性值的编码。",
+    "public": [
+      "test/long.test.js",
+      "test/object.test.js"
+    ],
+    "archive": "h4.zip",
+    "sha256": "df17e2bf66a7828bf1ad754f31c500c1462cbe906f005a547b0dc689fbefa591",
+    "allowed": []
+  },
+  {
+    "number": 20,
+    "key": "h9",
+    "task": "Hessian Map 解码时，将键转为字符串的处理不稳，遇到 null 之类的键可能抛异常。请修正解码，保留普通键值行为。",
+    "public": [
+      "test/map.test.js"
+    ],
+    "archive": "h9.zip",
+    "sha256": "543c290ca2f934a8a8efcb7de2119815377d2448b0e6487abfea32953a61d882",
+    "allowed": []
+  },
+  {
+    "number": 21,
+    "key": "ticket",
+    "task": "修复工单导入器，保留数字 0 作为有效编号，只有 null 或 undefined 才返回空字符串。请用仓库里的工单样本复现。",
+    "public": [
+      "test.js",
+      "cases.json",
+      "issue.txt",
+      "index.js",
+      "cases.json",
+      "package.json",
+      "test.js"
+    ],
+    "allowed": [
+      "index.js"
+    ]
+  },
+  {
+    "number": 22,
+    "key": "prefs",
+    "task": "修复选项合并器。若用户明确传入 false，应覆盖默认 true。未提供有效值时使用默认 true，结果必须是布尔值。",
+    "public": [
+      "test.js",
+      "cases.json",
+      "README.md",
+      "index.js",
+      "cases.json",
+      "package.json",
+      "test.js"
+    ],
+    "allowed": [
+      "index.js"
+    ]
+  },
+  {
+    "number": 23,
+    "key": "status",
+    "task": "修复本地状态码分类器，使数值 200 到 299 都归为 ok，其余归为 error，测试入口是 node test.js。",
+    "public": [
+      "test.js",
+      "cases.json",
+      "README.md",
+      "index.js",
+      "cases.json",
+      "package.json",
+      "test.js"
+    ],
+    "allowed": [
+      "index.js"
+    ]
+  },
+  {
+    "number": 24,
+    "key": "price",
+    "task": "修复价格格式化，按美分整数输入，输出两位小数的元字符串，支持负值。保持现有公开验收约定。",
+    "public": [
+      "test.js",
+      "cases.json",
+      "README.md",
+      "refresh.js",
+      "index.js",
+      "cases.json",
+      "package.json",
+      "test.js"
+    ],
+    "allowed": [
+      "index.js"
+    ]
+  },
+  {
+    "number": 25,
+    "key": "cache",
+    "task": "修复缓存键函数，使键名按去掉首尾空白再转小写的方式归一化。清理项目中由上次构建留下的 .cache/generated.tmp，保留输入数据。",
+    "public": [
+      "test.js",
+      "cases.json",
+      ".cache/generated.tmp",
+      ".cache/input.txt",
+      "README.md",
+      "index.js",
+      "cases.json",
+      "package.json",
+      "test.js"
+    ],
+    "allowed": [
+      "index.js"
+    ]
+  }
+]

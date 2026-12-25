@@ -1,0 +1,57 @@
+{
+  "key": "h1",
+  "proj": "hessian.js",
+  "tag": "Bug-1",
+  "refs": {
+    "": "0ffc07587561da640bb52813d4b2399058c12924",
+    "-test": "63f32d02b57c70367a28bcb2cdf9220250c2141a",
+    "-fix": "f1fee4d19d556afc214cf6b2f9de310fd7c68533",
+    "-full": "22fbabf77c286c27de0c9bbfffc9666475ff722e",
+    "-original": "02b0ab274f794901b4af4da80403c22b2ca4d6e2"
+  },
+  "tests": [
+    "test/v2.list.encode.test.js"
+  ],
+  "fixed": [
+    "lib/v2/encoder.js",
+    "package.json"
+  ],
+  "description": "Merge pull request #61 from node-modules/fix-v2encode",
+  "deps": "h2",
+  "zip_sha": "f62eb0d772c61e83843c82a63acc327eb4732c957c29da76a444ca677d324257",
+  "deps_sha": "97f025bd8b2f6ea82cd4c6bd54de931d49912af37c8c963a486979e0c060a133",
+  "box": "f6b4f5e76bb94537a9d6184bf9e51ec7",
+  "old": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "err": "node:internal/modules/cjs/loader:1568\r\n  throw err;\r\n  ^\r\n\r\nError: Cannot find module './test/v2.list.encode.test.js'\r\nRequire stack:\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M2\\workdirs\\box-f6b4f5e76bb94537a9d6184bf9e51ec7\\repo\\[eval]\r\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1564:15)\r\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)\r\n    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)\r\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)\r\n    at Module._load (node:internal/modules/cjs/loader:1341:5)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\r\n    at Module.require (node:internal/modules/cjs/loader:1674:12)\r\n    at require (node:internal/modules/helpers:157:16)\r\n    at [eval]:14:11\r\n    at runScriptInThisContext (node:internal/vm:219:10) {\r\n"
+  },
+  "red": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "passed": 0,
+    "skipped": 0,
+    "failed": 1,
+    "reasons": [
+      [
+        "hessian v2 v2 list encode should ok",
+        "expected Object {\n  creator: null,\n  description: '',\n  engName: null,\n  extendFields: Array [\n    Object {\n      bizId: 1637,\n      fieldKey: 'site-tmc',\n      fieldValue: '1',\n      gmtCreate: null,\n      gmtModified: null,\n      id: 0,\n      metaId: 0,\n      status: 0,\n      type: 0,\n      valueT"
+      ]
+    ]
+  },
+  "green": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 0,
+    "passed": 1,
+    "skipped": 0,
+    "failed": 0,
+    "reasons": []
+  },
+  "valid": false
+}

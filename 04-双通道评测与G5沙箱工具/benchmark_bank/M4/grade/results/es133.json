@@ -1,0 +1,49 @@
+{
+  "key": "es133",
+  "proj": "eslint",
+  "tag": "Bug-133",
+  "refs": {
+    "": "c53e03417a9710f6be69937b328585b90e1c16b3",
+    "-test": "2fd5a0b5f104e15053221b47e4e023d14aeb3366",
+    "-fix": "e37b05fd1b427c18cb723e1c460729d12e98ac12",
+    "-full": "9d12bf2d88be1c4cda7dec1f651541cfb14e042c",
+    "-original": "75163037f397bd37f49e0ebd60e43a47a327d3a2"
+  },
+  "tests": [
+    "tests/lib/token-store.js"
+  ],
+  "fixed": [
+    "lib/token-store/index.js",
+    "lib/token-store/utils.js"
+  ],
+  "description": "Fix: `sourceCode.getTokenAfter` shouldn't skip tokens after comments (#8055)",
+  "deps": "es",
+  "zip_sha": "5def5e1d171e04d9da27e388e79678fece41cf29cbab2e0378e1483d587170d4",
+  "deps_sha": "6b517f7fdae121ab79f7fb767754ba6ed9eaf0955d01612b13011f135b6b6921",
+  "box": "bcddd620fcc14c78b64891c5be2f5138",
+  "public": [
+    "tests/lib/token-store.js"
+  ],
+  "old": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "err": "node:internal/modules/cjs/loader:1568\r\n  throw err;\r\n  ^\r\n\r\nError: Cannot find module 'chai'\r\nRequire stack:\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-bcddd620fcc14c78b64891c5be2f5138\\repo\\tests\\lib\\token-store.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-bcddd620fcc14c78b64891c5be2f5138\\repo\\[eval]\r\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1564:15)\r\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)\r\n    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)\r\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)\r\n    at Module._load (node:internal/modules/cjs/loader:1341:5)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\r\n    at Module.require (node:internal/modules/cjs/loader:1674:12)\r\n    at re"
+  },
+  "red": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "err": "node:internal/modules/cjs/loader:1568\r\n  throw err;\r\n  ^\r\n\r\nError: Cannot find module 'chai'\r\nRequire stack:\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-bcddd620fcc14c78b64891c5be2f5138\\repo\\tests\\lib\\token-store.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-bcddd620fcc14c78b64891c5be2f5138\\repo\\[eval]\r\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1564:15)\r\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)\r\n    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)\r\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)\r\n    at Module._load (node:internal/modules/cjs/loader:1341:5)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\r\n    at Module.require (node:internal/modules/cjs/loader:1674:12)\r\n    at re"
+  },
+  "green": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "err": "node:internal/modules/cjs/loader:1568\r\n  throw err;\r\n  ^\r\n\r\nError: Cannot find module 'chai'\r\nRequire stack:\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-bcddd620fcc14c78b64891c5be2f5138\\repo\\tests\\lib\\token-store.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-bcddd620fcc14c78b64891c5be2f5138\\repo\\[eval]\r\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1564:15)\r\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)\r\n    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)\r\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)\r\n    at Module._load (node:internal/modules/cjs/loader:1341:5)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\r\n    at Module.require (node:internal/modules/cjs/loader:1674:12)\r\n    at re"
+  },
+  "valid": false
+}

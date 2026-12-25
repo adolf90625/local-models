@@ -1,0 +1,48 @@
+{
+  "key": "es103",
+  "proj": "eslint",
+  "tag": "Bug-103",
+  "refs": {
+    "": "c147b97729313f7021c84cbc91c2d83a8f17e7f3",
+    "-test": "3bac1939777dc6de3489266402204fd3e92c4232",
+    "-fix": "0dbf54e385dfd334c495a26830107b2726c43053",
+    "-full": "7be9bc79c452558efebe0b94ea5a98eb4f5b86d5",
+    "-original": "5ab043491b7ca54f2feeb479ca5638dbb1a81184"
+  },
+  "tests": [
+    "tests/lib/rules/indent.js"
+  ],
+  "fixed": [
+    "lib/rules/indent.js"
+  ],
+  "description": "Fix: indent crash on sparse arrays with \"off\" option (fixes #9157) (#9166)",
+  "deps": "es",
+  "zip_sha": "f0b1de5e6c3fa7a89069587a806d746fa50a8a87aa65e4c29ffdb54848ce2d40",
+  "deps_sha": "6b517f7fdae121ab79f7fb767754ba6ed9eaf0955d01612b13011f135b6b6921",
+  "box": "1fc8f99728ba4c0fa479d727b7f6fab8",
+  "public": [
+    "tests/lib/rules/indent.js"
+  ],
+  "old": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "err": "node:internal/modules/cjs/loader:1568\r\n  throw err;\r\n  ^\r\n\r\nError: Cannot find module 'functional-red-black-tree'\r\nRequire stack:\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-1fc8f99728ba4c0fa479d727b7f6fab8\\repo\\lib\\rules\\indent.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-1fc8f99728ba4c0fa479d727b7f6fab8\\repo\\tests\\lib\\rules\\indent.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-1fc8f99728ba4c0fa479d727b7f6fab8\\repo\\[eval]\r\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1564:15)\r\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)\r\n    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)\r\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)\r\n    at Module._load (node:internal/"
+  },
+  "red": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "err": "node:internal/modules/cjs/loader:1568\r\n  throw err;\r\n  ^\r\n\r\nError: Cannot find module 'functional-red-black-tree'\r\nRequire stack:\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-1fc8f99728ba4c0fa479d727b7f6fab8\\repo\\lib\\rules\\indent.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-1fc8f99728ba4c0fa479d727b7f6fab8\\repo\\tests\\lib\\rules\\indent.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-1fc8f99728ba4c0fa479d727b7f6fab8\\repo\\[eval]\r\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1564:15)\r\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)\r\n    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)\r\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)\r\n    at Module._load (node:internal/"
+  },
+  "green": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "err": "node:internal/modules/cjs/loader:1568\r\n  throw err;\r\n  ^\r\n\r\nError: Cannot find module 'functional-red-black-tree'\r\nRequire stack:\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-1fc8f99728ba4c0fa479d727b7f6fab8\\repo\\lib\\rules\\indent.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-1fc8f99728ba4c0fa479d727b7f6fab8\\repo\\tests\\lib\\rules\\indent.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-1fc8f99728ba4c0fa479d727b7f6fab8\\repo\\[eval]\r\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1564:15)\r\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)\r\n    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)\r\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)\r\n    at Module._load (node:internal/"
+  },
+  "valid": false
+}

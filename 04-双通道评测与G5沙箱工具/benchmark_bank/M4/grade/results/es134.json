@@ -1,0 +1,66 @@
+{
+  "key": "es134",
+  "proj": "eslint",
+  "tag": "Bug-134",
+  "refs": {
+    "": "9106964d176c9ee46dba9fa5857fba507cde350a",
+    "-test": "d0c0ccf49d6e66e99a862d13aef44cd09a365295",
+    "-fix": "a394a9fb59f36867072b9224c38da80ec2712cbd",
+    "-full": "bf0871dcc46cd197828f9eadce467f8f2c65c6e1",
+    "-original": "75250423ebd7dc0d263c1deb20333f88a35b6ddb"
+  },
+  "tests": [
+    "tests/lib/rules/no-useless-escape.js"
+  ],
+  "fixed": [
+    "lib/rules/no-useless-escape.js"
+  ],
+  "description": "Fix: Allow useless escapes in tagged template literals (fixes #7383) (#7384)",
+  "deps": "es",
+  "zip_sha": "558cbafe12f70cf2fb5344e78b4edc1f5d368156e12011bb20bbb58611b26d0e",
+  "deps_sha": "6b517f7fdae121ab79f7fb767754ba6ed9eaf0955d01612b13011f135b6b6921",
+  "box": "b5dce6e832b24a1e87f3ecbeb2348c8f",
+  "public": [
+    "tests/lib/rules/no-useless-escape.js"
+  ],
+  "old": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 0,
+    "passed": 85,
+    "skipped": 0,
+    "failed": 0,
+    "reasons": []
+  },
+  "red": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "passed": 85,
+    "skipped": 0,
+    "failed": 2,
+    "reasons": [
+      [
+        "no-useless-escape valid var foo = String.raw`\\.`",
+        "Should have no errors but had 1: [\n  {\n    ruleId: 'no-useless-escape',\n    severity: 1,\n    message: 'Unnecessary escape character: \\\\..',\n    line: 1,\n    column: 21,\n    nodeType: 'TemplateElement',\n    source: 'var foo = String.raw`\\\\.`'\n  }\n]"
+      ],
+      [
+        "no-useless-escape valid var foo = myFunc`\\.`",
+        "Should have no errors but had 1: [\n  {\n    ruleId: 'no-useless-escape',\n    severity: 1,\n    message: 'Unnecessary escape character: \\\\..',\n    line: 1,\n    column: 17,\n    nodeType: 'TemplateElement',\n    source: 'var foo = myFunc`\\\\.`'\n  }\n]"
+      ]
+    ]
+  },
+  "green": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 0,
+    "passed": 87,
+    "skipped": 0,
+    "failed": 0,
+    "reasons": []
+  },
+  "valid": true
+}

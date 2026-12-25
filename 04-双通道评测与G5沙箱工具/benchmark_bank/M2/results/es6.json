@@ -1,0 +1,66 @@
+{
+  "key": "es6",
+  "proj": "eslint",
+  "tag": "Bug-6",
+  "refs": {
+    "": "cec65e3f57f47e46b142719bbf0a85c89e3275e6",
+    "-test": "44d83b1ed34078e5b54059f8d1d080769dd09de1",
+    "-fix": "4e30181d1ae21283c85dc91fd75abd5e26042717",
+    "-full": "812d15336d2c882a0008910bdac025878bcafd8a",
+    "-original": "08fa538bbc130937635dd32cc85d9a26b3b90f0c"
+  },
+  "tests": [
+    "tests/lib/rules/arrow-spacing.js"
+  ],
+  "fixed": [
+    "lib/rules/arrow-spacing.js"
+  ],
+  "description": "Update: fix false negative of `arrow-spacing` (fixes #7079) (#7080)",
+  "deps": "es",
+  "zip_sha": "597fb8ee871fb2b8150de0daae7a1d0d5e4a1d18ac84228ccc8f90a8341656f0",
+  "deps_sha": "6b517f7fdae121ab79f7fb767754ba6ed9eaf0955d01612b13011f135b6b6921",
+  "box": "a80f1593acd84f17a95f8dce38f859a9",
+  "public": [
+    "tests/lib/rules/arrow-spacing.js"
+  ],
+  "old": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 0,
+    "passed": 40,
+    "skipped": 0,
+    "failed": 0,
+    "reasons": []
+  },
+  "red": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "passed": 40,
+    "skipped": 0,
+    "failed": 2,
+    "reasons": [
+      [
+        "arrow-spacing invalid (a = ()=>0)=>1",
+        "'Missing space before =>.' == 'Missing space after =>.'"
+      ],
+      [
+        "arrow-spacing invalid (a = ()=>0)=>(1)",
+        "'Missing space before =>.' == 'Missing space after =>.'"
+      ]
+    ]
+  },
+  "green": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 0,
+    "passed": 42,
+    "skipped": 0,
+    "failed": 0,
+    "reasons": []
+  },
+  "valid": true
+}

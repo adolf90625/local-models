@@ -1,0 +1,62 @@
+{
+  "key": "es11",
+  "proj": "eslint",
+  "tag": "Bug-11",
+  "refs": {
+    "": "5003b1cf6f37c1a89e8dedf446576ab892579173",
+    "-test": "7b47e7157bbbcdb0513b745178995591bc072557",
+    "-fix": "24d3d1c7bd567d99c20826e3719522302fa12d0f",
+    "-full": "6a9bd02ae8faa3361b1d632ac1746e67433c00b5",
+    "-original": "0d60db771446cbc2ab6a905da202e6fdf1d50148"
+  },
+  "tests": [
+    "tests/lib/rules/curly.js"
+  ],
+  "fixed": [
+    "lib/rules/curly.js"
+  ],
+  "description": "Fix: Curly rule doesn't account for leading comment (fixes #7538) (#7539)",
+  "deps": "es",
+  "zip_sha": "fdb20e352b3755e9dfb37069dc884d36a74827e17d922fc7821c2a91950ddc8b",
+  "deps_sha": "6b517f7fdae121ab79f7fb767754ba6ed9eaf0955d01612b13011f135b6b6921",
+  "box": "97cda52184dd4f7f8611c74473cc588e",
+  "public": [
+    "tests/lib/rules/curly.js"
+  ],
+  "old": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 0,
+    "passed": 105,
+    "skipped": 0,
+    "failed": 0,
+    "reasons": []
+  },
+  "red": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "passed": 106,
+    "skipped": 0,
+    "failed": 1,
+    "reasons": [
+      [
+        "curly valid if (foo) { \n // line of comment \n quz = true; \n }",
+        "Should have no errors but had 1: [\n  {\n    ruleId: 'curly',\n    severity: 1,\n    message: \"Unnecessary { after 'if' condition.\",\n    line: 1,\n    column: 1,\n    nodeType: 'IfStatement',\n    source: 'if (foo) { ',\n    fix: {\n      range: [Array],\n      text: ' \\n // line of comment \\n quz = true; \\n "
+      ]
+    ]
+  },
+  "green": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 0,
+    "passed": 107,
+    "skipped": 0,
+    "failed": 0,
+    "reasons": []
+  },
+  "valid": true
+}

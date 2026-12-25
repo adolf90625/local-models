@@ -1,0 +1,492 @@
+{
+  "tools": [
+    {
+      "function": {
+        "description": "Runs a command in a PTY, returning output or a session ID for ongoing interaction.\n\nWindows safety rules:\n- Do not compose destructive filesystem commands across shells. Do not enumerate paths in PowerShell and then pass them to `cmd /c`, batch builtins, or another shell for deletion or moving. Use one shell end-to-end, prefer native PowerShell cmdlets such as `Remove-Item` / `Move-Item` with `-LiteralPath`, and avoid string-built shell commands for file operations.\n- Before any recursive delete or move on Windows, verify the resolved absolute target paths stay within the intended workspace or explicitly named target directory. Never issue a recursive delete or move against a computed path if the final target has not been checked.\n- When using `Start-Process` to launch a background helper or service, pass `-WindowStyle Hidden` unless the user explicitly asked for a visible interactive window. Use visible windows only for interactive tools the user needs to see or control.",
+        "name": "exec_command",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "cmd": {
+              "type": "string",
+              "description": "Shell command to execute."
+            },
+            "justification": {
+              "type": "string",
+              "description": "User-facing approval question for `require_escalated`; omit otherwise."
+            },
+            "login": {
+              "type": "boolean",
+              "description": "Login-shell startup. In PowerShell, false skips profiles. Keep them enabled for profile-defined commands, even unattended. Omit to inherit."
+            },
+            "max_output_tokens": {
+              "type": "number",
+              "description": "Output token budget. Defaults to 10000 tokens; larger requests may be capped by policy."
+            },
+            "prefix_rule": {
+              "type": "array",
+              "description": "Reusable approval prefix for `cmd`, only with `sandbox_permissions: \"require_escalated\"`; for example [\"git\", \"pull\"].",
+              "items": {
+                "type": "string"
+              }
+            },
+            "sandbox_permissions": {
+              "type": "string",
+              "description": "Per-command sandbox override. Defaults to `use_default`; use `require_escalated` for unsandboxed execution.",
+              "enum": [
+                "use_default",
+                "require_escalated"
+              ]
+            },
+            "shell": {
+              "type": "string",
+              "description": "Shell binary to launch. Defaults to the user's default shell."
+            },
+            "tty": {
+              "type": "boolean",
+              "description": "True allocates a PTY for the command; false or omitted uses plain pipes."
+            },
+            "workdir": {
+              "type": "string",
+              "description": "Working directory for the command. Defaults to the turn cwd."
+            },
+            "yield_time_ms": {
+              "type": "number",
+              "description": "Maximum time to wait before returning a session ID for a still-running command. Commands that finish sooner return immediately. For ordinary commands, omit this parameter to use the 10000 ms default. Effective range on Windows is 10000-30000 ms."
+            }
+          },
+          "required": [
+            "cmd"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "type": "function"
+    },
+    {
+      "function": {
+        "description": "Writes characters to an existing unified exec session and returns recent output.",
+        "name": "write_stdin",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "chars": {
+              "type": "string",
+              "description": "Bytes to write to stdin. Defaults to empty, which polls without writing."
+            },
+            "max_output_tokens": {
+              "type": "number",
+              "description": "Output token budget. Defaults to 10000 tokens; larger requests may be capped by policy."
+            },
+            "session_id": {
+              "type": "number",
+              "description": "Identifier of the running unified exec session."
+            },
+            "yield_time_ms": {
+              "type": "number",
+              "description": "Wait before yielding output. Non-empty writes default to 250 ms and cap at 30000 ms; empty polls wait 5000-300000 ms by default."
+            }
+          },
+          "required": [
+            "session_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "type": "function"
+    },
+    {
+      "function": {
+        "description": "Lists resources provided by MCP servers. Resources allow servers to share data that provides context to language models, such as files, database schemas, or application-specific information. Prefer resources over web search when possible.",
+        "name": "list_mcp_resources",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "cursor": {
+              "type": "string",
+              "description": "Opaque cursor from a previous list_mcp_resources call; omit for the first page."
+            },
+            "server": {
+              "type": "string",
+              "description": "MCP server name. Omit to list resources from every configured server."
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "type": "function"
+    },
+    {
+      "function": {
+        "description": "Lists resource templates provided by MCP servers. Parameterized resource templates allow servers to share data that takes parameters and provides context to language models, such as files, database schemas, or application-specific information. Prefer resource templates over web search when possible.",
+        "name": "list_mcp_resource_templates",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "cursor": {
+              "type": "string",
+              "description": "Opaque cursor from a previous list_mcp_resource_templates call; omit for the first page."
+            },
+            "server": {
+              "type": "string",
+              "description": "MCP server name. Omit to list resource templates from every configured server."
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "type": "function"
+    },
+    {
+      "function": {
+        "description": "Read a specific resource from an MCP server given the server name and resource URI.",
+        "name": "read_mcp_resource",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "server": {
+              "type": "string",
+              "description": "MCP server name exactly as configured. Must match the 'server' field returned by list_mcp_resources."
+            },
+            "uri": {
+              "type": "string",
+              "description": "Resource URI to read. Must be one of the URIs returned by list_mcp_resources."
+            }
+          },
+          "required": [
+            "server",
+            "uri"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "type": "function"
+    },
+    {
+      "function": {
+        "description": "The `apply_patch` tool can be used to edit files. This is a FREEFORM tool, so do not wrap the patch in JSON.\n\nPut the tool's whole free-form input, as it is to be run, in the `input` string; it is passed on as written, so it is not itself JSON.\n\nThe input follows this lark grammar:\nstart: begin_patch hunk+ end_patch\r\nbegin_patch: \"*** Begin Patch\" LF\r\nend_patch: \"*** End Patch\" LF?\r\n\r\nhunk: add_hunk | delete_hunk | update_hunk\r\nadd_hunk: \"*** Add File: \" filename LF add_line+\r\ndelete_hunk: \"*** Delete File: \" filename LF\r\nupdate_hunk: \"*** Update File: \" filename LF change_move? change?\r\n\r\nfilename: /(.+)/\r\nadd_line: \"+\" /(.*)/ LF -> line\r\n\r\nchange_move: \"*** Move to: \" filename LF\r\nchange: (change_context | change_line)+ eof_line?\r\nchange_context: (\"@@\" | \"@@ \" /(.+)/) LF\r\nchange_line: (\"+\" | \"-\" | \" \") /(.*)/ LF\r\neof_line: \"*** End of File\" LF\r\n\r\n%import common.LF",
+        "name": "apply_patch",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "string",
+              "description": "The tool's free-form input, the whole of it, exactly as it is to be run."
+            }
+          },
+          "required": [
+            "input"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "type": "function"
+    },
+    {
+      "function": {
+        "description": "View a local image file from the filesystem when visual inspection is needed. Use this for images already available on disk.",
+        "name": "view_image",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "Local filesystem path to an image file."
+            }
+          },
+          "required": [
+            "path"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "type": "function"
+    },
+    {
+      "function": {
+        "description": "List currently available spawn_agent models, descriptions, supported reasoning efforts, defaults, and any selectable service tiers. No arguments.",
+        "name": "list_agent_models",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        }
+      },
+      "type": "function"
+    },
+    {
+      "function": {
+        "description": "Send a follow-up task to an existing non-root target agent and trigger a turn if it is idle. If the target is already running, deliver the task promptly at message boundaries while sampling, or after the pending tool call completes.",
+        "name": "collaboration__followup_task",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "message": {
+              "description": "Message text to send to the target agent.",
+              "type": "string"
+            },
+            "target": {
+              "description": "Agent id or canonical task name to send a follow-up task to (from spawn_agent).",
+              "type": "string"
+            }
+          },
+          "required": [
+            "target",
+            "message"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "function"
+    },
+    {
+      "function": {
+        "description": "Interrupt an agent's current turn, if any, and return its previous status. The agent remains available for messages and follow-up tasks.",
+        "name": "collaboration__interrupt_agent",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "target": {
+              "type": "string",
+              "description": "Agent id or canonical task name to interrupt (from spawn_agent)."
+            }
+          },
+          "required": [
+            "target"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "type": "function"
+    },
+    {
+      "function": {
+        "description": "List live agents in the current root thread tree. Optionally filter by task-path prefix.",
+        "name": "collaboration__list_agents",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path_prefix": {
+              "type": "string",
+              "description": "Task-path prefix filter without a trailing slash. Omit to list all live agents."
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "type": "function"
+    },
+    {
+      "function": {
+        "description": "Send a message to an existing agent. The message will be delivered promptly. Does not trigger a new turn.",
+        "name": "collaboration__send_message",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "message": {
+              "description": "Message text to queue on the target agent.",
+              "type": "string"
+            },
+            "target": {
+              "description": "Relative or canonical task name to message (from spawn_agent).",
+              "type": "string"
+            }
+          },
+          "required": [
+            "target",
+            "message"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "function"
+    },
+    {
+      "function": {
+        "description": "\n        Spawns an agent to work on the specified task. If your current task is `/root/task1` and you spawn_agent with task_name \"task_3\" the agent will have canonical task name `/root/task1/task_3`.\nYou are then able to refer to this agent as `task_3` or `/root/task1/task_3` interchangeably. However an agent `/root/task2/task_3` would only be able to communicate with this agent via its canonical name `/root/task1/task_3`.\nThe spawned agent will have the same tools as you and the ability to spawn its own subagents.\nSpawned agents inherit your current model by default. Do not set the `model` field unless the user explicitly asks for a different model.\n\nIt will be able to send you and other running agents messages, and its final answer will be provided to you when it finishes.\nThe new agent's canonical task name will be provided to it along with the message.\n\nNote that passing `fork_turns=\"none\"` will not pass any surrounding context to the spawned subagent, which may cause the agent to lack the context it needs to complete its task, whereas `fork_turns=\"all\"` will provide the subagent with all surrounding context.",
+        "name": "collaboration__spawn_agent",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "fork_turns": {
+              "description": "Parent history to inherit. Defaults to `all`; use `none` to start without parent history. Only `all` and `none` are supported.",
+              "type": "string"
+            },
+            "message": {
+              "description": "Initial plain-text task for the new agent.",
+              "type": "string"
+            },
+            "model": {
+              "description": "Model override for the new agent. Omit unless an explicit override is needed.",
+              "type": "string"
+            },
+            "reasoning_effort": {
+              "description": "Reasoning effort override for the new agent. Omit to inherit the parent effort.",
+              "type": "string"
+            },
+            "task_name": {
+              "description": "Task name for the new agent. Use lowercase letters, digits, and underscores.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "task_name",
+            "message"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "function"
+    },
+    {
+      "function": {
+        "description": "Wait for a mailbox update from any live agent, including queued messages and final-status notifications. The wait also ends early when new user input is steered into the active turn. Does not return the content; returns either a summary of which agents have updates (if any), an interruption summary for steered input, or a timeout summary if no activity arrives before the deadline.",
+        "name": "collaboration__wait_agent",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "timeout_ms": {
+              "type": "number",
+              "description": "Timeout in milliseconds. Defaults to 30000, min 10000, max 3600000."
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "type": "function"
+    },
+    {
+      "function": {
+        "description": "Control native apps or browsers on the user’s computer by reading or operating UI. Prefer purpose-built skills, connectors, APIs, or CLIs when available.\r\n\r\nOn the first invocation of `cua_repl`, or after resetting it, execute exactly one of the API calls shown below, optionally assigning its result to a variable. Do not add other API calls, waits, or snapshots to that invocation.\r\nThe tool result will include documentation and, when creating or selecting a tab or selecting an app, its initial UI state. Selecting a browser does not open a tab. Read that result before continuing.\r\nUse only APIs described in the tool instructions or returned documentation.\r\n\r\nWhen you need an inventory of available apps, browsers, and tabs, get a snapshot of all enabled surfaces. Otherwise, use the relevant entry point below:\r\n\r\n```javascript\r\nawait cua.getState();\r\n```\n\nUse a known browser ID directly. In the result of `cua.getState()`, use the selected browser’s\r\n`id` in `browsers` as `browserId` and the tab’s `id` in `tabs` as `tabId`.\r\n\r\nSelect an existing tab by its exact URL.\r\n\r\n```javascript\r\nlet tab = await cua.getTab({ url }, { browser: browserId });\r\n```\r\n\r\nOr select it by ID (`tabId` or `providerTabId`).\r\n\r\n```javascript\r\nlet tab = await cua.getTab(tabId, { browser: browserId });\r\n```\r\n\r\nOpen a new tab with the browser ID.\r\n\r\n```javascript\r\nlet tab = await cua.createBrowserTab(browserId, url);\r\n```\r\n\r\nIf you only have a URL and the user hasn’t specified a browser, select one first.\r\n\r\n```javascript\r\nlet browser = await cua.getBrowser({ url });\r\n```\r\n\r\nRead the result, then use `browser.browserId` as `browserId` in the next call.\n\nFor a tab @-mention (`mention=tab-v1`), pass the complete `plugin://...` URL.\r\n\r\n```javascript\r\nlet tab = await cua.getTab({ mention: tabMentionUrl });\r\n```\r\n\r\nFor the current chat’s in-app tab, use `getTab` with its exact URL and browser ID `\"iab\"`.\r\n\r\nTo open a URL for an explicit `@Browser` request, use the in-app browser.\r\n\r\n```javascript\r\nlet tab = await cua.createBrowserTab(\"iab\", url, { visible: true });\r\n```\r\n\r\nTo open a new tab in another browser the user names, pass its ID and options below directly.\r\n\r\n```javascript\r\nlet tab = await cua.createBrowserTab(browserId, url, browserOptions);\r\n```\r\n\r\nBrowser IDs and options:\r\n\r\n- `\"mcpapps\"`: use `cua.getBrowser({ id: \"mcpapps\" })` for existing full-screen MCP Apps in the task’s side panel.\r\n- `\"iab\"` (in-app browser): in `createBrowserTab`, use `visible: true` to show the browser; `false` to keep it hidden.\r\n- `\"dot\"` (Dot): use only when present in browser inventory. It accesses tabs on Dot's active main thread.\r\n  Select Dot with `cua.getBrowser({ id: \"dot\" })` and list its tabs with `cua.listTabs({ browser: \"dot\" })`.\r\n  `cua.getTab(tabId, { browser: \"dot\" })` selects an existing tab.\r\n  `cua.createBrowserTab(\"dot\", url)` creates one with the same visibility options as `\"iab\"`.\r\n- `\"chrome\"` (@Chrome), `\"edge\"` (@Edge): pass a short, emoji-prefixed `sessionName` (e.g. `\"🔎 Task\"`) to `createBrowserTab` when starting a task.\n\nIf the user specifies an app to use, get the app by name, bundle ID, or path:\r\n\r\n```javascript\r\nlet app = await cua.getApp(\"Example App\");\r\n```\n\nTo add other content to the tool result, use `nodeRepl.write(value)` for text or other values and `await nodeRepl.emitImage(image)` for images. The APIs listed above already display their documentation or UI state; do not wrap their results in `write` or `emitImage`.\r\n\r\nIf your context begins with a summary of an existing computer use task or you receive a model change announcement during that task, run `await cua.rewriteDocumentation()` as a standalone call. Read the updated guidance before continuing.\n\n## Computer audio\r\n\r\nRecord system output across apps with `cua.computer`, not the microphone or a specific app. Only one recording can be active.\r\n\r\nPreserve the user's system volume and mute state. Do not unmute or change system volume to capture audio.\r\n\r\n```javascript\r\nawait cua.computer.start_audio_recording({ max_duration_ms: 15000 });\r\n// Start playback or perform other Computer Use actions while recording.\r\nvar audio = await cua.computer.stop_audio_recording();\r\nawait nodeRepl.emitAudio(audio.data_url);\r\n```\r\n\r\n`max_duration_ms` defaults to 60000 and ranges from 100 to 300000 milliseconds. Capture stops at this limit; call `stop_audio_recording()` to retrieve the result.\r\n\r\n`nodeRepl.emitAudio()` returns the recording as audio in the tool result. Do not print its bytes or data URL.\n\nEach `cua_repl.js` call opens or continues a browser activity. Keep consecutive calls together. The activity stays open across messages until you emit completion commentary.\r\n\r\n**Manual takeover takes priority over the table below.** For a required manual browser step, call the documented takeover API before asking the user to act, unless takeover is already pending. Explain the required step in your final reply. Tab marking alone does not transfer control. After requesting takeover, end the turn without completion commentary. On later turns, use the browser as needed without waiting for an explicit return of control. Read the live page for questions about its state. Answer chat-only side questions without completion commentary. Apply the table after even a single read. If they cancel, replace, or no longer need the browser work, close the activity before answering, even without another CUA call.\r\n\r\nCompletion is a standalone assistant commentary message containing only `::browser-complete{title=\"<headline>\"}`. Never put it in a tool call or final reply. Use 3–6 words starting with a past-tense verb to describe the observed outcome. Omit identifiers.\r\n\r\nAfter a user cancels pending browser work: commentary `::browser-complete{title=\"Stopped browser work\"}`, then the final acknowledgement. No browser call is needed.\r\n\r\nFor an open browser activity:\r\n\r\n| Next action                                   | Required output order                                                                     |\r\n| --------------------------------------------- | ----------------------------------------------------------------------------------------- |\r\n| Another CUA call                              | Continue without completion.                                                              |\r\n| A non-CUA tool, final reply, or chat question | Finish required tab marking, emit completion, then take that action in the same response. |\r\n\r\nDuring browser sign-in, treat all `password_manager` tool calls as CUA calls for completion purposes. Keep the browser activity open across them.\r\n\r\nWith no open activity, emit no completion. Later CUA use requires a fresh completion at the next table boundary.\r\n\r\nIf you need a one-time sign-in code, information, or confirmation from the user, follow the table and ask in chat. Needing credentials or a one-time code alone does not require takeover. This tool is part of plugin `unified-computer-use`.",
+        "name": "mcp__cua_repl__js",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "JavaScript to execute using the initialized cua_repl runtime."
+            },
+            "timeout_ms": {
+              "type": "integer",
+              "description": "Optional execution timeout in milliseconds. Defaults to 30000 (30 seconds) when omitted."
+            },
+            "title": {
+              "type": "string",
+              "description": "Short user-facing description of what this code block is doing. Prefer a few words in present-progressive form, such as 'Checking the mobile layout' or 'Comparing prices', over imperative or past-tense titles."
+            }
+          },
+          "required": [
+            "code"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "type": "function"
+    },
+    {
+      "function": {
+        "description": "Reset the persistent cua_repl JavaScript session. All JavaScript bindings are discarded. The next cua_repl.js call initializes a fresh runtime for the enabled surfaces. This does not close browser tabs or native apps, or erase their state. This tool is part of plugin `unified-computer-use`.",
+        "name": "mcp__cua_repl__js_reset",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        }
+      },
+      "type": "function"
+    },
+    {
+      "function": {
+        "description": "The `image_gen.imagegen` tool enables image generation from descriptions and editing of existing images based on specific instructions. Use it when:\r\n\r\n- The user requests an image based on a scene description, such as a diagram, portrait, comic, meme, or any other visual.\r\n- The user wants to modify an attached or previously generated image with specific changes, including adding or removing elements, altering colors, improving quality/resolution, or transforming the style (e.g., cartoon, oil painting).\r\n\r\nGuidelines:\r\n- imagegen needs a few minutes to finish. In code-mode, use the first-line @exec directive to give the initial call 120 seconds and the same yield for any waits that follow. Once it finishes, return the image with generatedImage(result).\r\n- Avoid printing the full result or its base64 image data with `text()` or `notify()`; print only small metadata when needed.\r\n- Set `transparent_background` to true when the request calls for a transparent background, including background removal or a cutout; set it to false otherwise. For edits, preserve existing transparency unless the user asks to change it.\r\n- Omit both `referenced_image_paths` and `num_last_images_to_include` when generating a brand new image.\r\n- For edits, use `referenced_image_paths` when every target image has a local file path.\r\n- If you have not seen a local image yet, use `view_image` to inspect it before editing.\r\n- Use `num_last_images_to_include` only when at least one target image has no local file path.\r\n- Set `num_last_images_to_include` to the smallest number of recent conversation images that includes every target image, up to 5.\r\n- Never provide both `referenced_image_paths` and `num_last_images_to_include`.\r\n- If neither mechanism can include every target image, ask the user to attach the missing images again.\r\n- Directly generate the image without reconfirmation or clarification unless required images must be attached again.\r\n- Always use this tool for image editing unless the user explicitly requests otherwise. Do not use the `python` tool for image editing unless specifically instructed.\r\n",
+        "name": "image_gen__imagegen",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "num_last_images_to_include": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "prompt": {
+              "type": "string"
+            },
+            "referenced_image_paths": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "string",
+                "description": "A path that is guaranteed to be absolute and normalized (though it is not guaranteed to be canonicalized or exist on the filesystem).\n\nIMPORTANT: When deserializing an `AbsolutePathBuf`, a base path must be set using [AbsolutePathBufGuard::new]. If no base path is set, the deserialization will fail unless the path being deserialized is already absolute."
+              }
+            },
+            "transparent_background": {
+              "type": "boolean",
+              "description": "Whether the output should have a transparent background. Defaults to false."
+            }
+          },
+          "required": [
+            "prompt"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "type": "function"
+    },
+    {
+      "function": {
+        "description": "# Tool discovery\n\nSearches over deferred tool metadata with BM25 and exposes matching tools for the next model call.\n\nSome of the tools may not have been provided to you upfront, and you should use this tool (`tool_search`) to search for the required tools. For MCP tool discovery, always use `tool_search` instead of `list_mcp_resources` or `list_mcp_resource_templates`.",
+        "name": "tool_search",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "limit": {
+              "type": "number",
+              "description": "Maximum number of tools to return. Defaults to 8."
+            },
+            "query": {
+              "type": "string",
+              "description": "Search query for deferred tools."
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "type": "function"
+    },
+    {
+      "function": {
+        "description": "Search the web for current information: news, releases, documentation, prices, anything after your training or that you are unsure of. Returns what the pages found say, with their URLs. Cite the URLs you use.",
+        "name": "web_search",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "What to search for"
+            }
+          },
+          "required": [
+            "query"
+          ]
+        }
+      },
+      "type": "function"
+    }
+  ],
+  "keys": [
+    "messages",
+    "model",
+    "parallel_tool_calls",
+    "prompt_cache_key",
+    "reasoning_effort",
+    "stream",
+    "stream_options",
+    "tool_choice",
+    "tools"
+  ]
+}

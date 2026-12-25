@@ -1,0 +1,59 @@
+{
+  "key": "ex5",
+  "proj": "express",
+  "tag": "Bug-5",
+  "refs": {
+    "": "999546dfdeb874c20b360ad58346ed07917f3ac0",
+    "-test": "796657f6f67bd8f8dfae8d25a2d353c8d657da50",
+    "-fix": "d4b78670e08a19d163711e35412ea229875d63de",
+    "-full": "23b858835036e728006a69b5895775d5f1f8b459",
+    "-original": "2e1284beb6210444932d050b9d31d3908afb7591"
+  },
+  "tests": [
+    "test/utils.js"
+  ],
+  "fixed": [
+    "lib/utils.js"
+  ],
+  "description": "Fix Windows absolute path check using forward slashes",
+  "deps": "ex",
+  "zip_sha": "aea673d3334348936de7ed83195c8c467dbabdbb28b313c4997eee27c21c0281",
+  "deps_sha": "aa548c7897432951d545278d35fae4f5bbdcb6a292c7a2b92a3dbe09f6499bf8",
+  "box": "33b10be5bc8542398afed2cce8878e9a",
+  "old": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 0,
+    "passed": 17,
+    "skipped": 0,
+    "failed": 0,
+    "reasons": []
+  },
+  "red": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "passed": 16,
+    "skipped": 0,
+    "failed": 1,
+    "reasons": [
+      [
+        "utils.isAbsolute() should support windows",
+        "The expression evaluated to a falsy value:\n\n  assert(utils.isAbsolute('c:/'))\n"
+      ]
+    ]
+  },
+  "green": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 0,
+    "passed": 17,
+    "skipped": 0,
+    "failed": 0,
+    "reasons": []
+  },
+  "valid": true
+}

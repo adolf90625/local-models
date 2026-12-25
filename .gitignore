@@ -1,0 +1,13 @@
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Heavy / nested-.git benchmark bank subtrees (distributed via GitHub Release benchmark_bank_v1.7.zip)
+04-双通道评测与G5沙箱工具/benchmark_bank/M2/deps/
+04-双通道评测与G5沙箱工具/benchmark_bank/M2/fixtures/
+04-双通道评测与G5沙箱工具/benchmark_bank/M4/grade/fixtures/
+04-双通道评测与G5沙箱工具/benchmark_bank/M5/bases/
+04-双通道评测与G5沙箱工具/work/
+04-双通道评测与G5沙箱工具/workdirs/
+04-双通道评测与G5沙箱工具/t1_runner/runs/
+04-双通道评测与G5沙箱工具/g2_bench/runs/

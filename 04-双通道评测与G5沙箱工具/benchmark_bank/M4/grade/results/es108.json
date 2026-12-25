@@ -1,0 +1,78 @@
+{
+  "key": "es108",
+  "proj": "eslint",
+  "tag": "Bug-108",
+  "refs": {
+    "": "cd72bba8449718c7fa4d0f73ffcfe867539df941",
+    "-test": "01f7d818502ba6b84bcd824a918844448ce9e3c6",
+    "-fix": "bf5a284f214cc8ca3c2ef52b8be11d2dc532cda0",
+    "-full": "d941f4cbc197af09600df520b512819cbc7716d5",
+    "-original": "5d08c335780c4ae605616d57462326b6d5a2c764"
+  },
+  "tests": [
+    "tests/lib/rules/yoda.js"
+  ],
+  "fixed": [
+    "lib/rules/yoda.js"
+  ],
+  "description": "Fix: Handle parentheses correctly in `yoda` fixer (fixes #7326) (#7327)",
+  "deps": "es",
+  "zip_sha": "6fa5efaa117be978bfa3da4f4fb4c34765071eb1c70b8f5364b562cada7ba2e0",
+  "deps_sha": "6b517f7fdae121ab79f7fb767754ba6ed9eaf0955d01612b13011f135b6b6921",
+  "box": "3005e6d3160b43a59c8ddd8e654b98a9",
+  "public": [
+    "tests/lib/rules/yoda.js"
+  ],
+  "old": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 0,
+    "passed": 52,
+    "skipped": 0,
+    "failed": 0,
+    "reasons": []
+  },
+  "red": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "passed": 52,
+    "skipped": 0,
+    "failed": 5,
+    "reasons": [
+      [
+        "yoda invalid while (0 === (a));",
+        "Output is incorrect."
+      ],
+      [
+        "yoda invalid while (0 === (a = b));",
+        "Output is incorrect."
+      ],
+      [
+        "yoda invalid while ((a) === 0);",
+        "Output is incorrect."
+      ],
+      [
+        "yoda invalid while ((a = b) === 0);",
+        "Output is incorrect."
+      ],
+      [
+        "yoda invalid if (((((((((((foo)))))))))) === ((((((5)))))));",
+        "Output is incorrect."
+      ]
+    ]
+  },
+  "green": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 0,
+    "passed": 57,
+    "skipped": 0,
+    "failed": 0,
+    "reasons": []
+  },
+  "valid": true
+}

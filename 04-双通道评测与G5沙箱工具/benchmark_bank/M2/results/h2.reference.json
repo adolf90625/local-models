@@ -1,0 +1,34 @@
+{
+  "hidden": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 0,
+    "passed": 16,
+    "skipped": 0,
+    "failed": 0,
+    "reasons": [],
+    "box": "dd80076a9a3f4cd28a75c0a547a5d30b",
+    "pass_all": true
+  },
+  "old": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "passed": 14,
+    "skipped": 0,
+    "failed": 2,
+    "reasons": [
+      [
+        "map.test.js should decode successful when key is null",
+        "expected Object { null: 'null' } to equal Object {}"
+      ],
+      [
+        "map.test.js v2.0 should read java.util.HashMap",
+        "expected Object { '[object Object]': 166239 } to equal Object {}"
+      ]
+    ],
+    "box": "d6d2692b2bf7451484f2d4bfdc50ae4b"
+  }
+}

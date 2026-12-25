@@ -1,0 +1,64 @@
+{
+  "key": "h7",
+  "proj": "hessian.js",
+  "tag": "Bug-7",
+  "refs": {
+    "": "2dbb2c005738a69cf0e7160bc358e8a92505aa39",
+    "-test": "78a2135f3e9eea66235b4f7e1011bb7c5d1f118c",
+    "-fix": "22dd2780285a3f6a9a090cba64ce70913db29225",
+    "-full": "bcc8725194b3a349f12794bab3dfadb9f86e1e8b",
+    "-original": "dcdf3132e536702b6d7fa5dd3afbfd63c77f439a"
+  },
+  "tests": [
+    "test/map.test.js"
+  ],
+  "fixed": [
+    "lib/object.js",
+    "lib/v1/encoder.js"
+  ],
+  "description": "Merge pull request #49 from node-modules/fix-map-key",
+  "deps": "h2",
+  "zip_sha": "2eb2f547832d9f284042df1b454d6d80a02e98ee8081b502beca6473d5c9ab4f",
+  "deps_sha": "97f025bd8b2f6ea82cd4c6bd54de931d49912af37c8c963a486979e0c060a133",
+  "box": "4c49fe4722034f69b10dd0d588da5818",
+  "old": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 0,
+    "passed": 13,
+    "skipped": 0,
+    "failed": 0,
+    "reasons": []
+  },
+  "red": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "passed": 13,
+    "skipped": 0,
+    "failed": 2,
+    "reasons": [
+      [
+        "map.test.js should write es6 Map to java.util.Map",
+        "expected Object {} to equal Object { '123': 123456, '123456': 123 }"
+      ],
+      [
+        "map.test.js v2.0 should write es6 Map to java.util.Map",
+        "expected Object {} to equal Object { '123': 123456, '123456': 123 }"
+      ]
+    ]
+  },
+  "green": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 0,
+    "passed": 15,
+    "skipped": 0,
+    "failed": 0,
+    "reasons": []
+  },
+  "valid": true
+}

@@ -1,0 +1,50 @@
+{
+  "key": "es5",
+  "proj": "eslint",
+  "tag": "Bug-5",
+  "refs": {
+    "": "bd0514ca9bc9dbb5dafb27085cf9e554573610b0",
+    "-test": "fabed51cb91946715b3e318293582b581f485044",
+    "-fix": "599393fc4d7d585f9a277f24e208c626685318e3",
+    "-full": "757f317f94b9e7ac220d63055e7e3fb174737215",
+    "-original": "0643bfeff68979044ca57a2b392d855d18be7d08"
+  },
+  "tests": [
+    "tests/fixtures/rules/indent/indent-valid-fixture-1.js",
+    "tests/lib/rules/indent.js"
+  ],
+  "fixed": [
+    "lib/rules/indent.js"
+  ],
+  "description": "Fix: correctly handle commented code in `indent` autofixer (fixes #7604) (#7606)",
+  "deps": "es",
+  "zip_sha": "3bd4ca125fa00f4aa467814d5bdf0f0f0e8b575a190c19d53cbeccb2f01be89b",
+  "deps_sha": "6b517f7fdae121ab79f7fb767754ba6ed9eaf0955d01612b13011f135b6b6921",
+  "box": "557cab6c9654481db5094ef3ea51ea04",
+  "public": [
+    "tests/fixtures/rules/indent/indent-valid-fixture-1.js",
+    "tests/lib/rules/indent.js"
+  ],
+  "old": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "err": "<WORKSPACE_ROOT>\\exp-2026-12-22-M2\\workdirs\\box-557cab6c9654481db5094ef3ea51ea04\\repo\\tests\\fixtures\\rules\\indent\\indent-valid-fixture-1.js:4\r\n    * f;\r\n      ^\r\n\r\nReferenceError: f is not defined\r\n    at Object.<anonymous> (<WORKSPACE_ROOT>\\exp-2026-12-22-M2\\workdirs\\box-557cab6c9654481db5094ef3ea51ea04\\repo\\tests\\fixtures\\rules\\indent\\indent-valid-fixture-1.js:4:7)\r\n    at Module._compile (node:internal/modules/cjs/loader:1929:14)\r\n    at Object..js (node:internal/modules/cjs/loader:2060:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1443:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\r\n    at Module.require (node:internal/modules/cjs/loader:1674:12)\r\n    at require (node:internal/modules/helpers:157:16)\r\n    at [eval]"
+  },
+  "red": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "err": "<WORKSPACE_ROOT>\\exp-2026-12-22-M2\\workdirs\\box-557cab6c9654481db5094ef3ea51ea04\\repo\\tests\\fixtures\\rules\\indent\\indent-valid-fixture-1.js:4\r\n    * f;\r\n      ^\r\n\r\nReferenceError: f is not defined\r\n    at Object.<anonymous> (<WORKSPACE_ROOT>\\exp-2026-12-22-M2\\workdirs\\box-557cab6c9654481db5094ef3ea51ea04\\repo\\tests\\fixtures\\rules\\indent\\indent-valid-fixture-1.js:4:7)\r\n    at Module._compile (node:internal/modules/cjs/loader:1929:14)\r\n    at Object..js (node:internal/modules/cjs/loader:2060:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1443:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\r\n    at Module.require (node:internal/modules/cjs/loader:1674:12)\r\n    at require (node:internal/modules/helpers:157:16)\r\n    at [eval]"
+  },
+  "green": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "err": "<WORKSPACE_ROOT>\\exp-2026-12-22-M2\\workdirs\\box-557cab6c9654481db5094ef3ea51ea04\\repo\\tests\\fixtures\\rules\\indent\\indent-valid-fixture-1.js:4\r\n    * f;\r\n      ^\r\n\r\nReferenceError: f is not defined\r\n    at Object.<anonymous> (<WORKSPACE_ROOT>\\exp-2026-12-22-M2\\workdirs\\box-557cab6c9654481db5094ef3ea51ea04\\repo\\tests\\fixtures\\rules\\indent\\indent-valid-fixture-1.js:4:7)\r\n    at Module._compile (node:internal/modules/cjs/loader:1929:14)\r\n    at Object..js (node:internal/modules/cjs/loader:2060:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1443:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\r\n    at Module.require (node:internal/modules/cjs/loader:1674:12)\r\n    at require (node:internal/modules/helpers:157:16)\r\n    at [eval]"
+  },
+  "valid": false
+}

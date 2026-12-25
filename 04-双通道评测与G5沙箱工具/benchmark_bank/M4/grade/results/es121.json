@@ -1,0 +1,48 @@
+{
+  "key": "es121",
+  "proj": "eslint",
+  "tag": "Bug-121",
+  "refs": {
+    "": "2d883d7c62b0dca01ee31e6cc3751283acb9c330",
+    "-test": "b25262902c649a8beabc0e02080675dfd7613c8f",
+    "-fix": "29db9453cc0a47b1675e1a5ddc2540461ec620fb",
+    "-full": "ff935f7be843878a3cc78925e8c0c11f6664722c",
+    "-original": "6c819d8ee5f0e355eb5d938b5e65e172bce2b70f"
+  },
+  "tests": [
+    "tests/lib/rules/dot-notation.js"
+  ],
+  "fixed": [
+    "lib/rules/dot-notation.js"
+  ],
+  "description": "Fix: dot-notation autofix produces errors on parenthesized computed keys (#8330)",
+  "deps": "es",
+  "zip_sha": "e867d6c8235b38e1bda7677eeacbce45e8bfa3ac9d32a2e0d671147d6e6642e3",
+  "deps_sha": "6b517f7fdae121ab79f7fb767754ba6ed9eaf0955d01612b13011f135b6b6921",
+  "box": "b015d604ceeb4bc7b16db03fa0242971",
+  "public": [
+    "tests/lib/rules/dot-notation.js"
+  ],
+  "old": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "err": "node:internal/modules/cjs/loader:1568\r\n  throw err;\r\n  ^\r\n\r\nError: Cannot find module 'esquery'\r\nRequire stack:\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-b015d604ceeb4bc7b16db03fa0242971\\repo\\lib\\util\\node-event-generator.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-b015d604ceeb4bc7b16db03fa0242971\\repo\\lib\\eslint.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-b015d604ceeb4bc7b16db03fa0242971\\repo\\lib\\testers\\rule-tester.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-b015d604ceeb4bc7b16db03fa0242971\\repo\\tests\\lib\\rules\\dot-notation.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-b015d604ceeb4bc7b16db03fa0242971\\repo\\[eval]\r\n    at Module._resolveFilename (node:interna"
+  },
+  "red": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "err": "node:internal/modules/cjs/loader:1568\r\n  throw err;\r\n  ^\r\n\r\nError: Cannot find module 'esquery'\r\nRequire stack:\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-b015d604ceeb4bc7b16db03fa0242971\\repo\\lib\\util\\node-event-generator.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-b015d604ceeb4bc7b16db03fa0242971\\repo\\lib\\eslint.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-b015d604ceeb4bc7b16db03fa0242971\\repo\\lib\\testers\\rule-tester.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-b015d604ceeb4bc7b16db03fa0242971\\repo\\tests\\lib\\rules\\dot-notation.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-b015d604ceeb4bc7b16db03fa0242971\\repo\\[eval]\r\n    at Module._resolveFilename (node:interna"
+  },
+  "green": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "err": "node:internal/modules/cjs/loader:1568\r\n  throw err;\r\n  ^\r\n\r\nError: Cannot find module 'esquery'\r\nRequire stack:\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-b015d604ceeb4bc7b16db03fa0242971\\repo\\lib\\util\\node-event-generator.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-b015d604ceeb4bc7b16db03fa0242971\\repo\\lib\\eslint.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-b015d604ceeb4bc7b16db03fa0242971\\repo\\lib\\testers\\rule-tester.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-b015d604ceeb4bc7b16db03fa0242971\\repo\\tests\\lib\\rules\\dot-notation.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-b015d604ceeb4bc7b16db03fa0242971\\repo\\[eval]\r\n    at Module._resolveFilename (node:interna"
+  },
+  "valid": false
+}

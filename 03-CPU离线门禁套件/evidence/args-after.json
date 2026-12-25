@@ -1,0 +1,13 @@
+{
+  "env": {
+    "python": "%LOCALAPPDATA%\\Strata\\components\\control\\0.1.93\\python\\python.exe",
+    "control": "0.1.93",
+    "server_sha256": "bb49be6664a59e4b9bd432f5371048ee80300d60ed9f26cb101e2ec4e75432d0",
+    "frontend_sha256": "5de9307cdcaea90c507254f84a24dbf4360ca1b5314c210a3ecc401873d8e682",
+    "cpu_only": true,
+    "forbidden_events": [],
+    "stamp": "2026-12-24T18:21:54+08:00"
+  },
+  "cases": 43,
+  "records": 129
+}

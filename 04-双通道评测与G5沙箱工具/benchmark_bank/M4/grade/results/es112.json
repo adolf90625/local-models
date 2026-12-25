@@ -1,0 +1,48 @@
+{
+  "key": "es112",
+  "proj": "eslint",
+  "tag": "Bug-112",
+  "refs": {
+    "": "a53ef7e169046ad40ffb69eb3c9b5a67e09375b9",
+    "-test": "71435dbfbdd7db1dd27b7f422c8454877ac5fe97",
+    "-fix": "a97328bd7b531eeeb64340f42f43df6e10cbcdc9",
+    "-full": "450b1a284df264ce7645976e0683dc979d5dfba2",
+    "-original": "616587f41dadaaff73881d5e0edbf42a00133d2a"
+  },
+  "tests": [
+    "tests/lib/rules/dot-notation.js"
+  ],
+  "fixed": [
+    "lib/rules/dot-notation.js"
+  ],
+  "description": "Fix: dot-notation autofix produces syntax errors for object called \"let\" (#8807)",
+  "deps": "es",
+  "zip_sha": "d41f2703cd08932b94b2250dfbac51823513975f289a2965ca8ca82d1231fb7d",
+  "deps_sha": "6b517f7fdae121ab79f7fb767754ba6ed9eaf0955d01612b13011f135b6b6921",
+  "box": "d8532b8b610b4f76925be61b10773832",
+  "public": [
+    "tests/lib/rules/dot-notation.js"
+  ],
+  "old": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "err": "node:internal/modules/cjs/loader:1568\r\n  throw err;\r\n  ^\r\n\r\nError: Cannot find module 'eslint-scope'\r\nRequire stack:\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-d8532b8b610b4f76925be61b10773832\\repo\\lib\\linter.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-d8532b8b610b4f76925be61b10773832\\repo\\lib\\testers\\rule-tester.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-d8532b8b610b4f76925be61b10773832\\repo\\tests\\lib\\rules\\dot-notation.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-d8532b8b610b4f76925be61b10773832\\repo\\[eval]\r\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1564:15)\r\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)\r\n    at defaultResolveImplForCJSLoading (node:interna"
+  },
+  "red": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "err": "node:internal/modules/cjs/loader:1568\r\n  throw err;\r\n  ^\r\n\r\nError: Cannot find module 'eslint-scope'\r\nRequire stack:\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-d8532b8b610b4f76925be61b10773832\\repo\\lib\\linter.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-d8532b8b610b4f76925be61b10773832\\repo\\lib\\testers\\rule-tester.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-d8532b8b610b4f76925be61b10773832\\repo\\tests\\lib\\rules\\dot-notation.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-d8532b8b610b4f76925be61b10773832\\repo\\[eval]\r\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1564:15)\r\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)\r\n    at defaultResolveImplForCJSLoading (node:interna"
+  },
+  "green": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "err": "node:internal/modules/cjs/loader:1568\r\n  throw err;\r\n  ^\r\n\r\nError: Cannot find module 'eslint-scope'\r\nRequire stack:\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-d8532b8b610b4f76925be61b10773832\\repo\\lib\\linter.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-d8532b8b610b4f76925be61b10773832\\repo\\lib\\testers\\rule-tester.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-d8532b8b610b4f76925be61b10773832\\repo\\tests\\lib\\rules\\dot-notation.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-d8532b8b610b4f76925be61b10773832\\repo\\[eval]\r\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1564:15)\r\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)\r\n    at defaultResolveImplForCJSLoading (node:interna"
+  },
+  "valid": false
+}

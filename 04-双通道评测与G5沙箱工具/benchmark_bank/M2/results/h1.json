@@ -1,0 +1,72 @@
+{
+  "key": "h1",
+  "proj": "hessian.js",
+  "tag": "Bug-1",
+  "refs": {
+    "": "0ffc07587561da640bb52813d4b2399058c12924",
+    "-test": "63f32d02b57c70367a28bcb2cdf9220250c2141a",
+    "-fix": "f1fee4d19d556afc214cf6b2f9de310fd7c68533",
+    "-full": "22fbabf77c286c27de0c9bbfffc9666475ff722e",
+    "-original": "02b0ab274f794901b4af4da80403c22b2ca4d6e2"
+  },
+  "tests": [
+    "test/v2.list.encode.test.js"
+  ],
+  "fixed": [
+    "lib/v2/encoder.js",
+    "package.json"
+  ],
+  "description": "Merge pull request #61 from node-modules/fix-v2encode",
+  "deps": "h2",
+  "zip_sha": "f62eb0d772c61e83843c82a63acc327eb4732c957c29da76a444ca677d324257",
+  "deps_sha": "97f025bd8b2f6ea82cd4c6bd54de931d49912af37c8c963a486979e0c060a133",
+  "box": "9c2b51edd3c14d6bbcfedec092141fed",
+  "public": [
+    "test/list.test.js"
+  ],
+  "old": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "passed": 5,
+    "skipped": 0,
+    "failed": 2,
+    "reasons": [
+      [
+        "list.test.js should write and read untyped list",
+        "ENOENT: no such file or directory, open '<WORKSPACE_ROOT>\\exp-2026-12-22-M2\\workdirs\\box-9c2b51edd3c14d6bbcfedec092141fed\\repo\\test\\fixtures\\v1\\list\\untyped_<String>[foo,bar].bin'"
+      ],
+      [
+        "list.test.js v2.0 should write and read untyped list",
+        "ENOENT: no such file or directory, open '<WORKSPACE_ROOT>\\exp-2026-12-22-M2\\workdirs\\box-9c2b51edd3c14d6bbcfedec092141fed\\repo\\test\\fixtures\\v2\\list\\untyped_<String>[foo,bar].bin'"
+      ]
+    ]
+  },
+  "red": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "passed": 0,
+    "skipped": 0,
+    "failed": 1,
+    "reasons": [
+      [
+        "hessian v2 v2 list encode should ok",
+        "expected Object {\n  creator: null,\n  description: '',\n  engName: null,\n  extendFields: Array [\n    Object {\n      bizId: 1637,\n      fieldKey: 'site-tmc',\n      fieldValue: '1',\n      gmtCreate: null,\n      gmtModified: null,\n      id: 0,\n      metaId: 0,\n      status: 0,\n      type: 0,\n      valueT"
+      ]
+    ]
+  },
+  "green": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 0,
+    "passed": 1,
+    "skipped": 0,
+    "failed": 0,
+    "reasons": []
+  },
+  "valid": false
+}

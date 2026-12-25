@@ -1,0 +1,1088 @@
+{
+  "started_at": "2026-12-24T22:54:35+08:00",
+  "arms": [
+    {
+      "arm": {
+        "name": "A0_cur_128k_fp16_r32k_off_defcache",
+        "max_context": 131072,
+        "kv": "fp16",
+        "kv_resident": 32768,
+        "conv_cache_mib": null,
+        "draft": "off",
+        "spec": 4,
+        "draft_conf": null
+      },
+      "mem_before": {
+        "ram_total_gib": 93.54,
+        "ram_avail_gib": 75.6,
+        "ram_used_gib": 17.95,
+        "commit_used_gib": 24.72,
+        "commit_limit_gib": 109.54,
+        "commit_free_gib": 84.83
+      },
+      "gpu_before": {
+        "vram_used_mib": 2001.0,
+        "vram_free_mib": 20608.0,
+        "vram_total_mib": 23028.0,
+        "temp_c": 53.7,
+        "watts": 45.9,
+        "gpu_util_pct": 1.0
+      },
+      "turns": {
+        "t1_tool_warmup": {
+          "status": 200,
+          "elapsed_s": 1.641,
+          "ttft_ms": 1016.0,
+          "gen_s": 0.625,
+          "e2e_tok_s": 26.81,
+          "decode_tok_s": 70.4,
+          "finish_reason": "tool_calls",
+          "usage": {
+            "prompt_tokens": 1244,
+            "completion_tokens": 44,
+            "total_tokens": 1288,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 13
+            },
+            "service_tier": "standard"
+          },
+          "tool_calls": [
+            {
+              "id": "call_988b8e7695ca4210b786e2ad",
+              "name": "exec_command",
+              "arguments": "{\"cmd\": \"git status --short\"}"
+            }
+          ],
+          "reasoning_chars": 45,
+          "content_chars": 0
+        },
+        "t2_long_cold": {
+          "status": 200,
+          "elapsed_s": 9.875,
+          "ttft_ms": 3969.0,
+          "gen_s": 5.906,
+          "e2e_tok_s": 51.85,
+          "decode_tok_s": 86.69,
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 18018,
+            "completion_tokens": 512,
+            "total_tokens": 18530,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 512
+            },
+            "service_tier": "standard"
+          },
+          "tool_calls": [],
+          "reasoning_head": "The user asks three specific questions about the yoda rule's auto-fix behavior, particularly around negated/parenthesized expressions.\n\nLet me analyze the code carefully:\n\n1) The auto-fix function is `getFlippedString(node)` which is called",
+          "content_head": ""
+        },
+        "t3_prefix_reuse": {
+          "status": 200,
+          "elapsed_s": 4.469,
+          "ttft_ms": 390.0,
+          "gen_s": 4.079,
+          "e2e_tok_s": 85.93,
+          "decode_tok_s": 94.14,
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 18047,
+            "completion_tokens": 384,
+            "total_tokens": 18431,
+            "prompt_tokens_details": {
+              "cached_tokens": 18013
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 384
+            },
+            "service_tier": "standard"
+          },
+          "tool_calls": [],
+          "content_head": ""
+        }
+      },
+      "load_s": 27.52,
+      "mem_loaded": {
+        "ram_total_gib": 93.54,
+        "ram_avail_gib": 22.41,
+        "ram_used_gib": 71.13,
+        "commit_used_gib": 100.62,
+        "commit_limit_gib": 109.54,
+        "commit_free_gib": 8.93
+      },
+      "gpu_loaded": {
+        "vram_used_mib": 22015.0,
+        "vram_free_mib": 594.0,
+        "vram_total_mib": 23028.0,
+        "temp_c": 56.82,
+        "watts": 120.6,
+        "gpu_util_pct": 0.0
+      },
+      "exit_code": 1,
+      "peak": {
+        "commit_used_gib": 101.54,
+        "vram_used_mib": 22063.0,
+        "temp_c": 75.01,
+        "watts": 375.86,
+        "ram_avail_min_gib": 21.91
+      },
+      "mem_after": {
+        "ram_total_gib": 93.54,
+        "ram_avail_gib": 76.37,
+        "ram_used_gib": 17.17,
+        "commit_used_gib": 71.97,
+        "commit_limit_gib": 109.54,
+        "commit_free_gib": 37.58
+      },
+      "gpu_after": {
+        "vram_used_mib": 1861.0,
+        "vram_free_mib": 20748.0,
+        "vram_total_mib": 23028.0,
+        "temp_c": 48.93,
+        "watts": 44.88,
+        "gpu_util_pct": 0.0
+      },
+      "engine_log": {
+        "prompt_lines": [
+          "prompt chunk auto: 32768 tokens, a 512-slot ring",
+          "prompt 1244 tokens = 0 reused + 1244 read in 997 ms (1248.3 tok/s), 44 generated in 645 ms (68.2 tok/s), drafts accepted 9 of 22, 1 checkpoints",
+          "prompt 18018 tokens = 0 reused + 18018 read in 3926 ms (4589.4 tok/s), 512 generated in 5920 ms (86.5 tok/s), drafts accepted 80 of 228, 1 checkpoints",
+          "prompt 18047 tokens = 18013 reused + 34 read in 354 ms (96.1 tok/s), 384 generated in 4092 ms (93.8 tok/s), drafts accepted 99 of 227, 2 checkpoints"
+        ],
+        "hit_rates": [
+          "decode expert cache hit rate: 73.6% (19141 hits / 26015 lookups); 1345 more read by the GPU over PCIe or from another GPU (4.9% of all 27360 routed)",
+          "decode expert cache hit rate: 87.0% (270895 hits / 311325 lookups); 5475 more read by the GPU over PCIe or from another GPU (1.7% of all 316800 routed)",
+          "decode expert cache hit rate: 87.3% (210386 hits / 241120 lookups); 4640 more read by the GPU over PCIe or from another GPU (1.9% of all 245760 routed)"
+        ],
+        "kv_stream": [
+          "KV streaming: 98.32% of 232068 block reads hit VRAM, 15.7 MiB read from RAM",
+          "KV streaming: 98.95% of 4091568 block reads hit VRAM, 173.4 MiB read from RAM",
+          "KV streaming: 99.39% of 7449888 block reads hit VRAM, 183.6 MiB read from RAM"
+        ],
+        "draft_accept": [],
+        "conv_cache_lines": [
+          "conversation cache: SSD tier in <SPILL_DIR>\\10916-09b03b8f24e60d55, up to 32768 MiB, 1 folder of ended engines removed",
+          "conversation cache: parked 1287 tokens in 24.8 ms; parked=1 bytes=269772688 evictions=0 snapshot_bytes=269772688 reused_kv_bytes=0",
+          "conversation cache: parked 18529 tokens in 147.1 ms; parked=2 bytes=989957344 evictions=0 snapshot_bytes=720184656 reused_kv_bytes=0"
+        ],
+        "expert_slots": 6841,
+        "expert_vram_gib": 12.98,
+        "kv_vram_cells": 32768,
+        "kv_total_cells": 131072,
+        "kv_pinned_ram_gib": 3.0,
+        "engine_commit_left_gib": 10.5,
+        "engine_commit_limit_gib": 109.5,
+        "vram_free_loaded_mib": 1334,
+        "arena_gib": 46.84,
+        "arena_load_gibs": 3.04
+      },
+      "port_freed": true
+    },
+    {
+      "arm": {
+        "name": "A1_256k_fp16_r20k_off_c0",
+        "max_context": 262144,
+        "kv": "fp16",
+        "kv_resident": 20480,
+        "conv_cache_mib": 0,
+        "draft": "off",
+        "spec": 4,
+        "draft_conf": null
+      },
+      "mem_before": {
+        "ram_total_gib": 93.54,
+        "ram_avail_gib": 80.02,
+        "ram_used_gib": 13.52,
+        "commit_used_gib": 24.82,
+        "commit_limit_gib": 109.54,
+        "commit_free_gib": 84.73
+      },
+      "gpu_before": {
+        "vram_used_mib": 1863.0,
+        "vram_free_mib": 20746.0,
+        "vram_total_mib": 23028.0,
+        "temp_c": 48.96,
+        "watts": 44.53,
+        "gpu_util_pct": 0.0
+      },
+      "turns": {
+        "t1_tool_warmup": {
+          "status": 200,
+          "elapsed_s": 1.718,
+          "ttft_ms": 1062.0,
+          "gen_s": 0.656,
+          "e2e_tok_s": 25.61,
+          "decode_tok_s": 67.07,
+          "finish_reason": "tool_calls",
+          "usage": {
+            "prompt_tokens": 1244,
+            "completion_tokens": 44,
+            "total_tokens": 1288,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 13
+            },
+            "service_tier": "standard"
+          },
+          "tool_calls": [
+            {
+              "id": "call_0fa558d1925c43ee80a5148e",
+              "name": "exec_command",
+              "arguments": "{\"cmd\": \"git status --short\"}"
+            }
+          ],
+          "reasoning_chars": 45,
+          "content_chars": 0
+        },
+        "t2_long_cold": {
+          "status": 200,
+          "elapsed_s": 9.782,
+          "ttft_ms": 3954.0,
+          "gen_s": 5.828,
+          "e2e_tok_s": 52.34,
+          "decode_tok_s": 87.85,
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 18018,
+            "completion_tokens": 512,
+            "total_tokens": 18530,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 512
+            },
+            "service_tier": "standard"
+          },
+          "tool_calls": [],
+          "reasoning_head": "The user asks three specific questions about the yoda rule's auto-fix behavior, particularly around negated/parenthesized expressions.\n\nLet me analyze the code carefully:\n\n1) The auto-fix function is `getFlippedString(node)` which is called",
+          "content_head": ""
+        },
+        "t3_prefix_reuse": {
+          "status": 200,
+          "elapsed_s": 4.062,
+          "ttft_ms": 281.0,
+          "gen_s": 3.781,
+          "e2e_tok_s": 94.53,
+          "decode_tok_s": 101.56,
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 18047,
+            "completion_tokens": 384,
+            "total_tokens": 18431,
+            "prompt_tokens_details": {
+              "cached_tokens": 18013
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 384
+            },
+            "service_tier": "standard"
+          },
+          "tool_calls": [],
+          "content_head": ""
+        }
+      },
+      "load_s": 26.52,
+      "mem_loaded": {
+        "ram_total_gib": 93.54,
+        "ram_avail_gib": 22.06,
+        "ram_used_gib": 71.48,
+        "commit_used_gib": 103.33,
+        "commit_limit_gib": 109.54,
+        "commit_free_gib": 6.21
+      },
+      "gpu_loaded": {
+        "vram_used_mib": 21993.0,
+        "vram_free_mib": 616.0,
+        "vram_total_mib": 23028.0,
+        "temp_c": 52.88,
+        "watts": 118.1,
+        "gpu_util_pct": 0.0
+      },
+      "exit_code": 1,
+      "peak": {
+        "commit_used_gib": 103.58,
+        "vram_used_mib": 22041.0,
+        "temp_c": 68.79,
+        "watts": 371.48,
+        "ram_avail_min_gib": 21.79
+      },
+      "mem_after": {
+        "ram_total_gib": 93.54,
+        "ram_avail_gib": 79.13,
+        "ram_used_gib": 14.41,
+        "commit_used_gib": 71.91,
+        "commit_limit_gib": 109.54,
+        "commit_free_gib": 37.63
+      },
+      "gpu_after": {
+        "vram_used_mib": 1836.0,
+        "vram_free_mib": 20773.0,
+        "vram_total_mib": 23028.0,
+        "temp_c": 47.85,
+        "watts": 44.34,
+        "gpu_util_pct": 2.0
+      },
+      "engine_log": {
+        "prompt_lines": [
+          "prompt chunk auto: 32768 tokens, a 512-slot ring",
+          "prompt 1244 tokens = 0 reused + 1244 read in 1047 ms (1188.2 tok/s), 44 generated in 674 ms (65.3 tok/s), drafts accepted 10 of 25, 1 checkpoints",
+          "prompt 18018 tokens = 0 reused + 18018 read in 3921 ms (4594.8 tok/s), 512 generated in 5839 ms (87.7 tok/s), drafts accepted 94 of 238, 1 checkpoints",
+          "prompt 18047 tokens = 18013 reused + 34 read in 222 ms (153.3 tok/s), 384 generated in 3804 ms (100.9 tok/s), drafts accepted 144 of 237, 2 checkpoints"
+        ],
+        "hit_rates": [
+          "decode expert cache hit rate: 70.5% (18843 hits / 26734 lookups); 1586 more read by the GPU over PCIe or from another GPU (5.6% of all 28320 routed)",
+          "decode expert cache hit rate: 87.5% (270814 hits / 309665 lookups); 5215 more read by the GPU over PCIe or from another GPU (1.7% of all 314880 routed)",
+          "decode expert cache hit rate: 84.1% (187340 hits / 222890 lookups); 6070 more read by the GPU over PCIe or from another GPU (2.7% of all 228960 routed)"
+        ],
+        "kv_stream": [
+          "KV streaming: 98.39% of 239328 block reads hit VRAM, 15.6 MiB read from RAM",
+          "KV streaming: 98.95% of 4066860 block reads hit VRAM, 171.3 MiB read from RAM",
+          "KV streaming: 99.35% of 7209480 block reads hit VRAM, 189.3 MiB read from RAM"
+        ],
+        "draft_accept": [],
+        "conv_cache_lines": [],
+        "expert_slots": 6873,
+        "expert_vram_gib": 13.04,
+        "kv_vram_cells": 20480,
+        "kv_total_cells": 262144,
+        "kv_pinned_ram_gib": 6.0,
+        "engine_commit_left_gib": 7.4,
+        "engine_commit_limit_gib": 109.5,
+        "vram_free_loaded_mib": 1171,
+        "arena_gib": 46.84,
+        "arena_load_gibs": 2.99
+      },
+      "port_freed": true
+    },
+    {
+      "arm": {
+        "name": "A2_256k_fp16_r20k_df2selq4_c07",
+        "max_context": 262144,
+        "kv": "fp16",
+        "kv_resident": 20480,
+        "conv_cache_mib": 0,
+        "draft": "dflash2_selq4",
+        "spec": 6,
+        "draft_conf": 0.7
+      },
+      "mem_before": {
+        "ram_total_gib": 93.54,
+        "ram_avail_gib": 80.47,
+        "ram_used_gib": 13.07,
+        "commit_used_gib": 24.77,
+        "commit_limit_gib": 109.54,
+        "commit_free_gib": 84.78
+      },
+      "gpu_before": {
+        "vram_used_mib": 1836.0,
+        "vram_free_mib": 20773.0,
+        "vram_total_mib": 23028.0,
+        "temp_c": 47.9,
+        "watts": 44.66,
+        "gpu_util_pct": 0.0
+      },
+      "turns": {
+        "t1_tool_warmup": {
+          "status": 200,
+          "elapsed_s": 1.422,
+          "ttft_ms": 1063.0,
+          "gen_s": 0.359,
+          "e2e_tok_s": 30.94,
+          "decode_tok_s": 122.56,
+          "finish_reason": "tool_calls",
+          "usage": {
+            "prompt_tokens": 1244,
+            "completion_tokens": 44,
+            "total_tokens": 1288,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 13
+            },
+            "service_tier": "standard"
+          },
+          "tool_calls": [
+            {
+              "id": "call_661af4445002405fb89b92e1",
+              "name": "exec_command",
+              "arguments": "{\"cmd\": \"git status --short\"}"
+            }
+          ],
+          "reasoning_chars": 47,
+          "content_chars": 0
+        },
+        "t2_long_cold": {
+          "status": 200,
+          "elapsed_s": 7.734,
+          "ttft_ms": 4000.0,
+          "gen_s": 3.734,
+          "e2e_tok_s": 66.2,
+          "decode_tok_s": 137.12,
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 18018,
+            "completion_tokens": 512,
+            "total_tokens": 18530,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 512
+            },
+            "service_tier": "standard"
+          },
+          "tool_calls": [],
+          "reasoning_head": "The user asks three specific questions about the yoda rule's auto-fix behavior, particularly around negated/parenthesized expressions.\n\nLet me analyze the code carefully:\n\n1) The auto-fix function is `getFlippedString(node)` which is called",
+          "content_head": ""
+        },
+        "t3_prefix_reuse": {
+          "status": 200,
+          "elapsed_s": 3.016,
+          "ttft_ms": 328.0,
+          "gen_s": 2.688,
+          "e2e_tok_s": 127.32,
+          "decode_tok_s": 142.86,
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 18047,
+            "completion_tokens": 384,
+            "total_tokens": 18431,
+            "prompt_tokens_details": {
+              "cached_tokens": 18013
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 384
+            },
+            "service_tier": "standard"
+          },
+          "tool_calls": [],
+          "content_head": ""
+        }
+      },
+      "load_s": 27.02,
+      "mem_loaded": {
+        "ram_total_gib": 93.54,
+        "ram_avail_gib": 24.42,
+        "ram_used_gib": 69.13,
+        "commit_used_gib": 103.07,
+        "commit_limit_gib": 109.54,
+        "commit_free_gib": 6.47
+      },
+      "gpu_loaded": {
+        "vram_used_mib": 21631.0,
+        "vram_free_mib": 978.0,
+        "vram_total_mib": 23028.0,
+        "temp_c": 51.84,
+        "watts": 118.79,
+        "gpu_util_pct": 0.0
+      },
+      "exit_code": 1,
+      "peak": {
+        "commit_used_gib": 103.29,
+        "vram_used_mib": 21641.0,
+        "temp_c": 70.36,
+        "watts": 372.89,
+        "ram_avail_min_gib": 23.02
+      },
+      "mem_after": {
+        "ram_total_gib": 93.54,
+        "ram_avail_gib": 82.42,
+        "ram_used_gib": 11.13,
+        "commit_used_gib": 24.9,
+        "commit_limit_gib": 109.54,
+        "commit_free_gib": 84.65
+      },
+      "gpu_after": {
+        "vram_used_mib": 1834.0,
+        "vram_free_mib": 20775.0,
+        "vram_total_mib": 23028.0,
+        "temp_c": 47.5,
+        "watts": 43.89,
+        "gpu_util_pct": 1.0
+      },
+      "engine_log": {
+        "prompt_lines": [
+          "prompt chunk auto: 32768 tokens, a 512-slot ring",
+          "prompt 1244 tokens = 0 reused + 1244 read in 1052 ms (1182.6 tok/s), 44 generated in 377 ms (116.7 tok/s), drafts accepted 34 of 37, 1 checkpoints",
+          "prompt 18018 tokens = 0 reused + 18018 read in 3943 ms (4569.8 tok/s), 512 generated in 3745 ms (136.7 tok/s), drafts accepted 333 of 380, 1 checkpoints",
+          "prompt 18047 tokens = 18013 reused + 34 read in 285 ms (119.4 tok/s), 384 generated in 2703 ms (142.1 tok/s), drafts accepted 258 of 301, 2 checkpoints"
+        ],
+        "hit_rates": [
+          "decode expert cache hit rate: 63.9% (13128 hits / 20545 lookups); 2015 more read by the GPU over PCIe or from another GPU (8.9% of all 22560 routed)",
+          "decode expert cache hit rate: 84.2% (219280 hits / 260419 lookups); 7901 more read by the GPU over PCIe or from another GPU (2.9% of all 268320 routed)",
+          "decode expert cache hit rate: 85.6% (170622 hits / 199406 lookups); 5554 more read by the GPU over PCIe or from another GPU (2.7% of all 204960 routed)"
+        ],
+        "kv_stream": [
+          "KV streaming: 98.00% of 193776 block reads hit VRAM, 15.6 MiB read from RAM",
+          "KV streaming: 98.84% of 3469224 block reads hit VRAM, 162.1 MiB read from RAM",
+          "KV streaming: 99.33% of 6303732 block reads hit VRAM, 170.3 MiB read from RAM"
+        ],
+        "draft_accept": [],
+        "conv_cache_lines": [],
+        "expert_slots": 6281,
+        "expert_vram_gib": 11.92,
+        "kv_vram_cells": 20480,
+        "kv_total_cells": 262144,
+        "kv_pinned_ram_gib": 6.0,
+        "engine_commit_left_gib": 8.0,
+        "engine_commit_limit_gib": 109.5,
+        "vram_free_loaded_mib": 1785,
+        "dflash2_on": "<DFLASH2_DIR>\\qwen3.8-flash-next-dflash2.q4_0-selq4.pack, graphs captured in 3 ms",
+        "arena_gib": 46.84,
+        "arena_load_gibs": 3.03
+      },
+      "port_freed": true
+    },
+    {
+      "arm": {
+        "name": "A3_256k_fp16_r20k_df2selq4_c05",
+        "max_context": 262144,
+        "kv": "fp16",
+        "kv_resident": 20480,
+        "conv_cache_mib": 0,
+        "draft": "dflash2_selq4",
+        "spec": 6,
+        "draft_conf": 0.5
+      },
+      "mem_before": {
+        "ram_total_gib": 93.54,
+        "ram_avail_gib": 82.42,
+        "ram_used_gib": 11.12,
+        "commit_used_gib": 24.9,
+        "commit_limit_gib": 109.54,
+        "commit_free_gib": 84.64
+      },
+      "gpu_before": {
+        "vram_used_mib": 1834.0,
+        "vram_free_mib": 20775.0,
+        "vram_total_mib": 23028.0,
+        "temp_c": 47.53,
+        "watts": 44.2,
+        "gpu_util_pct": 1.0
+      },
+      "turns": {
+        "t1_tool_warmup": {
+          "status": 200,
+          "elapsed_s": 1.438,
+          "ttft_ms": 1078.0,
+          "gen_s": 0.36,
+          "e2e_tok_s": 30.6,
+          "decode_tok_s": 122.22,
+          "finish_reason": "tool_calls",
+          "usage": {
+            "prompt_tokens": 1244,
+            "completion_tokens": 44,
+            "total_tokens": 1288,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 13
+            },
+            "service_tier": "standard"
+          },
+          "tool_calls": [
+            {
+              "id": "call_438825a2726a412981dd8da4",
+              "name": "exec_command",
+              "arguments": "{\"cmd\": \"git status --short\"}"
+            }
+          ],
+          "reasoning_chars": 45,
+          "content_chars": 0
+        },
+        "t2_long_cold": {
+          "status": 200,
+          "elapsed_s": 7.578,
+          "ttft_ms": 3968.0,
+          "gen_s": 3.61,
+          "e2e_tok_s": 67.56,
+          "decode_tok_s": 141.83,
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 18018,
+            "completion_tokens": 512,
+            "total_tokens": 18530,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 512
+            },
+            "service_tier": "standard"
+          },
+          "tool_calls": [],
+          "reasoning_head": "The user asks three specific questions about the yoda rule's auto-fix behavior, particularly around negated/parenthesized expressions.\n\nLet me analyze the code carefully:\n\n1) The auto-fix function is `getFlippedString(node)` which is called",
+          "content_head": ""
+        },
+        "t3_prefix_reuse": {
+          "status": 200,
+          "elapsed_s": 2.875,
+          "ttft_ms": 297.0,
+          "gen_s": 2.578,
+          "e2e_tok_s": 133.57,
+          "decode_tok_s": 148.95,
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 18047,
+            "completion_tokens": 384,
+            "total_tokens": 18431,
+            "prompt_tokens_details": {
+              "cached_tokens": 18013
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 384
+            },
+            "service_tier": "standard"
+          },
+          "tool_calls": [],
+          "content_head": ""
+        }
+      },
+      "load_s": 26.52,
+      "mem_loaded": {
+        "ram_total_gib": 93.54,
+        "ram_avail_gib": 24.04,
+        "ram_used_gib": 69.51,
+        "commit_used_gib": 102.86,
+        "commit_limit_gib": 109.54,
+        "commit_free_gib": 6.69
+      },
+      "gpu_loaded": {
+        "vram_used_mib": 21511.0,
+        "vram_free_mib": 1098.0,
+        "vram_total_mib": 23028.0,
+        "temp_c": 53.84,
+        "watts": 113.53,
+        "gpu_util_pct": 80.0
+      },
+      "exit_code": 1,
+      "peak": {
+        "commit_used_gib": 103.16,
+        "vram_used_mib": 21564.0,
+        "temp_c": 69.93,
+        "watts": 371.35,
+        "ram_avail_min_gib": 23.79
+      },
+      "mem_after": {
+        "ram_total_gib": 93.54,
+        "ram_avail_gib": 82.24,
+        "ram_used_gib": 11.3,
+        "commit_used_gib": 24.8,
+        "commit_limit_gib": 109.54,
+        "commit_free_gib": 84.74
+      },
+      "gpu_after": {
+        "vram_used_mib": 1824.0,
+        "vram_free_mib": 20785.0,
+        "vram_total_mib": 23028.0,
+        "temp_c": 47.36,
+        "watts": 44.26,
+        "gpu_util_pct": 0.0
+      },
+      "engine_log": {
+        "prompt_lines": [
+          "prompt chunk auto: 32768 tokens, a 512-slot ring",
+          "prompt 1244 tokens = 0 reused + 1244 read in 1055 ms (1179.7 tok/s), 44 generated in 381 ms (115.5 tok/s), drafts accepted 34 of 38, 1 checkpoints",
+          "prompt 18018 tokens = 0 reused + 18018 read in 3929 ms (4585.5 tok/s), 512 generated in 3617 ms (141.5 tok/s), drafts accepted 333 of 376, 1 checkpoints",
+          "prompt 18047 tokens = 18013 reused + 34 read in 263 ms (129.1 tok/s), 384 generated in 2599 ms (147.7 tok/s), drafts accepted 260 of 304, 2 checkpoints"
+        ],
+        "hit_rates": [
+          "decode expert cache hit rate: 61.3% (12759 hits / 20828 lookups); 2212 more read by the GPU over PCIe or from another GPU (9.6% of all 23040 routed)",
+          "decode expert cache hit rate: 84.3% (217929 hits / 258655 lookups); 7745 more read by the GPU over PCIe or from another GPU (2.9% of all 266400 routed)",
+          "decode expert cache hit rate: 84.7% (168886 hits / 199406 lookups); 6034 more read by the GPU over PCIe or from another GPU (2.9% of all 205440 routed)"
+        ],
+        "kv_stream": [
+          "KV streaming: 98.04% of 197424 block reads hit VRAM, 15.6 MiB read from RAM",
+          "KV streaming: 98.83% of 3444564 block reads hit VRAM, 161.8 MiB read from RAM",
+          "KV streaming: 99.30% of 6285240 block reads hit VRAM, 176.2 MiB read from RAM"
+        ],
+        "draft_accept": [],
+        "conv_cache_lines": [],
+        "expert_slots": 6277,
+        "expert_vram_gib": 11.91,
+        "kv_vram_cells": 20480,
+        "kv_total_cells": 262144,
+        "kv_pinned_ram_gib": 6.0,
+        "engine_commit_left_gib": 8.2,
+        "engine_commit_limit_gib": 109.5,
+        "vram_free_loaded_mib": 1801,
+        "dflash2_on": "<DFLASH2_DIR>\\qwen3.8-flash-next-dflash2.q4_0-selq4.pack, graphs captured in 3 ms",
+        "arena_gib": 46.84,
+        "arena_load_gibs": 3.03
+      },
+      "port_freed": true
+    },
+    {
+      "arm": {
+        "name": "A4_256k_int8_r20k_df2selq4_c07",
+        "max_context": 262144,
+        "kv": "int8",
+        "kv_resident": 20480,
+        "conv_cache_mib": 0,
+        "draft": "dflash2_selq4",
+        "spec": 6,
+        "draft_conf": 0.7
+      },
+      "mem_before": {
+        "ram_total_gib": 93.54,
+        "ram_avail_gib": 82.23,
+        "ram_used_gib": 11.32,
+        "commit_used_gib": 24.82,
+        "commit_limit_gib": 109.54,
+        "commit_free_gib": 84.72
+      },
+      "gpu_before": {
+        "vram_used_mib": 1824.0,
+        "vram_free_mib": 20785.0,
+        "vram_total_mib": 23028.0,
+        "temp_c": 47.36,
+        "watts": 44.2,
+        "gpu_util_pct": 0.0
+      },
+      "turns": {
+        "t1_tool_warmup": {
+          "status": 200,
+          "elapsed_s": 1.406,
+          "ttft_ms": 1031.0,
+          "gen_s": 0.375,
+          "e2e_tok_s": 31.29,
+          "decode_tok_s": 117.33,
+          "finish_reason": "tool_calls",
+          "usage": {
+            "prompt_tokens": 1244,
+            "completion_tokens": 44,
+            "total_tokens": 1288,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 13
+            },
+            "service_tier": "standard"
+          },
+          "tool_calls": [
+            {
+              "id": "call_07ab3ec3d1f140dab0217400",
+              "name": "exec_command",
+              "arguments": "{\"cmd\": \"git status --short\"}"
+            }
+          ],
+          "reasoning_chars": 47,
+          "content_chars": 0
+        },
+        "t2_long_cold": {
+          "status": 200,
+          "elapsed_s": 6.797,
+          "ttft_ms": 3266.0,
+          "gen_s": 3.531,
+          "e2e_tok_s": 75.33,
+          "decode_tok_s": 145.0,
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 18018,
+            "completion_tokens": 512,
+            "total_tokens": 18530,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 512
+            },
+            "service_tier": "standard"
+          },
+          "tool_calls": [],
+          "reasoning_head": "The user asks three specific questions about the `lib/rules/yoda.js` source code. Let me analyze carefully.\n\n1) Which function performs auto-fixing for yoda conditions?\n\nLooking at the code, the fix is performed in the `BinaryExpression` ha",
+          "content_head": ""
+        },
+        "t3_prefix_reuse": {
+          "status": 200,
+          "elapsed_s": 2.922,
+          "ttft_ms": 312.0,
+          "gen_s": 2.61,
+          "e2e_tok_s": 131.42,
+          "decode_tok_s": 147.13,
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 18047,
+            "completion_tokens": 384,
+            "total_tokens": 18431,
+            "prompt_tokens_details": {
+              "cached_tokens": 18013
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 384
+            },
+            "service_tier": "standard"
+          },
+          "tool_calls": [],
+          "content_head": ""
+        }
+      },
+      "load_s": 26.02,
+      "mem_loaded": {
+        "ram_total_gib": 93.54,
+        "ram_avail_gib": 26.98,
+        "ram_used_gib": 66.57,
+        "commit_used_gib": 100.15,
+        "commit_limit_gib": 109.54,
+        "commit_free_gib": 9.39
+      },
+      "gpu_loaded": {
+        "vram_used_mib": 21737.0,
+        "vram_free_mib": 872.0,
+        "vram_total_mib": 23028.0,
+        "temp_c": 52.73,
+        "watts": 116.95,
+        "gpu_util_pct": 78.0
+      },
+      "exit_code": 1,
+      "peak": {
+        "commit_used_gib": 100.47,
+        "vram_used_mib": 21796.0,
+        "temp_c": 68.41,
+        "watts": 420.12,
+        "ram_avail_min_gib": 26.69
+      },
+      "mem_after": {
+        "ram_total_gib": 93.54,
+        "ram_avail_gib": 82.07,
+        "ram_used_gib": 11.47,
+        "commit_used_gib": 24.82,
+        "commit_limit_gib": 109.54,
+        "commit_free_gib": 84.72
+      },
+      "gpu_after": {
+        "vram_used_mib": 1799.0,
+        "vram_free_mib": 20810.0,
+        "vram_total_mib": 23028.0,
+        "temp_c": 47.1,
+        "watts": 44.3,
+        "gpu_util_pct": 0.0
+      },
+      "engine_log": {
+        "prompt_lines": [
+          "prompt chunk auto: 32768 tokens, a 512-slot ring",
+          "prompt 1244 tokens = 0 reused + 1244 read in 1011 ms (1230.0 tok/s), 44 generated in 383 ms (115.0 tok/s), drafts accepted 34 of 45, 1 checkpoints",
+          "prompt 18018 tokens = 0 reused + 18018 read in 3222 ms (5591.7 tok/s), 512 generated in 3540 ms (144.6 tok/s), drafts accepted 347 of 422, 1 checkpoints",
+          "prompt 18047 tokens = 18013 reused + 34 read in 277 ms (122.9 tok/s), 384 generated in 2623 ms (146.4 tok/s), drafts accepted 260 of 304, 2 checkpoints"
+        ],
+        "hit_rates": [
+          "decode expert cache hit rate: 65.9% (15918 hits / 24145 lookups); 2255 more read by the GPU over PCIe or from another GPU (8.5% of all 26400 routed)",
+          "decode expert cache hit rate: 84.2% (230147 hits / 273241 lookups); 8519 more read by the GPU over PCIe or from another GPU (3.0% of all 281760 routed)",
+          "decode expert cache hit rate: 85.0% (169417 hits / 199431 lookups); 6009 more read by the GPU over PCIe or from another GPU (2.9% of all 205440 routed)"
+        ],
+        "kv_stream": [
+          "KV streaming: 98.27% of 224244 block reads hit VRAM, 15.7 MiB read from RAM",
+          "KV streaming: 98.84% of 3641700 block reads hit VRAM, 170.2 MiB read from RAM",
+          "KV streaming: 99.31% of 6482364 block reads hit VRAM, 179.9 MiB read from RAM"
+        ],
+        "draft_accept": [],
+        "conv_cache_lines": [],
+        "expert_slots": 6514,
+        "expert_vram_gib": 12.37,
+        "kv_vram_cells": 20480,
+        "kv_total_cells": 262144,
+        "kv_pinned_ram_gib": 3.09,
+        "engine_commit_left_gib": 10.9,
+        "engine_commit_limit_gib": 109.5,
+        "vram_free_loaded_mib": 1569,
+        "dflash2_on": "<DFLASH2_DIR>\\qwen3.8-flash-next-dflash2.q4_0-selq4.pack, graphs captured in 4 ms",
+        "arena_gib": 46.84,
+        "arena_load_gibs": 3.03
+      },
+      "port_freed": true
+    },
+    {
+      "arm": {
+        "name": "A5_256k_k8v4_r20k_df2selq4_c07",
+        "max_context": 262144,
+        "kv": "k8v4",
+        "kv_resident": 20480,
+        "conv_cache_mib": 0,
+        "draft": "dflash2_selq4",
+        "spec": 6,
+        "draft_conf": 0.7
+      },
+      "mem_before": {
+        "ram_total_gib": 93.54,
+        "ram_avail_gib": 82.09,
+        "ram_used_gib": 11.46,
+        "commit_used_gib": 24.82,
+        "commit_limit_gib": 109.54,
+        "commit_free_gib": 84.72
+      },
+      "gpu_before": {
+        "vram_used_mib": 1797.0,
+        "vram_free_mib": 20812.0,
+        "vram_total_mib": 23028.0,
+        "temp_c": 47.13,
+        "watts": 44.26,
+        "gpu_util_pct": 0.0
+      },
+      "turns": {
+        "t1_tool_warmup": {
+          "status": 200,
+          "elapsed_s": 1.36,
+          "ttft_ms": 1016.0,
+          "gen_s": 0.344,
+          "e2e_tok_s": 32.35,
+          "decode_tok_s": 127.91,
+          "finish_reason": "tool_calls",
+          "usage": {
+            "prompt_tokens": 1244,
+            "completion_tokens": 44,
+            "total_tokens": 1288,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 13
+            },
+            "service_tier": "standard"
+          },
+          "tool_calls": [
+            {
+              "id": "call_30f454cab7144ea5bf2adcc1",
+              "name": "exec_command",
+              "arguments": "{\"cmd\": \"git status --short\"}"
+            }
+          ],
+          "reasoning_chars": 45,
+          "content_chars": 0
+        },
+        "t2_long_cold": {
+          "status": 200,
+          "elapsed_s": 7.39,
+          "ttft_ms": 3609.0,
+          "gen_s": 3.781,
+          "e2e_tok_s": 69.28,
+          "decode_tok_s": 135.41,
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 18018,
+            "completion_tokens": 512,
+            "total_tokens": 18530,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 512
+            },
+            "service_tier": "standard"
+          },
+          "tool_calls": [],
+          "reasoning_head": "The user asks three specific questions about the `lib/rules/yoda.js` source code. Let me analyze carefully.\n\n1) Which function performs auto-fixing?\n\nLooking at the code, the fix is defined in the `BinaryExpression` handler:\n```js\nfix: fixe",
+          "content_head": ""
+        },
+        "t3_prefix_reuse": {
+          "status": 200,
+          "elapsed_s": 2.719,
+          "ttft_ms": 297.0,
+          "gen_s": 2.422,
+          "e2e_tok_s": 141.23,
+          "decode_tok_s": 158.55,
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 18047,
+            "completion_tokens": 384,
+            "total_tokens": 18431,
+            "prompt_tokens_details": {
+              "cached_tokens": 18013
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 384
+            },
+            "service_tier": "standard"
+          },
+          "tool_calls": [],
+          "content_head": ""
+        }
+      },
+      "load_s": 26.02,
+      "mem_loaded": {
+        "ram_total_gib": 93.54,
+        "ram_avail_gib": 28.62,
+        "ram_used_gib": 64.93,
+        "commit_used_gib": 99.57,
+        "commit_limit_gib": 109.54,
+        "commit_free_gib": 9.98
+      },
+      "gpu_loaded": {
+        "vram_used_mib": 21886.0,
+        "vram_free_mib": 723.0,
+        "vram_total_mib": 23028.0,
+        "temp_c": 53.16,
+        "watts": 116.08,
+        "gpu_util_pct": 81.0
+      },
+      "exit_code": 1,
+      "peak": {
+        "commit_used_gib": 99.86,
+        "vram_used_mib": 21953.0,
+        "temp_c": 68.79,
+        "watts": 408.83,
+        "ram_avail_min_gib": 27.85
+      },
+      "mem_after": {
+        "ram_total_gib": 93.54,
+        "ram_avail_gib": 83.1,
+        "ram_used_gib": 10.44,
+        "commit_used_gib": 24.79,
+        "commit_limit_gib": 109.54,
+        "commit_free_gib": 84.75
+      },
+      "gpu_after": {
+        "vram_used_mib": 1837.0,
+        "vram_free_mib": 20772.0,
+        "vram_total_mib": 23028.0,
+        "temp_c": 46.99,
+        "watts": 44.09,
+        "gpu_util_pct": 0.0
+      },
+      "engine_log": {
+        "prompt_lines": [
+          "prompt chunk auto: 32768 tokens, a 512-slot ring",
+          "prompt 1244 tokens = 0 reused + 1244 read in 1007 ms (1235.1 tok/s), 44 generated in 357 ms (123.1 tok/s), drafts accepted 34 of 36, 1 checkpoints",
+          "prompt 18018 tokens = 0 reused + 18018 read in 3559 ms (5063.0 tok/s), 512 generated in 3786 ms (135.2 tok/s), drafts accepted 321 of 408, 1 checkpoints",
+          "prompt 18047 tokens = 18013 reused + 34 read in 269 ms (126.3 tok/s), 384 generated in 2444 ms (157.1 tok/s), drafts accepted 281 of 321, 2 checkpoints"
+        ],
+        "hit_rates": [
+          "decode expert cache hit rate: 64.2% (12944 hits / 20166 lookups); 1914 more read by the GPU over PCIe or from another GPU (8.7% of all 22080 routed)",
+          "decode expert cache hit rate: 86.8% (243739 hits / 280872 lookups); 6648 more read by the GPU over PCIe or from another GPU (2.3% of all 287520 routed)",
+          "decode expert cache hit rate: 83.2% (163570 hits / 196604 lookups); 6916 more read by the GPU over PCIe or from another GPU (3.4% of all 203520 routed)"
+        ],
+        "kv_stream": [
+          "KV streaming: 97.96% of 189792 block reads hit VRAM, 15.6 MiB read from RAM",
+          "KV streaming: 98.90% of 3715656 block reads hit VRAM, 164.6 MiB read from RAM",
+          "KV streaming: 99.32% of 6531708 block reads hit VRAM, 177.7 MiB read from RAM"
+        ],
+        "draft_accept": [],
+        "conv_cache_lines": [],
+        "expert_slots": 6620,
+        "expert_vram_gib": 12.57,
+        "kv_vram_cells": 20480,
+        "kv_total_cells": 262144,
+        "kv_pinned_ram_gib": 2.39,
+        "engine_commit_left_gib": 11.4,
+        "engine_commit_limit_gib": 109.5,
+        "vram_free_loaded_mib": 1421,
+        "dflash2_on": "<DFLASH2_DIR>\\qwen3.8-flash-next-dflash2.q4_0-selq4.pack, graphs captured in 3 ms",
+        "arena_gib": 46.84,
+        "arena_load_gibs": 3.03
+      },
+      "port_freed": true
+    }
+  ],
+  "finished_at": "2026-12-24T23:01:22+08:00"
+}

@@ -1,0 +1,513 @@
+{
+  "checks": {
+    "frontend_v17_sha_both_paths": "e86f85fc76f60e773c19fa705953636dee0caafbb2bc8a7d01d6aeb7125e36dc",
+    "chat_template_sha_match": "12827f24b742ea4e80cdc12dbcf9622227056b9f797252a3149263d4f9aaadce",
+    "parser_cls": "OutputParser",
+    "stream_tools": false,
+    "special_tokens": {
+      "<think>": {
+        "special": [
+          248068
+        ],
+        "plain": [
+          248068
+        ]
+      },
+      "</think>": {
+        "special": [
+          248069
+        ],
+        "plain": [
+          248069
+        ]
+      },
+      "<tool_call>": {
+        "special": [
+          248058
+        ],
+        "plain": [
+          248058
+        ]
+      },
+      "</tool_call>": {
+        "special": [
+          248059
+        ],
+        "plain": [
+          248059
+        ]
+      },
+      "<tool_response>": {
+        "special": [
+          248066
+        ],
+        "plain": [
+          248066
+        ]
+      },
+      "<|im_start|>": {
+        "special": [
+          248045
+        ],
+        "plain": [
+          27,
+          91,
+          316,
+          4747,
+          91,
+          29
+        ]
+      },
+      "<|im_end|>": {
+        "special": [
+          248046
+        ],
+        "plain": [
+          27,
+          91,
+          316,
+          6018,
+          91,
+          29
+        ]
+      }
+    },
+    "p1_system_merge_ok": true
+  },
+  "effort_matrix": {
+    "None": {
+      "ok": true,
+      "kw": {},
+      "tail": "_start|>assistant\n<think>\n"
+    },
+    "": {
+      "ok": true,
+      "kw": {},
+      "tail": "_start|>assistant\n<think>\n"
+    },
+    "none": {
+      "ok": true,
+      "kw": {
+        "enable_thinking": false
+      },
+      "tail": "istant\n<think>\n\n</think>\n\n"
+    },
+    "off": {
+      "ok": true,
+      "kw": {
+        "enable_thinking": false
+      },
+      "tail": "istant\n<think>\n\n</think>\n\n"
+    },
+    "minimal": {
+      "ok": true,
+      "kw": {
+        "enable_thinking": false
+      },
+      "tail": "istant\n<think>\n\n</think>\n\n"
+    },
+    "low": {
+      "ok": true,
+      "kw": {
+        "reasoning_effort": "low"
+      },
+      "tail": "_start|>assistant\n<think>\n"
+    },
+    "medium": {
+      "ok": true,
+      "kw": {
+        "reasoning_effort": "medium"
+      },
+      "tail": "_start|>assistant\n<think>\n"
+    },
+    "high": {
+      "ok": true,
+      "kw": {
+        "reasoning_effort": "xhigh"
+      },
+      "tail": "_start|>assistant\n<think>\n"
+    },
+    "xhigh": {
+      "ok": true,
+      "kw": {
+        "reasoning_effort": "xhigh"
+      },
+      "tail": "_start|>assistant\n<think>\n"
+    },
+    "max": {
+      "ok": true,
+      "kw": {
+        "reasoning_effort": "xhigh"
+      },
+      "tail": "_start|>assistant\n<think>\n"
+    },
+    "ultra": {
+      "ok": false,
+      "error": "ValueError: unknown reasoning effort 'ultra': use none, low, medium or high"
+    },
+    "persistent": {
+      "ok": false,
+      "error": "ValueError: unknown reasoning effort 'persistent': use none, low, medium or high"
+    }
+  },
+  "tape_cases": [
+    {
+      "recover": false,
+      "name": "valid_exec",
+      "ok": true,
+      "got": [
+        [
+          "exec_command",
+          {
+            "cmd": "npm test"
+          }
+        ]
+      ],
+      "expected": [
+        [
+          "exec_command",
+          {
+            "cmd": "npm test"
+          }
+        ]
+      ]
+    },
+    {
+      "recover": false,
+      "name": "mcp_bad_schema_fwd",
+      "ok": true,
+      "got": [
+        [
+          "mcp__codex_apps__search_service___web_run",
+          {
+            "system2_search_query": [
+              "a",
+              "b"
+            ]
+          }
+        ]
+      ],
+      "expected": [
+        [
+          "mcp__codex_apps__search_service___web_run",
+          {
+            "system2_search_query": [
+              "a",
+              "b"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "recover": false,
+      "name": "exec_extra_timeout_fwd",
+      "ok": true,
+      "got": [
+        [
+          "exec_command",
+          {
+            "cmd": "npm test",
+            "timeout": 30
+          }
+        ]
+      ],
+      "expected": [
+        [
+          "exec_command",
+          {
+            "cmd": "npm test",
+            "timeout": 30
+          }
+        ]
+      ]
+    },
+    {
+      "recover": false,
+      "name": "parallel_bad_mcp_plus_good_exec",
+      "ok": true,
+      "got": [
+        [
+          "mcp__codex_apps__search_service___web_run",
+          {
+            "system2_search_query": [
+              "a"
+            ]
+          }
+        ],
+        [
+          "exec_command",
+          {
+            "cmd": "git status"
+          }
+        ]
+      ],
+      "expected": [
+        [
+          "mcp__codex_apps__search_service___web_run",
+          {
+            "system2_search_query": [
+              "a"
+            ]
+          }
+        ],
+        [
+          "exec_command",
+          {
+            "cmd": "git status"
+          }
+        ]
+      ]
+    },
+    {
+      "recover": false,
+      "name": "empty_cmd_block",
+      "ok": true,
+      "got": [],
+      "expected": []
+    },
+    {
+      "recover": false,
+      "name": "example_deny_block",
+      "ok": true,
+      "got": [],
+      "expected": []
+    },
+    {
+      "recover": false,
+      "name": "fenced_code_block",
+      "ok": true,
+      "got": [],
+      "expected": []
+    },
+    {
+      "recover": false,
+      "name": "tool_response_echo_block",
+      "ok": true,
+      "got": [],
+      "expected": []
+    },
+    {
+      "recover": false,
+      "name": "truncated_length_block",
+      "ok": true,
+      "got": [],
+      "expected": []
+    },
+    {
+      "recover": false,
+      "name": "think_quoted_end_tag",
+      "ok": true,
+      "got": [
+        [
+          "exec_command",
+          {
+            "cmd": "npm test"
+          }
+        ]
+      ],
+      "expected": [
+        [
+          "exec_command",
+          {
+            "cmd": "npm test"
+          }
+        ]
+      ]
+    },
+    {
+      "recover": false,
+      "name": "dup_xml_param_block",
+      "ok": true,
+      "got": [],
+      "expected": []
+    },
+    {
+      "recover": false,
+      "name": "undeclared_tool_block",
+      "ok": true,
+      "got": [],
+      "expected": []
+    },
+    {
+      "recover": true,
+      "name": "valid_exec",
+      "ok": true,
+      "got": [
+        [
+          "exec_command",
+          {
+            "cmd": "npm test"
+          }
+        ]
+      ],
+      "expected": [
+        [
+          "exec_command",
+          {
+            "cmd": "npm test"
+          }
+        ]
+      ]
+    },
+    {
+      "recover": true,
+      "name": "mcp_bad_schema_fwd",
+      "ok": true,
+      "got": [
+        [
+          "mcp__codex_apps__search_service___web_run",
+          {
+            "system2_search_query": [
+              "a",
+              "b"
+            ]
+          }
+        ]
+      ],
+      "expected": [
+        [
+          "mcp__codex_apps__search_service___web_run",
+          {
+            "system2_search_query": [
+              "a",
+              "b"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "recover": true,
+      "name": "exec_extra_timeout_fwd",
+      "ok": true,
+      "got": [
+        [
+          "exec_command",
+          {
+            "cmd": "npm test",
+            "timeout": 30
+          }
+        ]
+      ],
+      "expected": [
+        [
+          "exec_command",
+          {
+            "cmd": "npm test",
+            "timeout": 30
+          }
+        ]
+      ]
+    },
+    {
+      "recover": true,
+      "name": "parallel_bad_mcp_plus_good_exec",
+      "ok": true,
+      "got": [
+        [
+          "mcp__codex_apps__search_service___web_run",
+          {
+            "system2_search_query": [
+              "a"
+            ]
+          }
+        ],
+        [
+          "exec_command",
+          {
+            "cmd": "git status"
+          }
+        ]
+      ],
+      "expected": [
+        [
+          "mcp__codex_apps__search_service___web_run",
+          {
+            "system2_search_query": [
+              "a"
+            ]
+          }
+        ],
+        [
+          "exec_command",
+          {
+            "cmd": "git status"
+          }
+        ]
+      ]
+    },
+    {
+      "recover": true,
+      "name": "empty_cmd_block",
+      "ok": true,
+      "got": [],
+      "expected": []
+    },
+    {
+      "recover": true,
+      "name": "example_deny_block",
+      "ok": true,
+      "got": [],
+      "expected": []
+    },
+    {
+      "recover": true,
+      "name": "fenced_code_block",
+      "ok": true,
+      "got": [],
+      "expected": []
+    },
+    {
+      "recover": true,
+      "name": "tool_response_echo_block",
+      "ok": true,
+      "got": [],
+      "expected": []
+    },
+    {
+      "recover": true,
+      "name": "truncated_length_block",
+      "ok": true,
+      "got": [],
+      "expected": []
+    },
+    {
+      "recover": true,
+      "name": "think_quoted_end_tag",
+      "ok": true,
+      "got": [
+        [
+          "exec_command",
+          {
+            "cmd": "npm test"
+          }
+        ]
+      ],
+      "expected": [
+        [
+          "exec_command",
+          {
+            "cmd": "npm test"
+          }
+        ]
+      ]
+    },
+    {
+      "recover": true,
+      "name": "dup_xml_param_block",
+      "ok": true,
+      "got": [],
+      "expected": []
+    },
+    {
+      "recover": true,
+      "name": "undeclared_tool_block",
+      "ok": true,
+      "got": [],
+      "expected": []
+    }
+  ],
+  "total_cases": 24,
+  "fails": 0
+}

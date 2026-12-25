@@ -1,0 +1,86 @@
+{
+  "key": "h3",
+  "proj": "hessian.js",
+  "tag": "Bug-3",
+  "refs": {
+    "": "657896bac9e8a6d8020e46e80ea15c67a766fbe7",
+    "-test": "133ab71c142b4e8032d970fd972c1d1a9659d5c5",
+    "-fix": "313201bee19717340549589831bf2286e0fa53d6",
+    "-full": "779eaea2bf3ec246117d130d99187cb91d0f66a5",
+    "-original": "74a841514695118544fb06eceb75a8a17469eeb6"
+  },
+  "tests": [
+    "test/array.test.js"
+  ],
+  "fixed": [
+    "Makefile",
+    "index.js",
+    "lib/v1/encoder.js",
+    "package.json"
+  ],
+  "description": "Merge pull request #48 from node-modules/fix-array-encode",
+  "deps": "h2",
+  "zip_sha": "8b52ca045c87ac0f887eb79c72b37bddd769a8f1e0dff0a2076bb6f7ac8d2aad",
+  "deps_sha": "97f025bd8b2f6ea82cd4c6bd54de931d49912af37c8c963a486979e0c060a133",
+  "box": "660c4c26b2e7488e8a109e739029a99f",
+  "public": [
+    "test/list.test.js"
+  ],
+  "old": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "passed": 5,
+    "skipped": 0,
+    "failed": 2,
+    "reasons": [
+      [
+        "list.test.js should write and read untyped list",
+        "ENOENT: no such file or directory, open '<WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-660c4c26b2e7488e8a109e739029a99f\\repo\\test\\fixtures\\v1\\list\\untyped_<String>[foo,bar].bin'"
+      ],
+      [
+        "list.test.js v2.0 should write and read untyped list",
+        "ENOENT: no such file or directory, open '<WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-660c4c26b2e7488e8a109e739029a99f\\repo\\test\\fixtures\\v2\\list\\untyped_<String>[foo,bar].bin'"
+      ]
+    ]
+  },
+  "red": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "passed": 0,
+    "skipped": 0,
+    "failed": 4,
+    "reasons": [
+      [
+        "array.test.js should write null v1",
+        "hessian writeArray input type invalid"
+      ],
+      [
+        "array.test.js should write undefined v1",
+        "hessian writeArray input type invalid"
+      ],
+      [
+        "array.test.js should write null v2",
+        "hessian writeArray input type invalid"
+      ],
+      [
+        "array.test.js should write undefined v2",
+        "hessian writeArray input type invalid"
+      ]
+    ]
+  },
+  "green": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 0,
+    "passed": 4,
+    "skipped": 0,
+    "failed": 0,
+    "reasons": []
+  },
+  "valid": false
+}

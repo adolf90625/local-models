@@ -1,0 +1,60 @@
+{
+  "key": "h8",
+  "proj": "hessian.js",
+  "tag": "Bug-8",
+  "refs": {
+    "": "dd8a485d524c96d20b0384e7d81da3ff9b3bfd16",
+    "-test": "f6dc94da9a700d36f53210f6651bdc4653dbd64f",
+    "-fix": "e9f84f947c6e4314f033a1a8a65e93332692bf1f",
+    "-full": "7de3320106f412a2f6afaa1eb7e3b550b9fcb094",
+    "-original": "ed102d096883428073795c61777b57efabef8517"
+  },
+  "tests": [
+    "test/v1.test.js"
+  ],
+  "fixed": [
+    "lib/utils.js",
+    "package.json"
+  ],
+  "description": "Merge pull request #57 from node-modules/issafeint",
+  "deps": "h2",
+  "zip_sha": "5b32899f8eee05ddf61ed6b5a90ff75f8720e0af8cdf39f80389733b6a2aa944",
+  "deps_sha": "97f025bd8b2f6ea82cd4c6bd54de931d49912af37c8c963a486979e0c060a133",
+  "box": "3c2e9b8e931144f181320a1a3e0e6c6d",
+  "old": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 0,
+    "passed": 41,
+    "skipped": 0,
+    "failed": 0,
+    "reasons": []
+  },
+  "red": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "passed": 40,
+    "skipped": 0,
+    "failed": 1,
+    "reasons": [
+      [
+        "hessian v1 long should write and read long ok",
+        "expected 9007199254740992 to equal '9007199254740992'"
+      ]
+    ]
+  },
+  "green": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 0,
+    "passed": 41,
+    "skipped": 0,
+    "failed": 0,
+    "reasons": []
+  },
+  "valid": true
+}

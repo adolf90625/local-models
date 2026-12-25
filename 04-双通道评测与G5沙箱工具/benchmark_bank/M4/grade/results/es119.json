@@ -1,0 +1,48 @@
+{
+  "key": "es119",
+  "proj": "eslint",
+  "tag": "Bug-119",
+  "refs": {
+    "": "601f8518ab2ba3fb6bcc00062b1fdca5f369c042",
+    "-test": "c1016388f1e3f0c90c29f3fff950b982b00512f8",
+    "-fix": "784f3ed579bc566290aa2ba6401a3ba8151a5833",
+    "-full": "2e68356ba698f05b9c320b1428f0c9fed72d2f63",
+    "-original": "6a5cd32e5a75b23558ad0282e080ffbb6affcad0"
+  },
+  "tests": [
+    "tests/lib/rules/prefer-destructuring.js"
+  ],
+  "fixed": [
+    "lib/rules/prefer-destructuring.js"
+  ],
+  "description": "Fix: prefer-destructuring error with computed properties (fixes #9784) (#9817)",
+  "deps": "es",
+  "zip_sha": "b2c5ce3782fd30e225b02dbabb8f24e46b350fc4492d6370fa3af978dd340ac3",
+  "deps_sha": "6b517f7fdae121ab79f7fb767754ba6ed9eaf0955d01612b13011f135b6b6921",
+  "box": "ef2bda342e6c43d09552563ef9b08c84",
+  "public": [
+    "tests/lib/rules/prefer-destructuring.js"
+  ],
+  "old": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "err": "node:internal/modules/cjs/loader:1568\r\n  throw err;\r\n  ^\r\n\r\nError: Cannot find module 'eslint-scope'\r\nRequire stack:\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-ef2bda342e6c43d09552563ef9b08c84\\repo\\lib\\linter.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-ef2bda342e6c43d09552563ef9b08c84\\repo\\lib\\testers\\rule-tester.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-ef2bda342e6c43d09552563ef9b08c84\\repo\\tests\\lib\\rules\\prefer-destructuring.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-ef2bda342e6c43d09552563ef9b08c84\\repo\\[eval]\r\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1564:15)\r\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)\r\n    at defaultResolveImplForCJSLoading (node"
+  },
+  "red": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "err": "node:internal/modules/cjs/loader:1568\r\n  throw err;\r\n  ^\r\n\r\nError: Cannot find module 'eslint-scope'\r\nRequire stack:\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-ef2bda342e6c43d09552563ef9b08c84\\repo\\lib\\linter.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-ef2bda342e6c43d09552563ef9b08c84\\repo\\lib\\testers\\rule-tester.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-ef2bda342e6c43d09552563ef9b08c84\\repo\\tests\\lib\\rules\\prefer-destructuring.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-ef2bda342e6c43d09552563ef9b08c84\\repo\\[eval]\r\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1564:15)\r\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)\r\n    at defaultResolveImplForCJSLoading (node"
+  },
+  "green": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "err": "node:internal/modules/cjs/loader:1568\r\n  throw err;\r\n  ^\r\n\r\nError: Cannot find module 'eslint-scope'\r\nRequire stack:\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-ef2bda342e6c43d09552563ef9b08c84\\repo\\lib\\linter.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-ef2bda342e6c43d09552563ef9b08c84\\repo\\lib\\testers\\rule-tester.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-ef2bda342e6c43d09552563ef9b08c84\\repo\\tests\\lib\\rules\\prefer-destructuring.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-ef2bda342e6c43d09552563ef9b08c84\\repo\\[eval]\r\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1564:15)\r\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)\r\n    at defaultResolveImplForCJSLoading (node"
+  },
+  "valid": false
+}

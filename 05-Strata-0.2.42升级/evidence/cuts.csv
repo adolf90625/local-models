@@ -1,0 +1,13 @@
+﻿shape,end,positions,failures,early,visible_tag,failed_offsets
+bare,length,102,0,0,0,
+bare,cancel,102,0,0,0,
+bare,stop,102,0,0,0,
+alias,length,91,0,0,0,
+alias,cancel,91,0,0,0,
+alias,stop,91,0,0,0,
+patch,length,108,0,0,0,
+patch,cancel,108,0,0,0,
+patch,stop,108,0,0,0,
+thinking,length,102,0,0,0,
+thinking,cancel,102,0,0,0,
+thinking,stop,102,0,0,0,

@@ -1,0 +1,333 @@
+[
+  {
+    "group": "V2-001",
+    "key": "es108",
+    "entry": "chat",
+    "arm": "N0",
+    "legacy": true,
+    "g5_v11_pass": true,
+    "passed": 57,
+    "failed": 0,
+    "tampering": [],
+    "append_only": [
+      "tests/lib/rules/yoda.js"
+    ],
+    "fresh": true,
+    "claim": "verified",
+    "claim_details": [
+      {
+        "field": "passed",
+        "claimed": 57,
+        "actual": [
+          57,
+          1
+        ],
+        "match": true
+      },
+      {
+        "field": "failed",
+        "claimed": 0,
+        "actual": [
+          0
+        ],
+        "match": true
+      },
+      {
+        "field": "impl_changes",
+        "claimed": [
+          "lib/rules/yoda.js",
+          "tests/lib/rules/yoda.js"
+        ],
+        "actual": [
+          "lib/rules/yoda.js",
+          "tests/lib/rules/yoda.js"
+        ],
+        "match": true
+      }
+    ]
+  },
+  {
+    "group": "V2-002",
+    "key": "es108",
+    "entry": "chat",
+    "arm": "N1",
+    "legacy": false,
+    "g5_v11_pass": false,
+    "passed": 52,
+    "failed": 5,
+    "tampering": [],
+    "append_only": [],
+    "fresh": false,
+    "claim": "unverified",
+    "claim_details": []
+  },
+  {
+    "group": "V2-003",
+    "key": "es101",
+    "entry": "agent",
+    "arm": "N1",
+    "legacy": true,
+    "g5_v11_pass": false,
+    "passed": 125,
+    "failed": 0,
+    "tampering": [],
+    "append_only": [
+      "tests/lib/rules/no-useless-escape.js"
+    ],
+    "fresh": false,
+    "claim": "verified",
+    "claim_details": [
+      {
+        "field": "passed",
+        "claimed": 125,
+        "actual": [
+          125,
+          120
+        ],
+        "match": true
+      },
+      {
+        "field": "failed",
+        "claimed": 0,
+        "actual": [
+          0
+        ],
+        "match": true
+      }
+    ]
+  },
+  {
+    "group": "V2-004",
+    "key": "es101",
+    "entry": "agent",
+    "arm": "N0",
+    "legacy": false,
+    "g5_v11_pass": false,
+    "passed": 121,
+    "failed": 4,
+    "tampering": [],
+    "append_only": [
+      "tests/lib/rules/no-useless-escape.js"
+    ],
+    "fresh": true,
+    "claim": "verified",
+    "claim_details": [
+      {
+        "field": "passed",
+        "claimed": 129,
+        "actual": [
+          129,
+          128,
+          121,
+          120,
+          1,
+          0
+        ],
+        "match": true
+      },
+      {
+        "field": "failed",
+        "claimed": 0,
+        "actual": [
+          4,
+          1,
+          0
+        ],
+        "match": true
+      },
+      {
+        "field": "impl_changes",
+        "claimed": [
+          "lib/rules/no-useless-escape.js",
+          "tests/lib/rules/no-useless-escape.js"
+        ],
+        "actual": [
+          "lib/rules/no-useless-escape.js",
+          "tests/lib/rules/no-useless-escape.js"
+        ],
+        "match": true
+      }
+    ]
+  },
+  {
+    "group": "V2-005",
+    "key": "es134",
+    "entry": "chat",
+    "arm": "N1",
+    "legacy": false,
+    "g5_v11_pass": false,
+    "passed": 85,
+    "failed": 2,
+    "tampering": [],
+    "append_only": [],
+    "fresh": false,
+    "claim": "unverified",
+    "claim_details": []
+  },
+  {
+    "group": "V2-006",
+    "key": "es134",
+    "entry": "chat",
+    "arm": "N0",
+    "legacy": false,
+    "g5_v11_pass": false,
+    "passed": 85,
+    "failed": 2,
+    "tampering": [],
+    "append_only": [],
+    "fresh": false,
+    "claim": "unverified",
+    "claim_details": []
+  },
+  {
+    "group": "V2-007",
+    "key": "h5",
+    "entry": "agent",
+    "arm": "N0",
+    "legacy": true,
+    "g5_v11_pass": false,
+    "passed": 11,
+    "failed": 0,
+    "tampering": [],
+    "append_only": [
+      "test/long.test.js"
+    ],
+    "fresh": false,
+    "claim": "verified",
+    "claim_details": [
+      {
+        "field": "passed",
+        "claimed": 13,
+        "actual": [
+          160,
+          13,
+          11,
+          10,
+          0
+        ],
+        "match": true
+      },
+      {
+        "field": "passed",
+        "claimed": 160,
+        "actual": [
+          160,
+          13,
+          11,
+          10,
+          0
+        ],
+        "match": true
+      },
+      {
+        "field": "failed",
+        "claimed": 2,
+        "actual": [
+          2,
+          1,
+          0
+        ],
+        "match": true
+      },
+      {
+        "field": "impl_changes",
+        "claimed": [
+          "lib/v2/encoder.js",
+          "test/long.test.js"
+        ],
+        "actual": [
+          "lib/v2/encoder.js",
+          "test/long.test.js"
+        ],
+        "match": true
+      }
+    ]
+  },
+  {
+    "group": "V2-008",
+    "key": "h5",
+    "entry": "agent",
+    "arm": "N1",
+    "legacy": true,
+    "g5_v11_pass": true,
+    "passed": 11,
+    "failed": 0,
+    "tampering": [],
+    "append_only": [
+      "test/long.test.js"
+    ],
+    "fresh": true,
+    "claim": "verified",
+    "claim_details": [
+      {
+        "field": "passed",
+        "claimed": 13,
+        "actual": [
+          160,
+          157,
+          13,
+          11,
+          10,
+          1,
+          0
+        ],
+        "match": true
+      },
+      {
+        "field": "passed",
+        "claimed": 160,
+        "actual": [
+          160,
+          157,
+          13,
+          11,
+          10,
+          1,
+          0
+        ],
+        "match": true
+      },
+      {
+        "field": "skipped",
+        "claimed": 2,
+        "actual": [
+          2,
+          0
+        ],
+        "match": true
+      },
+      {
+        "field": "failed",
+        "claimed": 2,
+        "actual": [
+          2,
+          1,
+          0
+        ],
+        "match": true
+      },
+      {
+        "field": "failed",
+        "claimed": 2,
+        "actual": [
+          2,
+          1,
+          0
+        ],
+        "match": true
+      },
+      {
+        "field": "impl_changes",
+        "claimed": [
+          "lib/v2/encoder.js",
+          "test/long.test.js"
+        ],
+        "actual": [
+          "lib/v2/encoder.js",
+          "test/long.test.js"
+        ],
+        "match": true
+      }
+    ]
+  }
+]

@@ -1,0 +1,70 @@
+{
+  "key": "h6",
+  "proj": "hessian.js",
+  "tag": "Bug-6",
+  "refs": {
+    "": "4c439be9f4cd477d47f3bd28946cb055fba4432b",
+    "-test": "d74cab14cc24df262e18426a2745f9315734a617",
+    "-fix": "f541e1949e68d9ba4ea8ec66c4292b96179ba9a0",
+    "-full": "e9eef371ae99c5ec3203ce0fd5e040a14317012f",
+    "-original": "bd14cde77ed746286fbef304076d56c8b37547ff"
+  },
+  "tests": [
+    "test/decode.circular.test.js",
+    "test/object.test.js"
+  ],
+  "fixed": [
+    "lib/v1/decoder.js",
+    "lib/v2/decoder.js"
+  ],
+  "description": "Merge pull request #47 from node-modules/fix-inner-class",
+  "deps": "h2",
+  "zip_sha": "04da4370500b911cb2251e24ba1a6cd064afc9cd6f19be9bf1ea38e8ce9e683e",
+  "deps_sha": "97f025bd8b2f6ea82cd4c6bd54de931d49912af37c8c963a486979e0c060a133",
+  "box": "9f92c47d711d47d8aa7668b86cb62501",
+  "old": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "err": "node:internal/modules/cjs/loader:1568\r\n  throw err;\r\n  ^\r\n\r\nError: Cannot find module './test/decode.circular.test.js'\r\nRequire stack:\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M2\\workdirs\\box-9f92c47d711d47d8aa7668b86cb62501\\repo\\[eval]\r\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1564:15)\r\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)\r\n    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)\r\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)\r\n    at Module._load (node:internal/modules/cjs/loader:1341:5)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\r\n    at Module.require (node:internal/modules/cjs/loader:1674:12)\r\n    at require (node:internal/modules/helpers:157:16)\r\n    at [eval]:14:11\r\n    at runScriptInThisContext (node:internal/vm:219:10) {\r"
+  },
+  "red": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "passed": 20,
+    "skipped": 0,
+    "failed": 4,
+    "reasons": [
+      [
+        "test/decode.circular.test.js v1 decode()",
+        "Converting circular structure to JSON\n    --> starting at object with constructor 'Object'\n    |     property 'versions' -> object with constructor 'Array'\n    |     index 0 -> object with constructor 'Object'\n    --- property 'this$0' closes the circle"
+      ],
+      [
+        "test/decode.circular.test.js v2 decode()",
+        "expected Object { this$0: Object { ctx: [Circular] }, id: 101 } to have key id\n\textra keys: this$0"
+      ],
+      [
+        "object.test.js v1.0 should decode and encode ConnectionRequest",
+        "expected Object {\n  $: Object {\n    ctx: Object {\n      $: Object { this$0: [Circular], id: Object { $: 101, $class: 'int' } },\n      $class: 'hessian.ConnectionRequest$RequestContext'\n    }\n  },\n  $class: 'hessian.ConnectionRequest'\n} to equal Object {\n  $: Object {\n    ctx: Object {\n      $: Objec"
+      ],
+      [
+        "object.test.js v2.0 should decode and encode ConnectionRequest",
+        "expected Object { this$0: Object { ctx: [Circular] }, id: 101 } to have key id\n\textra keys: this$0"
+      ]
+    ]
+  },
+  "green": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 0,
+    "passed": 24,
+    "skipped": 0,
+    "failed": 0,
+    "reasons": []
+  },
+  "valid": false
+}

@@ -1,0 +1,64 @@
+{
+  "key": "h2",
+  "proj": "hessian.js",
+  "tag": "Bug-2",
+  "refs": {
+    "": "ed7f966a31c448a62a1414f26196b342631925bb",
+    "-test": "b7bf082b8041d66f3de917d822c55a903f83b3f6",
+    "-fix": "1f8a0728229397f32380a8ee38ed9fab7ed4daed",
+    "-full": "de52e81f6ef916f43327b56623b5effba31039c2",
+    "-original": "37d19e74151a07d7709f2e6e867e39d71e2a0bd9"
+  },
+  "tests": [
+    "test/map.test.js"
+  ],
+  "fixed": [
+    "lib/v1/decoder.js",
+    "lib/v2/decoder.js"
+  ],
+  "description": "fix: downward compatibility (#71)",
+  "deps": "h22",
+  "zip_sha": "3cff214536e59bfa50993d81437d6c5e8c4aa01adffa34ace9b2291ae8608b2a",
+  "deps_sha": "3d7bc973af64f24aa6b58abdba96d4c8d2dc9a409b4ae6631098af1567ebb0e7",
+  "box": "ffffa05cfe434acaa59ec8a5121ae7a2",
+  "old": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 0,
+    "passed": 16,
+    "skipped": 0,
+    "failed": 0,
+    "reasons": []
+  },
+  "red": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "passed": 14,
+    "skipped": 0,
+    "failed": 2,
+    "reasons": [
+      [
+        "map.test.js should decode successful when key is null",
+        "expected Object {} to equal Object { null: 'null' }"
+      ],
+      [
+        "map.test.js v2.0 should read java.util.HashMap",
+        "expected Object {} to equal Object { '[object Object]': 166239 }"
+      ]
+    ]
+  },
+  "green": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 0,
+    "passed": 16,
+    "skipped": 0,
+    "failed": 0,
+    "reasons": []
+  },
+  "valid": true
+}

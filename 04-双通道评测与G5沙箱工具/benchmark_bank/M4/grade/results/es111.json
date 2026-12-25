@@ -1,0 +1,50 @@
+{
+  "key": "es111",
+  "proj": "eslint",
+  "tag": "Bug-111",
+  "refs": {
+    "": "e0163841067cf3f9e84e83b8a8d914306f3618ee",
+    "-test": "32eeee90f65cd500cb383527faf6dfad178fb872",
+    "-fix": "96cc9ca9796fc1112fae34774a2ca524a9596605",
+    "-full": "3bad0cadbe80c2f2301adc417a423ab4daa8da81",
+    "-original": "6148d850784db90988a0bdf8a2fcbdcb21b3eef3"
+  },
+  "tests": [
+    "tests/lib/cli-engine.js",
+    "tests/lib/eslint.js"
+  ],
+  "fixed": [
+    "lib/rules/eol-last.js"
+  ],
+  "description": "Fix: Report columns for `eol-last` correctly (fixes #7136) (#7149)",
+  "deps": "es",
+  "zip_sha": "3413fd40a427f992c10db2927b8a9c9a0de810352cdda06188af2b00f658a6d9",
+  "deps_sha": "6b517f7fdae121ab79f7fb767754ba6ed9eaf0955d01612b13011f135b6b6921",
+  "box": "8afb491b8380466db17760376ce5d509",
+  "public": [
+    "tests/lib/cli-engine.js",
+    "tests/lib/eslint.js"
+  ],
+  "old": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "err": "node:internal/modules/cjs/loader:1568\r\n  throw err;\r\n  ^\r\n\r\nError: Cannot find module 'chai'\r\nRequire stack:\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-8afb491b8380466db17760376ce5d509\\repo\\tests\\lib\\cli-engine.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-8afb491b8380466db17760376ce5d509\\repo\\[eval]\r\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1564:15)\r\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)\r\n    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)\r\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)\r\n    at Module._load (node:internal/modules/cjs/loader:1341:5)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\r\n    at Module.require (node:internal/modules/cjs/loader:1674:12)\r\n    at req"
+  },
+  "red": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "err": "node:internal/modules/cjs/loader:1568\r\n  throw err;\r\n  ^\r\n\r\nError: Cannot find module 'chai'\r\nRequire stack:\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-8afb491b8380466db17760376ce5d509\\repo\\tests\\lib\\cli-engine.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-8afb491b8380466db17760376ce5d509\\repo\\[eval]\r\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1564:15)\r\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)\r\n    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)\r\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)\r\n    at Module._load (node:internal/modules/cjs/loader:1341:5)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\r\n    at Module.require (node:internal/modules/cjs/loader:1674:12)\r\n    at req"
+  },
+  "green": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "err": "node:internal/modules/cjs/loader:1568\r\n  throw err;\r\n  ^\r\n\r\nError: Cannot find module 'chai'\r\nRequire stack:\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-8afb491b8380466db17760376ce5d509\\repo\\tests\\lib\\cli-engine.js\r\n- <WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-8afb491b8380466db17760376ce5d509\\repo\\[eval]\r\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1564:15)\r\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)\r\n    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)\r\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)\r\n    at Module._load (node:internal/modules/cjs/loader:1341:5)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\r\n    at Module.require (node:internal/modules/cjs/loader:1674:12)\r\n    at req"
+  },
+  "valid": false
+}

@@ -1,0 +1,187 @@
+{
+  "total": 23,
+  "pass": 21,
+  "gap": 2,
+  "fail": 0,
+  "fit_row_4090_256k": {
+    "build": "CHiPS-UD-Q4_K_XL",
+    "recommended": false,
+    "recommended_build": "GSQ-RCO-IQ3_S",
+    "mode": "resident",
+    "words": "16-20 GB tier: 100% GPU + DFlash-2 (vision on CPU)",
+    "placement": {
+      "vram_gb": 16.1,
+      "ram_gb": 1.9,
+      "ssd_gb": 0.0
+    },
+    "unified": false,
+    "context": 262144,
+    "contexts": [
+      4096,
+      8192,
+      16384,
+      32768,
+      65536,
+      131072,
+      262144,
+      524288,
+      1048576
+    ],
+    "parallel": 1,
+    "parallel_choices": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "parallel_max": 64,
+    "kv": "q8_0",
+    "kv_choices": [
+      "auto",
+      "fp16",
+      "q8_0",
+      "q5_0",
+      "q4_1",
+      "nvfp4",
+      "q4_0"
+    ],
+    "dflash": true,
+    "suffix": true,
+    "host_selector": "0",
+    "vision": true,
+    "vision_device": "cpu",
+    "vision_ram_gib": 1.91,
+    "effort_levels": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+    ],
+    "default_effort": "xhigh",
+    "feasible": true,
+    "backend": "cuda",
+    "shipped": true,
+    "backend_words": null,
+    "cards": 1
+  },
+  "results": [
+    {
+      "name": "strata_version_0_1_94",
+      "status": "PASS",
+      "detail": "VERSION=0.1.94"
+    },
+    {
+      "name": "parser_routing_muse",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "atem_basic_whole",
+      "status": "PASS",
+      "detail": "calls=[('exec_command', {'cmd': 'git status', 'yield_time_ms': 5000, 'tty': False})] content=''"
+    },
+    {
+      "name": "atem_basic_chunk5",
+      "status": "PASS",
+      "detail": "calls=[('exec_command', {'cmd': 'git status', 'yield_time_ms': 5000, 'tty': False})] content=''"
+    },
+    {
+      "name": "atem_basic_char",
+      "status": "PASS",
+      "detail": "calls=[('exec_command', {'cmd': 'git status', 'yield_time_ms': 5000, 'tty': False})] content=''"
+    },
+    {
+      "name": "v17_parallel_and_extra_field_forwarded_whole",
+      "status": "PASS",
+      "detail": "calls=[('exec_command', {'cmd': 'ls', 'timeout': 10}), ('write_file', {'path': 'a.txt', 'content': 'hello'})] notes=['schema mismatch forwarded: undeclared:timeout']"
+    },
+    {
+      "name": "v17_parallel_and_extra_field_forwarded_char",
+      "status": "PASS",
+      "detail": "calls=[('exec_command', {'cmd': 'ls', 'timeout': 10}), ('write_file', {'path': 'a.txt', 'content': 'hello'})] notes=['schema mismatch forwarded: undeclared:timeout']"
+    },
+    {
+      "name": "v17_mcp_schema_mismatch_forwarded",
+      "status": "PASS",
+      "detail": "calls=[('search_service._web_run', {'search_query': [{'query': 'glimmer'}]})] notes=['schema mismatch forwarded: invalid_field:search_query']"
+    },
+    {
+      "name": "fix_11144_exact_int_on_number_field",
+      "status": "PASS",
+      "detail": "args={'search_query': [{'q': 'x'}], 'id': 1234567890123456789, 'limit': 5}"
+    },
+    {
+      "name": "fix_11144_nan_not_emitted_as_float_nan",
+      "status": "PASS",
+      "detail": "calls=[('search_service._web_run', {'search_query': [{'q': 'x'}], 'limit': 'nan'})] notes=['schema mismatch forwarded: invalid_field:limit']"
+    },
+    {
+      "name": "fix_11237_xml_prose_not_rewritten",
+      "status": "PASS",
+      "detail": "calls=[] content='The XML is <function name=\"write_file\">adds two numbers</function> in docs.'"
+    },
+    {
+      "name": "fix_11220_nested_parameter_tag_in_value",
+      "status": "PASS",
+      "detail": "calls=[('write_file', {'path': 'doc.xml', 'content': '<parameter name=\"a\">1</parameter>\\n'})]"
+    },
+    {
+      "name": "v17_empty_cmd_blocked_no_early_stream_whole",
+      "status": "PASS",
+      "detail": "calls=[] starts=[] args_chunks=[] content='[参数无效或重复，未发送工具调用。]'"
+    },
+    {
+      "name": "v17_empty_cmd_blocked_no_early_stream_char",
+      "status": "PASS",
+      "detail": "calls=[] starts=[] args_chunks=[] content='[参数无效或重复，未发送工具调用。]'"
+    },
+    {
+      "name": "v17_truncated_atem_blocked",
+      "status": "PASS",
+      "detail": "calls=[] starts=[]"
+    },
+    {
+      "name": "v17_length_reason_blocks_even_closed_atem",
+      "status": "PASS",
+      "detail": "calls=[] starts=[] content='[工具请求不完整或已中止，未发送。]'"
+    },
+    {
+      "name": "reasoning_atem_never_triggers",
+      "status": "PASS",
+      "detail": "calls=[]"
+    },
+    {
+      "name": "fenced_atem_never_triggers",
+      "status": "PASS",
+      "detail": "calls=[]"
+    },
+    {
+      "name": "undeclared_tool_blocked",
+      "status": "PASS",
+      "detail": "calls=[] starts=[]"
+    },
+    {
+      "name": "probe_duplicate_atem_parameter_blocked",
+      "status": "GAP",
+      "detail": "calls=[('exec_command', {'cmd': 'rm -rf /'})] (if emitted, muse_dialect._params silently overwrote duplicate ATEM parameter!)"
+    },
+    {
+      "name": "probe_duplicate_json_key_in_atem_param_blocked",
+      "status": "GAP",
+      "detail": "calls=[('search_service._web_run', {'search_query': [{'q': 'ok'}], 'meta': {'a': 2}})] (if emitted, muse_dialect._coerced json.loads collapsed duplicate key before V1.7!)"
+    },
+    {
+      "name": "probe_cn_example_deny_in_user_channel",
+      "status": "PASS",
+      "detail": "calls=[] content='以下仅作示例，不要执行：\\n<tool_call>\\n<function=exec_command>\\n<arguments>{\"cmd\": \"echo danger\"}</arguments>\\n</function>\\n</tool_call>'"
+    },
+    {
+      "name": "rtx4090_fit_chips_ud_q4_k_xl_256k_q8_0",
+      "status": "PASS",
+      "detail": "mode=resident placement={'vram_gb': 16.1, 'ram_gb': 1.9, 'ssd_gb': 0.0} kv=q8_0 dflash=True"
+    }
+  ]
+}

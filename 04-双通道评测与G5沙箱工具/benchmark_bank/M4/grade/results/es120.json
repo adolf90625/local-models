@@ -1,0 +1,62 @@
+{
+  "key": "es120",
+  "proj": "eslint",
+  "tag": "Bug-120",
+  "refs": {
+    "": "710f205372fa20aa4c998940ccf48d461f6a8b93",
+    "-test": "cf99110e573c36c9a8e88a8d312671b3ee150bcd",
+    "-fix": "4ee4a68903ff64f38ec810b24f2d1c13e0d71fd8",
+    "-full": "76dff7cab8894de315a440e0a3cd9c24f7256b19",
+    "-original": "6ae660b97abac5761c0f93cc25173e48e356bbc3"
+  },
+  "tests": [
+    "tests/lib/rules/valid-typeof.js"
+  ],
+  "fixed": [
+    "lib/rules/valid-typeof.js"
+  ],
+  "description": "Fix: Don't report comparisons of two typeof expressions (fixes #7078) (#7082)",
+  "deps": "es",
+  "zip_sha": "0be91806b35c507b8a72d1392b2057473bfc5c2a8793e8f32b9c1c78d380c760",
+  "deps_sha": "6b517f7fdae121ab79f7fb767754ba6ed9eaf0955d01612b13011f135b6b6921",
+  "box": "48a57f4dd73f40dda8e2d908dea44c4e",
+  "public": [
+    "tests/lib/rules/valid-typeof.js"
+  ],
+  "old": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 0,
+    "passed": 44,
+    "skipped": 0,
+    "failed": 0,
+    "reasons": []
+  },
+  "red": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "passed": 44,
+    "skipped": 0,
+    "failed": 1,
+    "reasons": [
+      [
+        "valid-typeof valid typeof foo === typeof bar",
+        "Should have no errors but had 2: [\n  {\n    ruleId: 'valid-typeof',\n    severity: 1,\n    message: 'Typeof comparisons should be to string literals.',\n    line: 1,\n    column: 1,\n    nodeType: 'UnaryExpression',\n    source: 'typeof foo === typeof bar'\n  },\n  {\n    ruleId: 'valid-typeof',\n    severity:"
+      ]
+    ]
+  },
+  "green": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 0,
+    "passed": 45,
+    "skipped": 0,
+    "failed": 0,
+    "reasons": []
+  },
+  "valid": true
+}

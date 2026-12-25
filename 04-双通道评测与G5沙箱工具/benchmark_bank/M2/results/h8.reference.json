@@ -1,0 +1,30 @@
+{
+  "hidden": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 0,
+    "passed": 41,
+    "skipped": 0,
+    "failed": 0,
+    "reasons": [],
+    "box": "a7d23d27fbb442a295e235ea17675ab5",
+    "pass_all": true
+  },
+  "old": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "passed": 40,
+    "skipped": 0,
+    "failed": 1,
+    "reasons": [
+      [
+        "hessian v1 long should write and read long ok",
+        "expected '9007199254740992' to equal 9007199254740992"
+      ]
+    ],
+    "box": "3982424911ff413985cd67ce1df29b50"
+  }
+}

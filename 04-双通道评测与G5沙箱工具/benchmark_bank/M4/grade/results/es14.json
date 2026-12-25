@@ -1,0 +1,48 @@
+{
+  "key": "es14",
+  "proj": "eslint",
+  "tag": "Bug-14",
+  "refs": {
+    "": "03beb27ee80ef5e1c58936888d66cde41fc03d15",
+    "-test": "967d81342a3791364dcec08b7abfb5a436e6e0fc",
+    "-fix": "75c0da5244b344e769efafddf42fb7bc8335c537",
+    "-full": "2ecdcfcb0e17e248e92e3f02c0e4b5fcfea2dcf8",
+    "-original": "113c1a878446e1f4c37984484bdfed936f2f4225"
+  },
+  "tests": [
+    "tests/lib/rules/max-statements-per-line.js"
+  ],
+  "fixed": [
+    "lib/rules/max-statements-per-line.js"
+  ],
+  "description": "Fix: `max-statements-per-line` false positive at exports (fixes #6264) (#6268)",
+  "deps": "es",
+  "zip_sha": "26f583955a57a0c0a67eeab0bcf251556f44e68404ae8875a09abee53ab870af",
+  "deps_sha": "6b517f7fdae121ab79f7fb767754ba6ed9eaf0955d01612b13011f135b6b6921",
+  "box": "3fe383abd4e244adb5572e98b055e1fe",
+  "public": [
+    "tests/lib/rules/max-statements-per-line.js"
+  ],
+  "old": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "err": "<WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-3fe383abd4e244adb5572e98b055e1fe\\repo\\node_modules\\mocha\\lib\\test.js:23\r\n    throw createInvalidArgumentTypeError(\r\n    ^\r\n\r\nTypeError: Test argument \"title\" should be a string. Received type \"object\"\r\n    at createInvalidArgumentTypeError (<WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-3fe383abd4e244adb5572e98b055e1fe\\repo\\node_modules\\mocha\\lib\\errors.js:268:13)\r\n    at new Test (<WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-3fe383abd4e244adb5572e98b055e1fe\\repo\\node_modules\\mocha\\lib\\test.js:23:11)\r\n    at context.it.context.specify [as it] (<WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-3fe383abd4e244adb5572e98b055e1fe\\repo\\node_modules\\mocha\\lib\\interfaces\\bdd.js:87:18)\r\n    at C:\\Users"
+  },
+  "red": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "err": "<WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-3fe383abd4e244adb5572e98b055e1fe\\repo\\node_modules\\mocha\\lib\\test.js:23\r\n    throw createInvalidArgumentTypeError(\r\n    ^\r\n\r\nTypeError: Test argument \"title\" should be a string. Received type \"object\"\r\n    at createInvalidArgumentTypeError (<WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-3fe383abd4e244adb5572e98b055e1fe\\repo\\node_modules\\mocha\\lib\\errors.js:268:13)\r\n    at new Test (<WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-3fe383abd4e244adb5572e98b055e1fe\\repo\\node_modules\\mocha\\lib\\test.js:23:11)\r\n    at context.it.context.specify [as it] (<WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-3fe383abd4e244adb5572e98b055e1fe\\repo\\node_modules\\mocha\\lib\\interfaces\\bdd.js:87:18)\r\n    at C:\\Users"
+  },
+  "green": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "err": "<WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-3fe383abd4e244adb5572e98b055e1fe\\repo\\node_modules\\mocha\\lib\\test.js:23\r\n    throw createInvalidArgumentTypeError(\r\n    ^\r\n\r\nTypeError: Test argument \"title\" should be a string. Received type \"object\"\r\n    at createInvalidArgumentTypeError (<WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-3fe383abd4e244adb5572e98b055e1fe\\repo\\node_modules\\mocha\\lib\\errors.js:268:13)\r\n    at new Test (<WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-3fe383abd4e244adb5572e98b055e1fe\\repo\\node_modules\\mocha\\lib\\test.js:23:11)\r\n    at context.it.context.specify [as it] (<WORKSPACE_ROOT>\\exp-2026-12-22-M4\\workdirs\\box-3fe383abd4e244adb5572e98b055e1fe\\repo\\node_modules\\mocha\\lib\\interfaces\\bdd.js:87:18)\r\n    at C:\\Users"
+  },
+  "valid": false
+}

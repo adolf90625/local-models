@@ -1,0 +1,62 @@
+{
+  "key": "es100",
+  "proj": "eslint",
+  "tag": "Bug-100",
+  "refs": {
+    "": "17ac0ae69df126a86fae2fa622200a9c1d0c6da9",
+    "-test": "0a77be68c2bf54e315975bcb3dac275513a135a8",
+    "-fix": "cb2c18ca3069ddb3711106c7b3afaddead1a29ac",
+    "-full": "f3c9d7d0831f1fcb08b87dfd15b0ff4439f53261",
+    "-original": "5668236550dfc4bd436800a1978a3deb42dd13fa"
+  },
+  "tests": [
+    "tests/lib/rules/object-curly-spacing.js"
+  ],
+  "fixed": [
+    "lib/rules/object-curly-spacing.js"
+  ],
+  "description": "Fix: Allow objectsInObjects exception when destructuring (fixes #6469) (#6470)",
+  "deps": "es",
+  "zip_sha": "70f5ee37c7ba11b27db4836a26eca2dbf4c28f7ec062f0baac1d3ebdbb8214a1",
+  "deps_sha": "6b517f7fdae121ab79f7fb767754ba6ed9eaf0955d01612b13011f135b6b6921",
+  "box": "d0494ca86dda477fb7aec15d40dabf90",
+  "public": [
+    "tests/lib/rules/object-curly-spacing.js"
+  ],
+  "old": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 0,
+    "passed": 124,
+    "skipped": 0,
+    "failed": 0,
+    "reasons": []
+  },
+  "red": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 1,
+    "passed": 124,
+    "skipped": 0,
+    "failed": 1,
+    "reasons": [
+      [
+        "object-curly-spacing valid var { y: { z }} = x",
+        "Should have no errors but had 1: [\n  {\n    ruleId: 'object-curly-spacing',\n    severity: 1,\n    message: \"A space is required before '}'\",\n    line: 1,\n    column: 15,\n    nodeType: 'ObjectPattern',\n    source: 'var { y: { z }} = x',\n    fix: { range: [Array], text: ' ' }\n  }\n]"
+      ]
+    ]
+  },
+  "green": {
+    "appcontainer": true,
+    "capabilities": 0,
+    "timeout": false,
+    "exit": 0,
+    "passed": 125,
+    "skipped": 0,
+    "failed": 0,
+    "reasons": []
+  },
+  "valid": true
+}
