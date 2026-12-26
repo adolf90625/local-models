@@ -45,7 +45,7 @@
     "mmproj": "%STRATA_MODELS_DIR%\\mmproj-Qwen3.8-Flash-Next-BF16.gguf",
     "model": "%STRATA_MODELS_DIR%\\IQ3_S_sc117\\IQ3_S\\Qwen3.8-Flash-Next-GSQ-RCO-abliterated-IQ3_S-00001-of-00002.gguf",
     "gpu": false,
-    "max_tokens": 300,
+    "max_tokens": 1024,
     "threads": 8
   },
   "gpu": 0,

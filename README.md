@@ -4,9 +4,9 @@
 
 本仓库沉淀了 **RTX 4090 + Strata + Magpie + OpenAI Codex（Desktop `chat` 主对话 + `spawn_agent` 子代理）** 本地开源模型适配与验收的完整闭环资产，现已完成 **3 款本地主力模型** 的双通道实测验收与日常生产落地：
 
-- **Qwen4-35B-A3B (`UD-Q4_K_XL`)**（`:8095` · `1M` / `fp16` / `--spec 3` / CPU Vision）：极速长窗全能主力（`250–298 tok/s`，`863K–971K` 仍稳守 `163–180 tok/s`，轻图首字 `1.71s`），双通道冻结单测 **`7/8 = 87.5%`**，V1 均分 `94.33` / **V2 地狱压测 `59.84`（D3 全局长窗 `100.0` 冠军）**
-- **Qwen3.8-Flash-Next (`SC117 IQ3_S`)**（`:8096` · `256K` / `int8` / DFlash2 `selq4` / CPU Vision）：纯文本深度攻坚战神（`~120–145 tok/s`，轻图首字 `1.97s`），双通道冻结单测 **`8/8 = 100.0%`**，V1 均分 `97.33` / **V2 地狱压测 `82.33`（纯文本五维 `93.63`，距云端锚点仅差 `4.26` 分，D1/D2/D5 全 `100.0`）**
-- **Meta Muse-Glimmer 1.5 30B (`CHiPS-Abliterated UD-Q4_K_XL`)**（`:8098` · `256K` / `q8_0` / DFlash-2 `910b6e20 k=7` / CPU Vision）：低内存多任务全能王（`19s` 冷启、峰值提交内存仅 **`38.7–42.0 GB`**，比前两者省近 `56–58 GB`），`high (256)` 冻结单测 **`4/4 = 100.0%`**，V1 均分 `92.93` / **V2 地狱压测 `84.45`（本地六维第一：D2 `100/259s` · D4 高密视觉 `77.5` · D6 工具全通 `96.25`）**
+- **Qwen4-35B-A3B (`UD-Q4_K_XL`)**（`:8095` · `1M` / `fp16` / `--spec 3` / CPU Vision `max_tokens=1024`）：极速长窗全能主力（`250–370 tok/s`，`450K` 零标签仍 `100.0`，`750K–900K` 策略检索 `100.0`），双通道冻结单测 **`7/8 = 87.5%`**，V1 `94.33` / V2 `59.84` / **V3 Apex `59.52`（D3 公共区 `96.25` 冠军；`max_tokens=1024` 消融高密视觉 6/6 = `100.0`！）**
+- **Qwen3.8-Flash-Next (`SC117 IQ3_S`)**（`:8096` · `256K` / `int8` / DFlash2 `selq4` / CPU Vision `max_tokens=1024`）：纯文本深度攻坚战神（`~138–194 tok/s`），双通道冻结单测 **`8/8 = 100.0%`**，V1 `97.33` / V2 `82.33` / **V3 Apex `84.04`（纯文本五维 `87.34` 本地第一，D2/D5 满分 `100.0`；`max_tokens=1024` 消融高密视觉 6/6 = `100.0`，推演综合 `89.46`！）**
+- **Meta Muse-Glimmer 1.5 30B (`CHiPS-Abliterated UD-Q4_K_XL`)**（`:8098` · `256K` / `q8_0` / DFlash-2 `910b6e20 k=7` / CPU Vision）：低内存多任务全能王（`19s` 冷启、峰值提交内存仅 **`37.8–42.0 GB`**，比前两者省近 `56–58 GB`），`high (256)` 冻结单测 **`4/4 = 100.0%`**，V1 `92.93` / V2 `84.45` / **V3 Apex `86.29`（生产默认配置蝉联本地六维总冠军：D2 `100 @ 281s` 超越云端耗时 · D4 `90.0` · D5 `100.0` · D6 `100.0` 零红牌）**
 
 > **2026-12-25 运行栈**：Strata Desktop `0.2.42` / Control & Terminal & 三引擎 `0.1.94` + G1 `V1.7`（合并版 SHA256 `e86f85fc...`）。详见 [05-Strata-0.2.42升级](./05-Strata-0.2.42升级/README.md)。Qwen4 / Qwen3.8 双通道成绩来自 `0.1.93`，Glimmer 1.5 30B 全流程成绩来自 `0.1.94`。
 
@@ -20,10 +20,11 @@
 | `01-流程与总报告/Glimmer-1.5-30B-部署优化与双通道全开放评测-结项总报告-2026-12-25.md` | **Muse-Glimmer 1.5 30B（CHiPS 去审查）项目结项总报告**（22.3 GiB 显存缩容悬崖标定、`high 256` vs `xhigh 512` 双通道 8 组实测与三模型终极横评） |
 | `01-流程与总报告/三模型能力边界压测总报告-2026-12-25.md` | **三模型六维能力边界压测总报告 V1（D1–D6）**（常规梯度算法 / 6 文件 Codex Agent / 25K–971K 长窗曲线 / 常规视觉 / 安全与工具自纠） |
 | `01-流程与总报告/三模型vs云端锚点-V2地狱压测总报告-2026-12-25.md` | **三模型 vs 云端锚点 `GPT-6.3-Astra` V2 Nightmare 地狱压测总报告**（Link-Cut Tree / 16 文件崩溃恢复 / 零捞针长窗 / 高密视觉 `max_tokens=300` 悬崖反杀实证 / 客观不可解诚实闸门与代差总表） |
+| `01-流程与总报告/三代梯度能力地图与V3极限压测总报告-2026-12-26.md` | **三代梯度能力地图（V1→V2→V3 Apex）与 `vision.max_tokens=1024` 消融总报告**（SSA 编译器+增量 SMT+MVCC / 24 文件五层分布式引擎 / 零标签均匀长文 900K 拐点 / 6 大对抗红牌陷阱 / 双 Qwen 高密视觉 `0→100` 消融铁证） |
 | `01-流程与总报告/里程碑存档/` | V1.5 / V1.6 / V1.7、Qwen3.8 阶段进度与前期汇报原件 |
 | `02-线上部署与一键回滚包/` | **线上生产核心包**：含 `G1 V1.7` 补丁与 diff、`codex-v1` 三模型启动器模板与备份（支持 `%LOCALAPPDATA%` / `%STRATA_MODELS_DIR%` 等环境变量自动展开），以及 Qwen3.8 / Glimmer / Strata 一键回滚与重应用脚本 |
 | `03-CPU离线门禁套件/` | 零 GPU 离线门禁脚本（`redteam_v17` 1,227 用例 / `cut_points` 1,209 切分位 / `body_n0` / `args_n0` / `spot` / `check_qwen38_cpu` 24 用例 / `check_glimmer_cpu` 21 PASS + 2 GAP）与全绿证据 |
-| `04-双通道评测与G5沙箱工具/` | Windows AppContainer 隔离判题器（G5 V1.1）、Qwen4 / Qwen3.8 / Glimmer 双入口编排脚本、G2 4090 标定脚本、**D1–D6 能力边界压测套件 V1 (`boundary_bench/`) 与 V2 Nightmare (`boundary_bench_v2/`)**、不可变 BugsJS `-test` 冻结单测缓存 `frozen_tests/` 与实测汇总 JSON |
+| `04-双通道评测与G5沙箱工具/` | Windows AppContainer 隔离判题器（G5 V1.1）、Qwen4 / Qwen3.8 / Glimmer 双入口编排脚本、G2 4090 标定脚本、**D1–D6 三代能力边界压测套件 V1 (`boundary_bench/`)、V2 Nightmare (`boundary_bench_v2/`) 与 V3 Apex (`boundary_bench_v3/`)**、不可变 BugsJS `-test` 冻结单测缓存 `frozen_tests/` 与实测汇总 JSON |
 | `05-Strata-0.2.42升级/` | Strata `0.2.42` / `0.1.94` 升级验证、G1 V1.7 三方合并发布件（`official_0194_to_v17.diff`）与解析器一键切换脚本 `switch-parser.ps1` |
 | `LICENSE` | **MIT + No Capture License (MITNC-1.1)**（源自 [the-shop/mitnc](https://github.com/the-shop/mitnc)） |
 
